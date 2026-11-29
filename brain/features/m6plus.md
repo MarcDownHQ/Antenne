@@ -2,7 +2,9 @@
 
 M6, W9, Gulli and 6ter. Their lives exist only as Widevine DASH, so they are the catalog's `protected` channels:
 Nightglass greys them out until the viewer turns on protected content (which downloads Google's CDM), then plays
-them through its relay, which gets the keys through Antenne's `license` export and hands mpv a clear stream. Each
+them through its relay, which gets the keys through Antenne's `license` export. Google's desktop CDM releases their
+video only decoded, so the relay sends it through the CDM's own decoder and hands mpv the pictures with the
+decrypted sound (Nightglass PR #48). Each
 entry carries its M6+ channel code (`M6`, `W9`, `gulli`, `6T`).
 
 ## Signing in: a TV pairing code
@@ -43,11 +45,18 @@ certificate request goes the same way.
 
 ## What plays
 
-On 2026-11-26, through a Nightglass build of PR #48 with Google's Linux CDM 4.10.3112.0 (software, L3), all four
-channels played at 1080p with sound, the first picture about 3 to 4.5 s after the app started (including the
-pairing check, the license and the relay). Each live uses one key for every track, and DRMtoday gave it to the L3
-CDM as usable. Two Nightglass bugs had to be worked around outside Antenne for that run; they are in
-[TODO.md](../../TODO.md).
+On 2026-11-26, a Nightglass build of PR #48 with Google's Linux CDM 4.10.3112.0 (software, L3) got a usable key from
+DRMtoday for each of the four channels, and Antenne's side (pairing, upfront token, license) worked end to end. They
+did **not** play on that build: the CDM answers `kNoKey` to any video sample of several subsamples and releases video
+only through its decoder. The four channels showed pictures and sound then only through a temporary shim, outside
+Antenne, that merged each sample's protected ranges into one; that shim was a workaround of the CDM's rule, never
+shipped.
+
+Nightglass PR #48 now plays such video through the CDM's decoder (`DecryptAndDecodeFrame`, CPU only), with the sound
+on the decrypt-only path. On 2026-11-29 that path was checked with the same CDM on Axinom's public Widevine DASH test
+vector (1080p H.264): pictures and sound in real time. It has **not yet been run against the M6+ channels**: the M6+
+account was not available to approve a pairing that day. Until that run, the four channels are expected to play with
+Nightglass #48 through the CDM's decoder, not confirmed.
 
 ## Sources
 
