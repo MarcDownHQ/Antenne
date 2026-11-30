@@ -127,7 +127,7 @@ mod tests {
         use crate::m6plus::tests::{LIVE_M6, UPFRONT_M6, paired};
         let live = r#"{"M6":[{"live":{"assets":[{"type":"delta_dashcenc_h264","video_quality":"hd","full_physical_path":"https://m6.test/a.mpd"}]}}]}"#;
         let http = FakeHttp::new().on(LIVE_M6, 200, live).on(UPFRONT_M6, 200, r#"{"token":"up"}"#).on(
-            m6plus::LICENSE,
+            crate::drmtoday::LICENSE,
             200,
             r#"{"status":"OK","license":"CAU="}"#,
         );

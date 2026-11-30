@@ -6,6 +6,7 @@
 pub mod bfm;
 pub mod catalog;
 pub mod dailymotion;
+pub mod drmtoday;
 pub mod francetv;
 mod hls;
 pub mod host;
