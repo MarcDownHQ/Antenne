@@ -52,11 +52,33 @@ only through its decoder. The four channels showed pictures and sound then only 
 Antenne, that merged each sample's protected ranges into one; that shim was a workaround of the CDM's rule, never
 shipped.
 
-Nightglass PR #48 now plays such video through the CDM's decoder (`DecryptAndDecodeFrame`, CPU only), with the sound
-on the decrypt-only path. On 2026-11-29 that path was checked with the same CDM on Axinom's public Widevine DASH test
-vector (1080p H.264): pictures and sound in real time. It has **not yet been run against the M6+ channels**: the M6+
-account was not available to approve a pairing that day. Until that run, the four channels are expected to play with
-Nightglass #48 through the CDM's decoder, not confirmed.
+Nightglass PR #48 plays such video through the CDM's decoder (`DecryptAndDecodeFrame`, CPU only), with the sound
+on the decrypt-only path. On 2026-11-29 that path was checked on Axinom's public Widevine DASH test vector.
+
+On 2026-11-30 the four channels **played through Nightglass #48's CDM decoder** (`67ae4bf`, debug build, Google's
+Linux CDM 4.10.3112.0, Xvfb with software OpenGL), with the owner's M6+ account; the pairing was removed afterwards.
+
+- **Pairing.** The app showed the code; once it was approved, M6 played on its own within 7.5 s, without playing the
+  channel again.
+- **M6 alone, 1080p** (`video-1920x1080-5000kbs`): first picture 2.4 s after the app started, pairing already
+  approved. The picture moves, the sound plays, mpv's `avsync` stayed under 10 µs over 92 one-second samples, and
+  no frame was dropped.
+- **Multi-view, 4 tiles** (the app picks the 640x360 renditions): M6, W9, Gulli and 6ter all play. First picture
+  after the app started, the tiles opening one after the other: M6 2.7 s, 6ter 3.0 s, W9 6.2 s, Gulli 7.7 s.
+  `avsync` at most 9 ms, no frame dropped.
+
+CPU, in % of one core, measured over 30 s:
+
+| | M6 1080p | 4 tiles |
+| --- | --- | --- |
+| CDM helper (`nightglass-widevine`, one per stream) | 15.7 | 8.1 (all four) |
+| Relay (the app's async workers) | 2.2 | 4.7 |
+| mpv's own threads (demux, stream read, audio) | 1.1 | 3.2 |
+| App main thread (mpv's picture drawn by software OpenGL, and the window) | 77.5 | 93.7 |
+| WebKit page | 2.5 | 1.4 |
+
+The main thread is mostly the software OpenGL of the test display, not the decrypting: in the same setup, the clear
+France 2 at 1080p took 62.2 % there and four clear France TV tiles 81.9 %.
 
 ## Sources
 
