@@ -12,6 +12,19 @@ Small, concrete work: fixes, chores, decisions to make before a roadmap item sta
       but the catalog leaves it out. Decide between listing the seven stations for everyone (an error from mainland)
       or a setting.
 
+- [ ] **Nightglass decryption bugs that stop the M6+ channels.** Found on 2026-11-26 against PR #48 (`8f941fd`),
+      reported to Nightglass, worked around outside Antenne for the live check. Require the Nightglass release that
+      fixes them in the README.
+      1. Widevine 4.10 answers `kNoKey` to any video sample of two or more subsample entries: on desktop it
+         releases video only through its own decoder. Nightglass PR #48 plays it through that decoder (CPU
+         only): the four M6+ channels played that way on 2026-11-30, M6 alone at 1080p and all four in a 4-tile
+         multi-view (see `brain/features/m6plus.md`).
+      2. The helper sends a session's `keys` after the `done` of its `updateSession`; the client reads the keys
+         when `done` arrives, so a license can fail with "The licence holds no key Nightglass may use (none)".
+- [x] **Play-time prompts.** Nightglass now shows an `action-required` from `stream-url` in a window with the code
+      and asks again on its own: on 2026-11-30 M6 started within 7.5 s of the pairing's approval, without playing
+      the channel again.
+
 ## Small work
 
 - [ ] EasyBroadcast with `token_authentication` on appends the token to the master only; the service also wants it
