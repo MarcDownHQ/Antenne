@@ -4,10 +4,10 @@
 
 French live TV for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
-Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 99 French live channels. The national
+Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 102 French live channels. The national
 public channels and the France 3 editions come from France Télévisions, CNews, L'Équipe, T18 and the radios with a
-video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W9, Gulli and 6ter from M6+, plus
-Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since most are signed
+video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W9, Gulli and 6ter from M6+, RMC Story, RMC
+Découverte and RMC Life from RMC BFM Play, plus Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since most are signed
 and short-lived.
 
 **Status: 0.1.0, not released yet.** A live check over the 95 clear channels on 2026-11-20 played every one end to
@@ -16,7 +16,8 @@ again since [PR #44](https://github.com/MarcDownHQ/nightglass/pull/44) (see [TOD
 plugin contract 0.5.0 of Nightglass [PR #47](https://github.com/MarcDownHQ/nightglass/pull/47) and
 [PR #48](https://github.com/MarcDownHQ/nightglass/pull/48) (Widevine), not merged yet, so it needs a Nightglass
 release that includes them. The M6+ channels played at 1080p on 2026-11-26 once two Nightglass decryption bugs were
-worked around outside Antenne (see [TODO.md](TODO.md)). No replay and no programme guide yet (see
+worked around outside Antenne (see [TODO.md](TODO.md)); the RMC BFM Play channels played at 1080p through Nightglass
+#48 on 2026-11-30, with a short A-V drift at the stream's splices. No replay and no programme guide yet (see
 [ROADMAP.md](ROADMAP.md)).
 
 ## Install
@@ -41,6 +42,18 @@ These four are Widevine and need a free M6+ account:
 3. Play the channel again. Antenne is now paired as a TV of that account; it keeps a device id and the account id,
    never a password. Removing the device from the M6+ account brings the code back on the next play.
 
+### RMC Story, RMC Découverte and RMC Life
+
+These three are Widevine and need a free RMC BFM Play account:
+
+1. Turn on protected content, as for M6+.
+2. Play one of them. Nightglass shows a code like `ABC-123` and a link to
+   [connect.rmcbfm.com/device](https://connect.rmcbfm.com/device) with the code filled in: open it on a phone or a
+   computer, sign in to RMC BFM Play and confirm within fifteen minutes. The channel starts on its own a few seconds
+   later.
+3. Antenne is now signed in as a TV of that account; it keeps the token the service gives a TV, never a password.
+   Signing that TV out of the account brings the code back on the next play.
+
 ## How it works
 
 `load-catalog` returns a channel table compiled into the plugin, grouped (National, News, Sport, Thematic,
@@ -55,6 +68,8 @@ channel when it is played:
 - **M6+**: Antenne pairs itself with the viewer's account as an M6+ TV, takes the channel's Widevine DASH live and a
   DRMtoday license token, and sends the CDM's license requests to DRMtoday through the `license` export. Nightglass
   decrypts and plays it.
+- **RMC BFM Play**: Antenne signs in as an RMC BFM Play TV by a device code, reads the channel's page for its Widevine
+  HLS live and play token, and sends the CDM's license requests to DRMtoday through the `license` export.
 - **The rest**: Kick, the Equidia racing API, EasyBroadcast, `HDR_VISIO` and Ultimedia players, TV Monaco's API,
   and a few fixed addresses.
 

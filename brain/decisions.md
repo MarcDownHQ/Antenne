@@ -22,8 +22,8 @@ keeping logic out of it is what makes the 98% floor honest, since that file is n
 
 ## No settings, one preset
 
-Every channel but the M6+ ones is public and free, and M6+ signs in by a code at play time rather than through a
-setting. A preset lets the user add the source in one click. The catalog is compiled in rather than fetched: it costs no request, cannot fail, and the services have no
+Every channel but the M6+ and RMC BFM Play ones is public and free, and those two sign in by a code at play time
+rather than through a setting. A preset lets the user add the source in one click. The catalog is compiled in rather than fetched: it costs no request, cannot fail, and the services have no
 list that covers them all anyway.
 
 ## Dailymotion: the browser handshake, not HTTP/1.1 and cookies
@@ -52,7 +52,7 @@ signature 5 minutes saves two requests when zapping back without ever handing ou
 
 Antenne refused DRM until Nightglass could play Widevine itself (contract 0.5.0). It still refuses a protected stream
 from a service that also has clear ones (France TV `video.drm`, Dailymotion `protected_delivery`): those are errors,
-not a reason to switch to DRM. M6, W9, Gulli and 6ter have no clear live at all, so they are protected channels: the
+not a reason to switch to DRM. M6, W9, Gulli, 6ter and the three RMC channels have no clear live at all, so they are protected channels: the
 CDM is Google's, downloaded by Nightglass when the viewer allows it, and Antenne only carries license messages. It
 never touches keys or media.
 
@@ -75,6 +75,19 @@ token is the price of honouring a removal.
 request and a missing pairing shows as a prompt before the player starts. A token can outlive its use (a long
 playback, a renewal): a refused license is retried once with a fresh token.
 
+## RMC BFM Play: the TV device code, never a password
+
+RMC BFM Play also signs in by email and password, but Antenne keeps no password (see M6+ above). The service's TV
+sign-in is a device code the viewer enters at connect.rmcbfm.com/device, after which Antenne keeps only the refresh
+token. Unlike M6+, that token is the whole sign-in: when the viewer signs the TV out, renewal is refused and Antenne
+asks for a code again, so nothing needs checking before each token.
+
+## RMC BFM Play: the play token travels in the playback's context, with its license address
+
+The live's page hands out DRMtoday's play token and the license address together, so `stream-url` puts both in
+`drm.context` and `license` sends the message where the service said, provided it is on DRMtoday's host. A refused
+license reads the page again for a fresh play token and tries once more.
+
 ## Fixed addresses where the survey found static ones
 
 KTO, Gong, viàMaTélé, BIP TV, Tébéo, TéléPaese, Figaro TV and Antenne Réunion serve unsigned, unchanging masters,
@@ -93,3 +106,4 @@ numbering; nothing else is numbered rather than guessed.
 - [src/catalog.rs](../src/catalog.rs)
 - [src/wasm.rs](../src/wasm.rs)
 - [src/m6plus.rs](../src/m6plus.rs)
+- [src/rmc.rs](../src/rmc.rs)

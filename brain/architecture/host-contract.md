@@ -10,11 +10,11 @@ it was vendored; an older Nightglass does not load Antenne.
 | --- | --- |
 | `describe` | Id `antenne`, name "Antenne", no fields, `resolves-streams: true`, one preset ("French live TV") with an empty config |
 | `load-catalog` | The compiled-in channels; no network call |
-| `stream-url` | Resolves the channel's live now (see the features); `action-required` while M6+ waits for its pairing code |
+| `stream-url` | Resolves the channel's live now (see the features); `action-required` while M6+ or RMC BFM Play waits for its sign-in code |
 | `catchup-url` | An error: no replay yet |
 | `episodes`, `movie-url`, `episode-url` | An error: live channels only |
 | `filter` | Cuts Dailymotion masters to one encoder; everything else unchanged |
-| `license` | Sends the CDM's message of an M6+ playback to DRMtoday and returns the license bytes |
+| `license` | Sends the CDM's message of an M6+ or RMC BFM Play playback to DRMtoday and returns the license bytes; the context's `service` picks which |
 
 ## Imports
 
@@ -61,3 +61,4 @@ channel again once done.
 - [src/wasm.rs](../../src/wasm.rs)
 - [src/provider.rs](../../src/provider.rs)
 - [src/m6plus.rs](../../src/m6plus.rs)
+- [src/rmc.rs](../../src/rmc.rs)

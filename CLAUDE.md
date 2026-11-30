@@ -2,7 +2,8 @@
 
 A [Nightglass](https://github.com/MarcDownHQ/nightglass) plugin, built as a WebAssembly component
 (`wasm32-wasip2`), that adds French live TV channels: France Télévisions, Dailymotion lives (CNews, L'Équipe, the
-radios), BFM, local stations, and the M6+ channels (M6, W9, Gulli, 6ter), which are Widevine. Start with `brain/BRAIN.md` to find how anything works; `ROADMAP.md`
+radios), BFM, local stations, the M6+ channels (M6, W9, Gulli, 6ter) and the RMC BFM Play ones (RMC Story, RMC Découverte, RMC Life),
+which are Widevine. Start with `brain/BRAIN.md` to find how anything works; `ROADMAP.md`
 is the agreed backlog, `TODO.md` the small work and open decisions.
 
 ## The brain
@@ -33,8 +34,8 @@ fact about a service goes into `brain/architecture/services.md` with the date it
 - **DRM only through the host.** A protected channel's playback carries `drm` and Antenne only relays license
   messages through the `license` export; it never handles keys or media. A source that also has clear streams and
   reports DRM (France TV `video.drm`, Dailymotion `protected_delivery`) is still an error.
-- **No password.** Accounts are paired by a code the viewer enters on the service's site (M6+); Antenne keeps a
-  device id and an account id, never a password.
+- **No password.** Accounts are paired by a code the viewer enters on the service's site; Antenne keeps a device id
+  and an account id (M6+) or the TV's refresh token (RMC BFM Play), never a password.
 - **Tests never reach the network**: they run on `FakeHttp` and the fixtures in `tests/fixtures`. The live check is
   on demand: `cargo run -p antenne-smoke --release -- [CHANNEL...]`.
 

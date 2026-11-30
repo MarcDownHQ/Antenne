@@ -2,12 +2,13 @@
 //! viewer enters on m6.fr, then keeps the device and the account, never a password.
 
 use base64::Engine;
-use base64::engine::general_purpose::{STANDARD, URL_SAFE_NO_PAD};
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use hmac::{Hmac, KeyInit, Mac};
 use serde_json::Value;
 use sha1::Sha1;
 
-use crate::host::{Http, Request, Response, Storage, encode};
+use crate::drmtoday::{self, LICENSE};
+use crate::host::{Http, Request, Storage, encode};
 use crate::model::{Drm, Error, LicenseRequest, Manifest, Playback, Prompt};
 
 pub const PAIRING_URL: &str = "https://www.m6.fr/device-pairing";
@@ -15,7 +16,6 @@ const USERS: &str = "https://6play-users.6play.fr";
 const AUTH: &str = "https://front-auth.6cloud.fr";
 const LIVES: &str = "https://hbbtv.middleware.6play.fr/6play/v2/platforms/smarttv/services/6play/live";
 const UPFRONT: &str = "https://drm.6cloud.fr/v1/customers/m6web/platforms/smarttv/services/6play/users";
-pub const LICENSE: &str = "https://lic.drmtoday.com/license-proxy-widevine/cenc/";
 /// The plain DASH live; the other assets go through an ad server that does not resolve from France.
 const ASSET: &str = "delta_dashcenc_h264";
 const SALT: &str = "da39a3ee5e6b4b0d3255bfef95601890afd80709";
@@ -75,18 +75,12 @@ pub fn license(http: &impl Http, storage: &impl Storage, request: &LicenseReques
     let (Some(code), Some(token)) = (context["channel"].as_str(), context["token"].as_str()) else {
         return Err(Error::BadResponse(format!("not an M6+ playback: {}", request.url)));
     };
-    let send = |token: &str| {
-        let post = Request::post(LICENSE, request.challenge.clone())
-            .header("Content-Type", "application/octet-stream")
-            .header("x-dt-auth-token", token);
-        http.send(&post)
-    };
-    let mut response = send(token)?;
+    let mut response = drmtoday::post(http, LICENSE, token, &request.challenge)?;
     if !response.ok() {
         let session = session(http, storage, now)?;
-        response = send(&license_token(http, storage, &session, code, now)?)?;
+        response = drmtoday::post(http, LICENSE, &license_token(http, storage, &session, code, now)?, &request.challenge)?;
     }
-    unwrap_license(&response)
+    drmtoday::unwrap("M6+", &response)
 }
 
 fn manifest(http: &impl Http, code: &str) -> Result<String, Error> {
@@ -117,22 +111,6 @@ fn license_token(http: &impl Http, storage: &impl Storage, session: &Session, co
     }
     let answer: Value = serde_json::from_slice(&response.body).unwrap_or_default();
     answer["token"].as_str().map(Into::into).ok_or_else(|| Error::BadResponse(format!("M6+ gave no license token for {code}")))
-}
-
-/// `DRMtoday` wraps the license in JSON, base64 in `license`.
-fn unwrap_license(response: &Response) -> Result<Vec<u8>, Error> {
-    if !response.ok() {
-        let code = response.header("x-dt-resp-code").unwrap_or("none");
-        return Err(Error::BadResponse(format!("M6+ license refused: HTTP {}, DRMtoday code {code}", response.status)));
-    }
-    if !response.body.starts_with(b"{") {
-        return Ok(response.body.clone());
-    }
-    let answer: Value = serde_json::from_slice(&response.body).unwrap_or_default();
-    match (answer["status"].as_str(), answer["license"].as_str()) {
-        (Some("OK"), Some(license)) => STANDARD.decode(license).map_err(|e| Error::BadResponse(format!("M6+ license: {e}"))),
-        (status, _) => Err(Error::BadResponse(format!("M6+ license refused: {}", status.unwrap_or("no status")))),
-    }
 }
 
 fn device(storage: &impl Storage) -> Result<String, Error> {
@@ -469,19 +447,10 @@ pub mod tests {
     }
 
     #[test]
-    fn a_license_is_unwrapped_from_drmtoday_json() {
+    fn a_license_goes_to_drmtoday_with_the_channel_token() {
         let http = FakeHttp::new().on(LICENSE, 200, r#"{"status":"OK","license":"CAUSAQ==","service_version_info":{}}"#);
         assert_eq!(license(&http, &FakeStorage::new(), &challenge(&context("up")), NOW), Ok(vec![8, 5, 18, 1]));
-        let post = &http.sent()[0];
-        assert_eq!((post.method.as_str(), post.body.as_deref()), ("POST", Some(&[8u8, 1, 2][..])));
-        assert_eq!(header(post, "x-dt-auth-token"), Some("up"));
-        assert_eq!(header(post, "Content-Type"), Some("application/octet-stream"));
-    }
-
-    #[test]
-    fn a_bare_license_is_passed_as_is() {
-        let http = FakeHttp::new().on(LICENSE, 200, "\u{8}\u{5}");
-        assert_eq!(license(&http, &FakeStorage::new(), &challenge(&context("up")), NOW), Ok(vec![8, 5]));
+        assert_eq!(header(&http.sent()[0], "x-dt-auth-token"), Some("up"));
     }
 
     #[test]
@@ -504,12 +473,6 @@ pub mod tests {
         assert!(
             matches!(license(&none, &FakeStorage::new(), &challenge("tf1"), NOW), Err(Error::BadResponse(m)) if m.contains("not an M6+"))
         );
-        let unwrap = |body: &str| unwrap_license(&Response { status: 200, headers: Vec::new(), body: body.as_bytes().to_vec() });
-        assert_eq!(unwrap(r#"{"status":"ERROR"}"#), Err(Error::BadResponse("M6+ license refused: ERROR".into())));
-        assert_eq!(unwrap("{}"), Err(Error::BadResponse("M6+ license refused: no status".into())));
-        assert!(matches!(unwrap(r#"{"status":"OK","license":"!"}"#), Err(Error::BadResponse(m)) if m.starts_with("M6+ license:")));
-        let missing = unwrap_license(&Response { status: 401, headers: Vec::new(), body: Vec::new() });
-        assert_eq!(missing, Err(Error::BadResponse("M6+ license refused: HTTP 401, DRMtoday code none".into())));
     }
 
     #[test]

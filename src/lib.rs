@@ -6,6 +6,7 @@
 pub mod bfm;
 pub mod catalog;
 pub mod dailymotion;
+pub mod drmtoday;
 pub mod francetv;
 mod hls;
 pub mod host;
@@ -13,6 +14,7 @@ mod html;
 pub mod m6plus;
 pub mod model;
 pub mod provider;
+pub mod rmc;
 pub mod sites;
 
 #[cfg(test)]
