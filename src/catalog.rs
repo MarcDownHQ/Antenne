@@ -41,6 +41,10 @@ pub enum Source {
     M6plus {
         code: &'static str,
     },
+    /// An RMC BFM Play live, by its page id: Widevine, behind a sign-in with the viewer's account.
+    Rmc {
+        page: &'static str,
+    },
     /// An address that does not change.
     Static {
         url: &'static str,
@@ -50,7 +54,7 @@ pub enum Source {
 impl Source {
     /// Whether the live is encrypted, so the app only plays it once the viewer allows protected content.
     pub const fn protected(self) -> bool {
-        matches!(self, Source::M6plus { .. })
+        matches!(self, Source::M6plus { .. } | Source::Rmc { .. })
     }
 }
 
@@ -112,6 +116,10 @@ const fn fixed(url: &'static str) -> Source {
 
 const fn m6(code: &'static str) -> Source {
     Source::M6plus { code }
+}
+
+const fn rmc(page: &'static str) -> Source {
+    Source::Rmc { page }
 }
 
 const fn france_3(id: &'static str, name: &'static str, si_id: &'static str) -> Entry {
@@ -187,6 +195,9 @@ pub const CHANNELS: &[Entry] = &[
     tnt(12, ch("gulli", "Gulli", "National", telerama!(482), m6("gulli"))),
     tnt(18, ch("t18", "T18", "National", Some("https://s1.dmcdn.net/u/CRoWo1g_t-yODpTe1/720x720"), dm_in("x9jhhyc", "https://t18.fr/"))),
     tnt(22, ch("6ter", "6ter", "National", telerama!(1403), m6("6T"))),
+    tnt(23, ch("rmc-story", "RMC Story", "National", telerama!(1402), rmc("rmc_story"))),
+    tnt(24, ch("rmc-decouverte", "RMC Découverte", "National", telerama!(1400), rmc("rmc_decouverte"))),
+    tnt(25, ch("rmc-life", "RMC Life", "National", telerama!(1399), rmc("rmc_life"))),
     // News
     tnt(13, ch("bfmtv", "BFM TV", "News", telerama!(481), bfm("en-direct/"))),
     tnt(14, ch("cnews", "CNews", "News", Some("https://s1.dmcdn.net/u/DhmL1h00UJEql98f/720x720"), dm("x3b68jn"))),
@@ -419,6 +430,9 @@ mod tests {
                 (12, "gulli"),
                 (18, "t18"),
                 (22, "6ter"),
+                (23, "rmc-story"),
+                (24, "rmc-decouverte"),
+                (25, "rmc-life"),
                 (13, "bfmtv"),
                 (14, "cnews"),
                 (16, "franceinfo"),
@@ -442,7 +456,7 @@ mod tests {
         assert_eq!(cnews.group.as_deref(), Some("News"));
         assert_eq!(cnews.stream, "https://antenne.invalid/cnews");
         let protected: Vec<_> = catalog.channels.iter().filter(|c| c.protected).map(|c| c.id.as_str()).collect();
-        assert_eq!(protected, ["m6", "w9", "gulli", "6ter"]);
+        assert_eq!(protected, ["m6", "w9", "gulli", "6ter", "rmc-story", "rmc-decouverte", "rmc-life"]);
         let groups: HashSet<_> = catalog.channels.iter().filter_map(|c| c.group.clone()).collect();
         let expected = ["National", "News", "Sport", "Thematic", "International", "Radio", "Regional", "Overseas", "Local"];
         assert_eq!(groups, expected.iter().map(ToString::to_string).collect());
@@ -468,6 +482,7 @@ mod tests {
         assert_eq!(find("france-2").unwrap().source, Source::FranceTv { si_id: "006194ea-117d-4bcf-94a9-153d999c59ae" });
         assert_eq!(find("tvr").unwrap().source, Source::EasyBroadcast { tenant: "captaprod", event: "54_tvr_vtucuxt" });
         assert_eq!(find("6ter").unwrap().source, m6("6T"));
+        assert_eq!(find("rmc-life").unwrap().source, rmc("rmc_life"));
         assert_eq!(find("nope"), None);
     }
 }
