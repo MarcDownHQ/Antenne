@@ -24,6 +24,8 @@ else is plain Rust over those traits, so it builds and is tested on the host.
 | `bfm` | The BFM live pages |
 | `sites` | Kick, Equidia, EasyBroadcast, `HDR_VISIO`, Ultimedia, TV Monaco |
 | `m6plus` | The M6+ pairing, its signed calls and box token, the lives, DRMtoday's license token and licenses |
+| `rmc` | The RMC BFM Play TV code sign-in, its refresh and access tokens, the lives and their play token, licenses |
+| `drmtoday` | Posting a CDM message to DRMtoday and unwrapping its answer, for M6+ and RMC BFM Play |
 | `html` | Reading an attribute or a JSON block out of a page |
 | `testing` | `FakeHttp` (answers by URL, in turn), `FakeStorage`, fixtures (tests only) |
 
@@ -35,14 +37,14 @@ else is plain Rust over those traits, so it builds and is tested on the host.
 2. The entry's `Source` picks the resolver, which asks the service and returns a `Playback`: the address, and for
    Dailymotion a relay with a Chrome handshake and the filter on.
 3. Through a relay, every answer of the stream comes back through `filter`, which only rewrites Dailymotion masters.
-4. A playback with `drm` (the M6+ channels) is always relayed: Nightglass's CDM asks for its keys through the
+4. A playback with `drm` (the M6+ and RMC BFM Play channels) is always relayed: Nightglass's CDM asks for its keys through the
    `license` export, which Antenne sends to the license server, and the relay serves the player a clear stream.
 
 ## What is kept between calls
 
 Each call runs in a fresh instance, so anything worth keeping goes through `Storage`. Losing it costs requests,
-never a play: a failed `set` is ignored. The exception is the M6+ pairing: losing `m6:device` or `m6:account` means
-pairing again.
+never a play: a failed `set` is ignored. The exceptions are the sign-ins: losing `m6:device` or `m6:account` means
+pairing M6+ again, and losing `rmc:refresh` means entering an RMC BFM Play code again.
 
 | Key | Value | Lifetime | Why |
 | --- | --- | --- | --- |
@@ -55,6 +57,9 @@ pairing again.
 | `m6:account` | The M6+ account the device is paired with | No expiry, on disk | Until the viewer removes the pairing |
 | `m6:code` | The pairing code shown to the viewer | 300 s, on disk | Asked about on each try; still found after a restart |
 | `m6:token` | The box token | Until a minute before it expires (about 29 min), memory | Saves a pairing check and a token per play |
+| `rmc:refresh` | The RMC BFM Play refresh token | No expiry, on disk | Until the viewer signs the TV out or it expires |
+| `rmc:code` | The device code, the code shown to the viewer and the polling interval | What the service says (900 s), on disk | Asked about on each try; still found after a restart |
+| `rmc:token` | The access token | Until a minute before it expires (59 min), memory | Saves a renewal per play |
 
 ## Sources
 

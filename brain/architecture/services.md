@@ -164,13 +164,56 @@ license. A service certificate request (`08 04`) is answered the same way. A mal
 a 400 HTML page with `x-dt-resp-code: 10001`. With Google's Linux CDM 4.10.3112.0 (`secLevel` 3,
 `PLATFORM_UNVERIFIED` in `x-dt-client-info`) the license made the live's key usable, and it decrypted 1080p.
 
+## RMC BFM Play
+
+Observed on 2026-11-30 with the owner's free RMC BFM Play account, from the service's public TV and web endpoints.
+These lives are Widevine only; there is no clear variant (`bfmtv.com/rmc-story/en-direct/` is a 404 that names the BFM
+TV master).
+
+**TV sign-in** (`connect.rmcbfm.com`, AWS Cognito behind it; client id `6vkrdqltsl3uknu1d7ahra1lta`, public, no
+secret). Bodies are form-encoded; JSON is refused with 415.
+
+- Start: `POST /api/device/authorize` with `client_id` and `scope=openid`: `device_code` (a UUID), `user_code` (like
+  `434-JWP`), `verification_uri` `https://connect.rmcbfm.com/device`, `verification_uri_complete`
+  (`…/device?user_code=<code>`), `expires_in` 900, `interval` 5.
+- Poll: `POST /api/device/token` with `grant_type=urn:ietf:params:oauth:grant-type:device_code`, `device_code` and
+  `client_id`. Waiting: 200 `{"STATUS":"PENDING"}` (`SLOW_DOWN` when polled too fast). Approved: 200
+  `{"deviceCode","request_status":"ACCEPTED","access_token","id_token","refresh_token"}`, once; the next poll is 400
+  `{"errorCode":"NO_AUTH_REQUEST_FOUND"}`, as is an unknown code.
+- Tokens: the access and id tokens are JWTs of 1 h (`exp - iat` 3600); the refresh token is opaque.
+- Renewal: `POST /oauth2/token` with `grant_type=refresh_token`, `client_id` and `refresh_token`: 200
+  `{"access_token","id_token","refresh_token","expires_in":3600,"token_type":"Bearer"}`, the same refresh token back.
+- Sign out: Cognito's `RevokeToken` (`POST https://cognito-idp.eu-west-3.amazonaws.com/`, `X-Amz-Target:
+  AWSCognitoIdentityProviderService.RevokeToken`, `{"Token":<refresh>,"ClientId":…}`) answers 200 `{}`; the renewal
+  then answers 401 `{"errorCode":"EXPIRED_REFRESH_TOKEN"}`.
+
+**Lives**: `GET https://bff.rmcplus.fr/v1/page?page_type=player&page_id=<id>&model=androidtv-ott` with
+`Authorization: Bearer <access token>`. Ids `rmc_story`, `rmc_decouverte`, `rmc_life`. Without a valid token the
+answer is still 200, `sections[0].authent` true, and no `video`. Signed in, `sections[0].video` has `url`
+(`https://live-cdn-<rmcstor|rmcdeco|rmclife>-rmcbfm-fr-euw1.rmc.bct.nextradiotv.com/master.m3u8`), `format` `hls`,
+`is_live`, `debut_live`, `fin_live` (the current programme), and `drm`: `play_token` (a JWT of 24 h, `exp - iat`
+86400), `play_token_expires_at`, and the license servers, `widevine.license_server_url` being
+`https://lic.drmtoday.com/license-proxy-widevine/cenc/?specConform=true`.
+
+**Streams**: the master answers 307 to itself with a Broadpeak.io session (`bpkio_sessionid`), the server-side ad
+insertion. Version 6, independent segments, one French AAC audio rendition and three H.264 variants: 1080p
+(`avc1.4D4028`, 6.5 Mb/s), 720p (3.5 Mb/s), 540p (2 Mb/s), 25 fps. The master has 15 `EXT-X-SESSION-KEY` lines; each
+media playlist has an `EXT-X-KEY` `METHOD=SAMPLE-AES` for Widevine (a `pssh` in a `data:` URI), PlayReady and
+FairPlay (`skd://drmtoday?assetId=RMC_STORY…`). fMP4 with `EXT-X-MAP`, `cbcs` (`schm`) with a 1:9 pattern, 6 s
+segments on the `live-origin-*` host, a window of 11, `EXT-X-PROGRAM-DATE-TIME`.
+
+**License**: DRMtoday as for M6+, with `x-dt-auth-token: <play token>`; with `specConform=true` the answer is the bare
+license.
+
 ## Numbers and logos
 
 - **TNT numbers** (ARCOM numbering since 2025, per its deliberation 2025-06, read off the French Wikipedia table
   that cites it): France 2 is 2, France 3 3, France 4 4, France 5 5, M6 6, Arte 7, LCP 8, W9 9, Gulli 12, BFM TV 13,
-  CNews 14, franceinfo 16, T18 18, L'Équipe 21, 6ter 22. No service answer carries a number.
+  CNews 14, franceinfo 16, T18 18, L'Équipe 21, 6ter 22, RMC Story 23, RMC Découverte 24, RMC Life 25 (which replaced
+  Chérie 25 on 1 October 2025). No service answer carries a number.
 - **Télérama icons**: `https://focus.telerama.fr/500x500/0000/00/01/clear-<n>.png`, 500x500 PNGs; the 20 first used
-  answered 200. Added on 2026-11-26 and checked by eye: M6 118, W9 119, Gulli 482, 6ter 1403.
+  answered 200. Added on 2026-11-26 and checked by eye: M6 118, W9 119, Gulli 482, 6ter 1403. On 2026-11-30: RMC
+  Story 1402, RMC Découverte 1400, RMC Life 1399 (Chérie 25's id, now drawing the RMC Life logo).
 - **Dailymotion avatars**: `owner.avatar_720_url`, `s1/s2.dmcdn.net/u/<hash>/720x720`.
 
 ## Sources
@@ -178,3 +221,4 @@ a 400 HTML page with `x-dt-resp-code: 10001`. With Google's Linux CDM 4.10.3112.
 - [tests/fixtures/](../../tests/fixtures/README.md)
 - [smoke/src/main.rs](../../smoke/src/main.rs)
 - [src/m6plus.rs](../../src/m6plus.rs)
+- [src/rmc.rs](../../src/rmc.rs)

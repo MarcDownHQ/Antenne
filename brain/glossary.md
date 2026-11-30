@@ -50,3 +50,13 @@ every license request.
 their account.
 
 **Box token**: the 30-minute JWT M6+ gives a paired TV (`getJwt`), sent as a bearer token to its other services.
+
+**Device code**: RMC BFM Play's TV sign-in. The TV gets a `device_code` it keeps to itself and a `user_code` (like
+`434-JWP`) the viewer enters at connect.rmcbfm.com/device; once they did, polling with the device code gives the
+TV its tokens.
+
+**Refresh token**: the long-lived, opaque token RMC BFM Play gives a signed-in TV, which buys a new one-hour access
+token. Antenne keeps it on disk; revoking it signs the TV out.
+
+**Play token**: DRMtoday's token for one RMC BFM Play live, handed out with the live in its page, valid 24 h and sent as
+`x-dt-auth-token` with every license request of that live.

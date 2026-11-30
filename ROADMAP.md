@@ -40,6 +40,9 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 - [x] M6+ (M6, W9, Gulli, 6ter) as protected channels, on Nightglass contract 0.5.0. Decided: sign-in by the M6+ TV
       pairing code only, never a password; the pairing checked before each box token, since M6+ keeps issuing
       tokens after a removal; the license token carried in the playback's context.
+- [x] RMC BFM Play (RMC Story, RMC Découverte, RMC Life) as protected channels. Decided: sign-in by the TV device
+      code only, never a password; the refresh token is the whole sign-in; the play token and its license address
+      carried in the playback's context.
 
 ## Later
 
@@ -49,6 +52,6 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 
 ## Not planned
 
-- The other DRM or sign-in channels (TF1+, RMC BFM Play, Novo19, myCanal) for now: each is its own sign-in to build.
+- The other DRM or sign-in channels (TF1+, Novo19, myCanal) for now: each is its own sign-in to build.
 - YouTube lives (RTL, TV7 Bordeaux, LMTV, TLC, TV Vendée): getting HLS out of YouTube is its own problem.
 - Twitch (TL7's event channel).
