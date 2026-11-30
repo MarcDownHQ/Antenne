@@ -21,9 +21,9 @@ Small, concrete work: fixes, chores, decisions to make before a roadmap item sta
          multi-view (see `brain/features/m6plus.md`).
       2. The helper sends a session's `keys` after the `done` of its `updateSession`; the client reads the keys
          when `done` arrives, so a license can fail with "The licence holds no key Nightglass may use (none)".
-- [ ] **Play-time prompts.** Nightglass shows an `action-required` from `stream-url` as a 15 s notice and does not
-      ask again, so the viewer must play the channel again after entering the code. Decide with Nightglass whether
-      the player should poll like the Sources screen does.
+- [x] **Play-time prompts.** Nightglass now shows an `action-required` from `stream-url` in a window with the code
+      and asks again on its own: on 2026-11-30 M6 started within 7.5 s of the pairing's approval, without playing
+      the channel again.
 
 ## Small work
 
