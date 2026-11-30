@@ -25,6 +25,13 @@ Small, concrete work: fixes, chores, decisions to make before a roadmap item sta
       and asks again on its own: on 2026-11-30 M6 started within 7.5 s of the pairing's approval, without playing
       the channel again.
 
+- [ ] **RMC BFM Play splices.** The Broadpeak streams of RMC BFM Play put `EXT-X-DISCONTINUITY` at programme and
+      ad splices. Nightglass #48's decoded HLS path does not handle it: crossing one on RMC Découverte on 2026-11-30
+      stepped the video's timestamps back 0.6 s and drifted sound and picture 1.2 s apart for about 10 s (see
+      `brain/features/rmc.md`). Reported to Nightglass; require the release that handles it in the README.
+- [ ] **RMC BFM Play refresh token lifetime.** Not measured; the connect site's own refresh cookie lasts about 180
+      days. When it ends, renewal is refused and the viewer is asked for a code again.
+
 ## Small work
 
 - [ ] EasyBroadcast with `token_authentication` on appends the token to the master only; the service also wants it

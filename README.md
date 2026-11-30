@@ -16,7 +16,8 @@ again since [PR #44](https://github.com/MarcDownHQ/nightglass/pull/44) (see [TOD
 plugin contract 0.5.0 of Nightglass [PR #47](https://github.com/MarcDownHQ/nightglass/pull/47) and
 [PR #48](https://github.com/MarcDownHQ/nightglass/pull/48) (Widevine), not merged yet, so it needs a Nightglass
 release that includes them. The M6+ channels played at 1080p on 2026-11-26 once two Nightglass decryption bugs were
-worked around outside Antenne (see [TODO.md](TODO.md)). No replay and no programme guide yet (see
+worked around outside Antenne (see [TODO.md](TODO.md)); the RMC BFM Play channels played at 1080p through Nightglass
+#48 on 2026-11-30, with a short A-V drift at the stream's splices. No replay and no programme guide yet (see
 [ROADMAP.md](ROADMAP.md)).
 
 ## Install
