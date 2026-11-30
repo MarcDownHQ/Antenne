@@ -1,0 +1,46 @@
+{
+  "id": "yhNhjw3Bl3KPJwo2Zj1BsWIMpxADrS6U",
+  "sections": [
+    {
+      "id": "rmc_story",
+      "titre": "APOLLINE MATIN",
+      "type": "player",
+      "video": {
+        "id": "hpHNDYBDE5uzNjt0l5SAi_cDqeEtyaAQ",
+        "url": "https://live-cdn-rmcstor-rmcbfm-fr-euw1.rmc.bct.nextradiotv.com/master.m3u8",
+        "format": "hls",
+        "is_live": true,
+        "duration": 3600,
+        "integrations": {
+          "bitmovin": {
+            "videoId": "rmc_story",
+            "isLive": true,
+            "videoTitle": "RMC Story - APOLLINE MATIN (live)"
+          }
+        },
+        "drm": {
+          "play_token": "play.token.story",
+          "play_token_expires_at": 1796106953,
+          "widevine": {
+            "license_server_url": "https://lic.drmtoday.com/license-proxy-widevine/cenc/?specConform=true"
+          },
+          "playready": {
+            "license_server_url": "https://lic.drmtoday.com/license-proxy-headerauth/drmtoday/RightsManager.asmx?specConform=true"
+          },
+          "fairplay": {
+            "license_server_url": "https://lic.drmtoday.com/license-server-fairplay/",
+            "certificate_url": "https://lic.drmtoday.com/license-server-fairplay/cert/4caf59ef-b2c9-4eae-a377-095fcd735b19"
+          }
+        },
+        "debut_live": "2026-11-30T06:54:00.000+01:00",
+        "fin_live": "2026-11-30T08:30:00.000+01:00"
+      },
+      "authent": true
+    },
+    {
+      "id": "live",
+      "type": "rail",
+      "items": []
+    }
+  ]
+}

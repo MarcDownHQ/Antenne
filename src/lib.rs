@@ -14,6 +14,7 @@ mod html;
 pub mod m6plus;
 pub mod model;
 pub mod provider;
+pub mod rmc;
 pub mod sites;
 
 #[cfg(test)]
