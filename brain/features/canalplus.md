@@ -67,6 +67,6 @@ As facts only, none in the catalog. An anonymous visitor's list (group 1 of `Ini
 ## Sources
 
 - [src/canalplus.rs](../../src/canalplus.rs)
-- [src/ids.rs](../../src/ids.rs)
+- [src/host.rs](../../src/host.rs)
 - [src/catalog.rs](../../src/catalog.rs)
 - [src/provider.rs](../../src/provider.rs)

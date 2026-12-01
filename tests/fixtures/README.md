@@ -7,3 +7,7 @@ The RMC BFM Play page (`rmc-page-rmc-story.json`) was captured signed in on 2026
 
 The canalplus.com answers (`canalplus-*.json`) were captured anonymously on 2026-12-01; the Pass, live and route
 tokens are replaced and the channel list is cut to four channels.
+
+The TF1+ mediainfo answers (`tf1-mediainfo-*.json`) were captured on 2026-12-01, LCI and TFX without an account and
+TF1 signed in as a TV; they keep `delivery` and a few `media` fields, the delivery tokens in the addresses replaced by
+`JWT` and Broadpeak's session id by `SESSION`.

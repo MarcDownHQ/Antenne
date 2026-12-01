@@ -15,7 +15,7 @@ else is plain Rust over those traits, so it builds and is tested on the host.
 | Module | Role |
 | --- | --- |
 | `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
-| `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent |
+| `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent, random bytes, hex and v4 UUIDs |
 | `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `filter`, `license`, the replay and video errors, the clock |
 | `catalog` | The compiled-in channel table and its `Source` for each channel |
 | `dailymotion` | Metadata, master checks, retries, the ladder memory |
@@ -26,7 +26,7 @@ else is plain Rust over those traits, so it builds and is tested on the host.
 | `m6plus` | The M6+ pairing, its signed calls and box token, the lives, DRMtoday's license token and licenses |
 | `rmc` | The RMC BFM Play TV code sign-in, its refresh and access tokens, the lives and their play token, licenses |
 | `canalplus` | canalplus.com's anonymous Pass token, its live channel list and stream routes, licenses |
-| `ids` | Random device ids and hex, for M6+ and canalplus.com |
+| `tf1plus` | The TF1+ TV code sign-in, its rotating refresh token and access token, the mediainfo lookup of the clear lives |
 | `drmtoday` | Posting a CDM message to DRMtoday and unwrapping its answer, for M6+ and RMC BFM Play |
 | `html` | Reading an attribute or a JSON block out of a page |
 | `testing` | `FakeHttp` (answers by URL, in turn), `FakeStorage`, fixtures (tests only) |
@@ -46,8 +46,8 @@ else is plain Rust over those traits, so it builds and is tested on the host.
 
 Each call runs in a fresh instance, so anything worth keeping goes through `Storage`. Losing it costs requests,
 never a play: a failed `set` is ignored. The exceptions are the sign-ins: losing `m6:device` or `m6:account` means
-pairing M6+ again, and losing `rmc:refresh` means entering an RMC BFM Play code again. canalplus.com keeps nothing:
-each play asks for a new anonymous token.
+pairing M6+ again, and losing `rmc:refresh` or `tf1:refresh` means entering an RMC BFM Play or TF1+ code again.
+canalplus.com keeps nothing: each play asks for a new anonymous token.
 
 | Key | Value | Lifetime | Why |
 | --- | --- | --- | --- |
@@ -63,6 +63,9 @@ each play asks for a new anonymous token.
 | `rmc:refresh` | The RMC BFM Play refresh token | No expiry, on disk | Until the viewer signs the TV out or it expires |
 | `rmc:code` | The device code, the code shown to the viewer and the polling interval | What the service says (900 s), on disk | Asked about on each try; still found after a restart |
 | `rmc:token` | The access token | Until a minute before it expires (59 min), memory | Saves a renewal per play |
+| `tf1:refresh` | The TF1+ TV refresh token, replaced on each renewal | No expiry, on disk | Until the viewer disconnects the TV or it expires |
+| `tf1:code` | The device code, the code shown to the viewer, the polling interval and the sign-in's funnel id | What the service says (300 s), on disk | Asked about on each try; still found after a restart |
+| `tf1:token` | The TV access token | Until a minute before it expires (11 h 59 min), memory | Saves a renewal per play |
 
 ## Sources
 
@@ -70,5 +73,6 @@ each play asks for a new anonymous token.
 - [src/wasm.rs](../../src/wasm.rs)
 - [src/model.rs](../../src/model.rs)
 - [src/host.rs](../../src/host.rs)
+- [src/tf1plus.rs](../../src/tf1plus.rs)
 - [src/provider.rs](../../src/provider.rs)
 - [src/testing.rs](../../src/testing.rs)

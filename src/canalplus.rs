@@ -5,8 +5,7 @@ use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use serde_json::{Value, json};
 
-use crate::host::{Http, Request};
-use crate::ids;
+use crate::host::{Http, Request, hex, random, random_uuid};
 use crate::model::{Drm, Error, LicenseRequest, Manifest, Playback};
 
 const PASS: &str = "https://pass-api-v2.canal-plus.com/provider/services/cpfra-fr/public/createToken";
@@ -20,8 +19,8 @@ pub const SERVICE: &str = "canalplus";
 pub fn resolve(http: &impl Http, epg: u32, now_ms: u64) -> Result<Playback, Error> {
     let pass = http.json(&Request::post(PASS, PASS_FORM.into()).header("Content-Type", "application/x-www-form-urlencoded"))?;
     let token = pass["response"]["passToken"].as_str().ok_or_else(|| bad("no anonymous Pass token"))?;
-    let user = ids::uuid(ids::random()?);
-    let device = format!("{now_ms}-{}", ids::hex(&ids::random::<6>()?));
+    let user = random_uuid()?;
+    let device = format!("{now_ms}-{}", hex(&random::<6>()?));
     let body = json!({ "ServiceRequest": { "InData": {
         "PassData": { "Id": 0, "Token": token },
         "UserKeyId": user,

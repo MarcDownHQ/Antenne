@@ -45,6 +45,9 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
       carried in the playback's context.
 - [x] CStar from canalplus.com as a protected channel. Decided: no account, the anonymous token canalplus.com's web
       player gets, asked for on each play; CNews stays on Dailymotion after a comparison (see decisions).
+- [x] TF1+ (TF1, TMC, TFX, TF1 Séries Films, Novo19, LCI) as clear lives. Decided: sign-in by the TF1+ TV device
+      code for the five that need an account, LCI without one, the broadcast feed over Broadpeak's ad-insertion one,
+      and Novo19 from TF1+ rather than its Widevine live at Red Bee.
 
 ## Later
 
@@ -54,9 +57,8 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 
 ## Not planned
 
-- The other DRM or sign-in channels (TF1+, Novo19, the myCanal subscriber channels) for now: each is its own sign-in
-  to build. canalplus.com's other free channels (CANAL+ en clair, CNews Prime, Europe 1 TV, Sport+, After Foot TV,
-  CANAL+LIVE 19, Red Bull TV) are listed in [brain/features/canalplus.md](brain/features/canalplus.md) and not
-  planned.
+- The other DRM or sign-in channels (the myCanal subscriber channels) for now: each is its own sign-in to build.
+  canalplus.com's other free channels (CANAL+ en clair, CNews Prime, Europe 1 TV, Sport+, After Foot TV, CANAL+LIVE
+  19, Red Bull TV) are listed in [brain/features/canalplus.md](brain/features/canalplus.md) and not planned.
 - YouTube lives (RTL, TV7 Bordeaux, LMTV, TLC, TV Vendée): getting HLS out of YouTube is its own problem.
 - Twitch (TL7's event channel).

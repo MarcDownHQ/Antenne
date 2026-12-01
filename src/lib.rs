@@ -12,12 +12,12 @@ pub mod francetv;
 mod hls;
 pub mod host;
 mod html;
-mod ids;
 pub mod m6plus;
 pub mod model;
 pub mod provider;
 pub mod rmc;
 pub mod sites;
+pub mod tf1plus;
 
 #[cfg(test)]
 mod testing;

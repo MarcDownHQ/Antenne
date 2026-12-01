@@ -1,0 +1,23 @@
+{
+ "delivery": {
+  "code": 200,
+  "url": "https://alive-tf1-hls-ssai.cdn-0.diff.tf1.fr/9023effe3c16b047fda6d28aa3c55478/JWT/prod/TF1/cmaf-ssai/out/TF1.m3u8",
+  "country": "FR",
+  "format": "hls",
+  "level": "Short",
+  "stream-id": "L_TF1_hls_nodrm_nomax",
+  "fallback": {
+   "code": 200,
+   "url": "https://alive-tf1-hls.cdn-0.diff.tf1.fr/JWT/prod/TF1/cmaf/out/TF1.m3u8",
+   "country": "",
+   "format": "hls"
+  }
+ },
+ "media": {
+  "id": "L_TF1",
+  "type": "live",
+  "title": "Petits secrets en famille",
+  "geolock": true,
+  "channel": "tf1"
+ }
+}

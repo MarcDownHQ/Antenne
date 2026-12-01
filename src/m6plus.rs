@@ -8,8 +8,7 @@ use serde_json::Value;
 use sha1::Sha1;
 
 use crate::drmtoday::{self, LICENSE};
-use crate::host::{Http, Request, Storage, encode};
-use crate::ids;
+use crate::host::{Http, Request, Storage, encode, hex, random_uuid};
 use crate::model::{Drm, Error, LicenseRequest, Manifest, Playback, Prompt};
 
 pub const PAIRING_URL: &str = "https://www.m6.fr/device-pairing";
@@ -118,7 +117,7 @@ fn device(storage: &impl Storage) -> Result<String, Error> {
     if let Some(device) = storage.get(DEVICE) {
         return Ok(device);
     }
-    let device = ids::uuid(ids::random()?);
+    let device = random_uuid()?;
     let _ = storage.set(DEVICE, &device, None, true);
     Ok(device)
 }
@@ -208,7 +207,7 @@ fn signed(request: Request, path: &str, fields: &[(&str, &str)], device: &str, n
     request
         .header("X-Customer-Name", CUSTOMER)
         .header("x-auth-device-id", device)
-        .header("X-Auth-Token", &ids::hex(&mac.finalize().into_bytes()))
+        .header("X-Auth-Token", &hex(&mac.finalize().into_bytes()))
         .header("X-Auth-Token-Timestamp", &now.to_string())
 }
 
@@ -460,7 +459,7 @@ pub mod tests {
     }
 
     #[test]
-    fn expiries_need_a_readable_payload() {
+    fn an_unreadable_token_has_no_expiry() {
         assert_eq!(expiry("a.!!.c"), None);
     }
 }

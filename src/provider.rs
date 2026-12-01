@@ -3,7 +3,7 @@
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
 use crate::model::{Catalog, Config, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo};
-use crate::{bfm, canalplus, dailymotion, francetv, hls, m6plus, rmc, sites};
+use crate::{bfm, canalplus, dailymotion, francetv, hls, m6plus, rmc, sites, tf1plus};
 
 pub const ID: &str = "antenne";
 pub const NAME: &str = "Antenne";
@@ -37,6 +37,7 @@ pub fn stream_url(http: &impl Http, storage: &impl Storage, _config: &Config, ch
         Source::M6plus { code } => m6plus::resolve(http, storage, code, now()),
         Source::Rmc { page } => rmc::resolve(http, storage, page, now()),
         Source::Canalplus { epg } => canalplus::resolve(http, epg, now_ms()),
+        Source::Tf1plus { live } => tf1plus::resolve(http, storage, live),
         Source::Static { url } => Ok(Playback::direct(url)),
     }
 }
@@ -154,6 +155,21 @@ mod tests {
     }
 
     #[test]
+    fn tf1_plus_channels_resolve_to_their_clear_live() {
+        use crate::tf1plus::tests::{LCI, START, TF1, signed_in};
+        let http = FakeHttp::new().on(LCI, 200, &fixture("tf1-mediainfo-lci.json")).on(TF1, 200, &fixture("tf1-mediainfo-tf1.json"));
+        let lci = stream_url(&http, &FakeStorage::new(), &Vec::new(), "lci").unwrap();
+        assert!(lci.url.ends_with("/LCI.m3u8") && lci.drm.is_none());
+        assert!(stream_url(&http, &signed_in(), &Vec::new(), "tf1").unwrap().url.ends_with("/cmaf/out/TF1.m3u8"));
+        let refused = http.on("https://mediainfo.tf1.fr/*", 200, &fixture("tf1-mediainfo-refused.json")).on(
+            START,
+            200,
+            r#"{"device_code":"d","user_code":"c"}"#,
+        );
+        assert!(matches!(stream_url(&refused, &FakeStorage::new(), &Vec::new(), "tfx"), Err(Error::ActionRequired(_))));
+    }
+
+    #[test]
     fn rmc_channels_resolve_to_a_widevine_live_and_get_their_license() {
         use crate::rmc::tests::{LICENSE, PAGE_STORY, signed_in};
         let http = FakeHttp::new().on(PAGE_STORY, 200, &fixture("rmc-page-rmc-story.json")).on(LICENSE, 200, "\u{8}\u{5}");
@@ -194,7 +210,10 @@ mod tests {
     #[test]
     fn unknown_channels_and_replays_are_clear_errors() {
         let none = FakeHttp::new();
-        assert_eq!(stream_url(&none, &FakeStorage::new(), &Vec::new(), "tf1"), Err(Error::BadResponse("unknown channel: tf1".into())));
+        assert_eq!(
+            stream_url(&none, &FakeStorage::new(), &Vec::new(), "culturebox"),
+            Err(Error::BadResponse("unknown channel: culturebox".into()))
+        );
         assert!(matches!(catchup_url("cnews"), Err(Error::BadResponse(m)) if m.contains("no replay")));
         assert!(episodes().is_err());
         assert!(matches!(video_url("jt-20h"), Err(Error::BadResponse(m)) if m.contains("live channels only")));
