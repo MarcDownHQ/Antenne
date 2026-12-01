@@ -4,3 +4,7 @@ Real answers of the services, captured with curl on 2026-11-20 and trimmed to wh
 shortened or replaced; the shapes are untouched.
 
 The RMC BFM Play page (`rmc-page-rmc-story.json`) was captured signed in on 2026-11-30; its play token is replaced.
+
+The TF1+ mediainfo answers (`tf1-mediainfo-*.json`) were captured on 2026-12-01, LCI and TFX without an account and
+TF1 signed in as a TV; they keep `delivery` and a few `media` fields, the delivery tokens in the addresses replaced by
+`JWT` and Broadpeak's session id by `SESSION`.

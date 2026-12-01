@@ -205,15 +205,62 @@ segments on the `live-origin-*` host, a window of 11, `EXT-X-PROGRAM-DATE-TIME`.
 **License**: DRMtoday as for M6+, with `x-dt-auth-token: <play token>`; with `specConform=true` the answer is the bare
 license.
 
+## TF1+
+
+Observed on 2026-12-01 with the owner's free TF1+ account, signed in as a TV.
+
+**Lookup**: `GET https://mediainfo.tf1.fr/mediainfocombo/<live>?context=MYTF1&format=hls`, with `Authorization: Bearer
+<TV access token>` once signed in. Lives: `L_TF1`, `L_TMC`, `L_TFX`, `L_TF1-SERIES-FILMS`, `L_LCI`, `L_NOVO19`.
+Always HTTP 200; the real status is `delivery.code`:
+
+- 200 with `delivery.url`, the HLS master. Without a token, only `L_LCI` answers 200; the five others answer 403
+  `"Permission insuffisante"`. With the TV token all six answer 200, `delivery.level` `"Short"`, `stream-id`
+  `<live>_hls_nodrm_nomax`, no `drms`.
+- `L_TF1` and, since the 2026-11-25 survey, `L_TMC` point at Broadpeak's ad-insertion hosts
+  (`alive-tf1-hls-ssai…`, `alive-tmc-hls-ssai…`) and add `delivery.fallback` with its own `code` and `url`, the
+  plain broadcast feed (`alive-<ch>-hls.cdn-0.diff.tf1.fr/<JWT>/prod/<CH>/cmaf/out/<CH>.m3u8`). The ad-insertion
+  master first answers 307 to a relative address with `bpkio_sessionid`, and its media playlists hold about 3,650
+  segments (3.9 h); the fallback's hold about 15 (1 min). mpv 0.41's ffmpeg follows the 307 and resolves the variants
+  against the redirected address (12 s of `L_TF1` played from it).
+- The path's JWT is the delivery token, valid 4 h.
+
+**Streams**: clear fMP4 HLS, no `EXT-X-KEY`; 720p at most (Novo19 1080p), AAC audio in separate renditions. **TF1's CDN
+refuses some User-Agents with a 403**, on the master as on the segments: `Lavf`, `libmpv`, `VLC/3.0`,
+`Python-urllib` and `Python` are refused; curl's, a browser's, `mpv 0.39`, `nightglass`, an empty one and no header at
+all pass. The playback therefore carries `User-Agent: <browser UA>`, which Nightglass hands mpv for the master and the
+segments.
+
+**TV sign-in**: host `https://smart-tv-vidaa.prod.p.tf1.fr/user/token`, JSON bodies, no client id.
+
+- `POST device/code` with `{"funnel_id": "<random UUID>"}`: `device_code`, `user_code` (`NNNN-NNNN`),
+  `verification_uri` `https://www.tf1.fr/tv`, `verification_uri_complete` with `?user_code=`, `expires_in` 300,
+  `interval` 10.
+- `POST oauth2` with `{"grant_type": "urn:ietf:params:oauth:grant-type:device_code:with_consent_ids", "device_code",
+  "consent_ids": [], "funnel_id"}`: 403 `{"error": "authorization_pending"}` until the code is confirmed, then 200
+  `access_token` (12 h), `expires_in` 43200, `refresh_token`, `right` `"SHORT"`. An expired or used device code
+  answers 401 `expired_token`.
+- `POST oauth2` with `{"grant_type": "smart_tv_refresh_token_with_consent_ids", "refresh_token", "consent_ids": []}`:
+  a new access token and a **new refresh token**; the old one then answers 401 `"unexpected refresh token: not
+  found"`.
+- The viewer confirms the code at `tf1.fr/tv`, signed in to TF1+.
+
+**Signing a TV out**: the account page's "Appareils connectés" lists each refresh session (the TV shows as
+`SmartTV`) and disconnects one. After that, its refresh token answers 401 as above; an access token it already
+issued keeps working until it expires (seen: still 200 at mediainfo right after).
+
 ## Numbers and logos
 
 - **TNT numbers** (ARCOM numbering since 2025, per its deliberation 2025-06, read off the French Wikipedia table
-  that cites it): France 2 is 2, France 3 3, France 4 4, France 5 5, M6 6, Arte 7, LCP 8, W9 9, Gulli 12, BFM TV 13,
-  CNews 14, franceinfo 16, T18 18, L'Équipe 21, 6ter 22, RMC Story 23, RMC Découverte 24, RMC Life 25 (which replaced
-  Chérie 25 on 1 October 2025). No service answer carries a number.
+  that cites it): TF1 is 1, France 2 2, France 3 3, France 4 4, France 5 5, M6 6, Arte 7, LCP 8, W9 9, TMC 10, TFX 11, Gulli 12, BFM TV 13,
+  CNews 14, LCI 15 (it left 26 for the news block on 6 June 2025), franceinfo 16, T18 18, Novo19 19 (on air since
+  1 September 2025), TF1 Séries Films 20, L'Équipe 21, 6ter 22, RMC Story 23, RMC Découverte 24, RMC Life 25 (which
+  replaced Chérie 25 on 1 October 2025). The TF1 group's were checked against the press coverage of the 2025
+  renumbering on 2026-12-01. No service answer carries a number.
 - **Télérama icons**: `https://focus.telerama.fr/500x500/0000/00/01/clear-<n>.png`, 500x500 PNGs; the 20 first used
   answered 200. Added on 2026-11-26 and checked by eye: M6 118, W9 119, Gulli 482, 6ter 1403. On 2026-11-30: RMC
-  Story 1402, RMC Découverte 1400, RMC Life 1399 (Chérie 25's id, now drawing the RMC Life logo).
+  Story 1402, RMC Découverte 1400, RMC Life 1399 (Chérie 25's id, now drawing the RMC Life logo). On 2026-12-01:
+  TF1 192, TMC 195, TFX 446, TF1 Séries Films 1404, LCI 112, Novo19 4138 (found by scanning ids), each checked by
+  eye.
 - **Dailymotion avatars**: `owner.avatar_720_url`, `s1/s2.dmcdn.net/u/<hash>/720x720`.
 
 ## Sources
@@ -222,3 +269,4 @@ license.
 - [smoke/src/main.rs](../../smoke/src/main.rs)
 - [src/m6plus.rs](../../src/m6plus.rs)
 - [src/rmc.rs](../../src/rmc.rs)
+- [src/tf1plus.rs](../../src/tf1plus.rs)

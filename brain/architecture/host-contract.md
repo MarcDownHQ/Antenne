@@ -10,7 +10,7 @@ it was vendored; an older Nightglass does not load Antenne.
 | --- | --- |
 | `describe` | Id `antenne`, name "Antenne", no fields, `resolves-streams: true`, one preset ("French live TV") with an empty config |
 | `load-catalog` | The compiled-in channels; no network call |
-| `stream-url` | Resolves the channel's live now (see the features); `action-required` while M6+ or RMC BFM Play waits for its sign-in code |
+| `stream-url` | Resolves the channel's live now (see the features); `action-required` while M6+, RMC BFM Play or TF1+ waits for its sign-in code |
 | `catchup-url` | An error: no replay yet |
 | `episodes`, `movie-url`, `episode-url` | An error: live channels only |
 | `filter` | Cuts Dailymotion masters to one encoder; everything else unchanged |

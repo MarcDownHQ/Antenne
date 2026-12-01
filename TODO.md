@@ -32,6 +32,13 @@ Small, concrete work: fixes, chores, decisions to make before a roadmap item sta
 - [ ] **RMC BFM Play refresh token lifetime.** Not measured; the connect site's own refresh cookie lasts about 180
       days. When it ends, renewal is refused and the viewer is asked for a code again.
 
+- [ ] **TF1+ plays longer than 4 hours.** The address mediainfo gives carries a delivery token valid 4 h; what the
+      stream does once it expires mid-play was not observed. TF1's own player asks mediainfo again every minute. If
+      it stops, Nightglass would have to ask `stream-url` again, or Antenne relay and refresh the master.
+- [ ] **TF1+ refresh token lifetime.** The TV's refresh token is replaced at each renewal; how long an unused one
+      lasts was not measured (the web one's cookie lasts about 182 days). When it ends, the viewer is asked for a code
+      again.
+
 ## Small work
 
 - [ ] EasyBroadcast with `token_authentication` on appends the token to the master only; the service also wants it

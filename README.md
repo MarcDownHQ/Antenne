@@ -4,8 +4,9 @@
 
 French live TV for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
-Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 102 French live channels. The national
-public channels and the France 3 editions come from France Télévisions, CNews, L'Équipe, T18 and the radios with a
+Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 108 French live channels. The national
+public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and
+Novo19 from TF1+, CNews, L'Équipe, T18 and the radios with a
 video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W9, Gulli and 6ter from M6+, RMC Story, RMC
 Découverte and RMC Life from RMC BFM Play, plus Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since most are signed
 and short-lived.
@@ -17,7 +18,8 @@ plugin contract 0.5.0 of Nightglass [PR #47](https://github.com/MarcDownHQ/night
 [PR #48](https://github.com/MarcDownHQ/nightglass/pull/48) (Widevine), not merged yet, so it needs a Nightglass
 release that includes them. The M6+ channels played at 1080p on 2026-11-26 once two Nightglass decryption bugs were
 worked around outside Antenne (see [TODO.md](TODO.md)); the RMC BFM Play channels played at 1080p through Nightglass
-#48 on 2026-11-30, with a short A-V drift at the stream's splices. No replay and no programme guide yet (see
+#48 on 2026-11-30, with a short A-V drift at the stream's splices; the six TF1+ channels played in Nightglass on
+2026-12-01 (Novo19 at 1080p, the others at 720p). No replay and no programme guide yet (see
 [ROADMAP.md](ROADMAP.md)).
 
 ## Install
@@ -54,6 +56,16 @@ These three are Widevine and need a free RMC BFM Play account:
 3. Antenne is now signed in as a TV of that account; it keeps the token the service gives a TV, never a password.
    Signing that TV out of the account brings the code back on the next play.
 
+### TF1, TMC, TFX, TF1 Séries Films and Novo19
+
+These five are clear but need a free TF1+ account; LCI plays without one.
+
+1. Play one of them. Nightglass shows an eight-digit code like `1234-5678` and a link to
+   [tf1.fr/tv](https://www.tf1.fr/tv) with the code filled in: open it on a phone or a computer, sign in to TF1+ and
+   confirm within five minutes. The channel starts on its own a few seconds later.
+2. Antenne is now signed in as a TV of that account; it keeps the token the service gives a TV, never a password.
+   Disconnecting that TV in the account's "Appareils connectés" brings the code back the next time Nightglass starts.
+
 ## How it works
 
 `load-catalog` returns a channel table compiled into the plugin, grouped (National, News, Sport, Thematic,
@@ -70,6 +82,9 @@ channel when it is played:
   decrypts and plays it.
 - **RMC BFM Play**: Antenne signs in as an RMC BFM Play TV by a device code, reads the channel's page for its Widevine
   HLS live and play token, and sends the CDM's license requests to DRMtoday through the `license` export.
+- **TF1+**: TF1's mediainfo gives a clear HLS live, the broadcast feed rather than Broadpeak's ad-insertion one. LCI
+  needs no account; for the others Antenne signs in as a TF1+ TV by a device code. TF1's CDN refuses libmpv's
+  User-Agent, so the playback carries a browser one.
 - **The rest**: Kick, the Equidia racing API, EasyBroadcast, `HDR_VISIO` and Ultimedia players, TV Monaco's API,
   and a few fixed addresses.
 
