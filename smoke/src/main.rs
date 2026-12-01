@@ -8,7 +8,7 @@ use std::fmt::Write;
 use std::process::ExitCode;
 
 use antenne::host::{Http, Request, Response, Storage};
-use antenne::model::{Browser, Error, Media, Playback};
+use antenne::model::{Browser, Error, Manifest, Media, Playback};
 use antenne::provider;
 use reqwest::Url;
 use wreq_util::Emulation;
@@ -38,9 +38,13 @@ impl Client {
         self.runtime.block_on(async {
             match request.browser {
                 None => {
-                    let mut builder = self.plain.get(&request.url);
+                    let method = reqwest::Method::from_bytes(request.method.as_bytes()).map_err(|e| network(&e))?;
+                    let mut builder = self.plain.request(method, &request.url);
                     for (k, v) in &request.headers {
                         builder = builder.header(k, v);
+                    }
+                    if let Some(body) = &request.body {
+                        builder = builder.body(body.clone());
                     }
                     let r = builder.send().await.map_err(|e| network(&e))?;
                     let (status, url) = (r.status().as_u16(), r.url().to_string());
@@ -50,9 +54,13 @@ impl Client {
                 }
                 Some(browser) => {
                     let client = if browser == Browser::Firefox { &self.firefox } else { &self.chrome };
-                    let mut builder = client.get(&request.url);
+                    let method = wreq::Method::from_bytes(request.method.as_bytes()).map_err(|e| network(&e))?;
+                    let mut builder = client.request(method, &request.url);
                     for (k, v) in &request.headers {
                         builder = builder.header(k.as_str(), v.as_str());
+                    }
+                    if let Some(body) = &request.body {
+                        builder = builder.body(body.clone());
                     }
                     let r = builder.send().await.map_err(|e| network(&e))?;
                     let (status, url) = (r.status().as_u16(), r.uri().to_string());
@@ -116,6 +124,9 @@ fn check(client: &Client, storage: &Memory, playback: &Playback) -> Result<Strin
         body = provider::filter(storage, &Vec::new(), &at, Media { content_type: None, body }).body;
     }
     let text = String::from_utf8_lossy(&body).into_owned();
+    if playback.drm.as_ref().is_some_and(|d| d.manifest == Manifest::Dash) || text.trim_start().starts_with("<?xml") {
+        return dash(&text);
+    }
     if !text.starts_with("#EXTM3U") {
         return Err("the master is not a playlist".into());
     }
@@ -146,6 +157,18 @@ fn check(client: &Client, storage: &Memory, playback: &Playback) -> Result<Strin
         return Err(format!("no variants or no audio: {report}"));
     }
     Ok(report)
+}
+
+/// A DASH manifest is only read: its segments are encrypted, and the player gets the keys.
+fn dash(text: &str) -> Result<String, String> {
+    if !text.contains("<MPD") {
+        return Err("the manifest is not DASH".into());
+    }
+    let count = |needle: &str| text.matches(needle).count();
+    let widevine = text.contains("edef8ba9-79d6-4ace-a3c8-27dcd51d21ed");
+    let report =
+        format!("DASH, {} adaptation sets, {} representations, Widevine: {widevine}", count("<AdaptationSet"), count("<Representation"));
+    if count("<Representation") == 0 { Err(format!("no representations: {report}")) } else { Ok(report) }
 }
 
 fn main() -> ExitCode {
