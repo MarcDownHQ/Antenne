@@ -95,6 +95,28 @@ pub fn encode(value: &str) -> String {
     out
 }
 
+/// A random version 4 UUID.
+pub fn random_uuid() -> Result<String, Error> {
+    let mut bytes = [0u8; 16];
+    getrandom::fill(&mut bytes).map_err(|e| Error::BadResponse(format!("no random source: {e}")))?;
+    Ok(uuid(bytes))
+}
+
+fn uuid(mut bytes: [u8; 16]) -> String {
+    bytes[6] = bytes[6] & 0x0f | 0x40;
+    bytes[8] = bytes[8] & 0x3f | 0x80;
+    let h = hex(&bytes);
+    format!("{}-{}-{}-{}-{}", &h[..8], &h[8..12], &h[12..16], &h[16..20], &h[20..])
+}
+
+pub fn hex(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    bytes.iter().fold(String::with_capacity(bytes.len() * 2), |mut out, b| {
+        let _ = write!(out, "{b:02x}");
+        out
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -137,5 +159,12 @@ mod tests {
     fn encodes_query_values() {
         assert_eq!(encode("https://a.test/x y?b=1&c"), "https%3A%2F%2Fa.test%2Fx%20y%3Fb%3D1%26c");
         assert_eq!(encode("A-z_0.9~"), "A-z_0.9~");
+    }
+
+    #[test]
+    fn uuids_are_version_4() {
+        assert_eq!(uuid([0xff; 16]), "ffffffff-ffff-4fff-bfff-ffffffffffff");
+        let random = random_uuid().unwrap();
+        assert_eq!((random.len(), &random[14..15]), (36, "4"));
     }
 }

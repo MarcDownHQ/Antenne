@@ -16,6 +16,7 @@ pub mod model;
 pub mod provider;
 pub mod rmc;
 pub mod sites;
+pub mod tf1plus;
 
 #[cfg(test)]
 mod testing;

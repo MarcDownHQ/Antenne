@@ -22,7 +22,7 @@ keeping logic out of it is what makes the 98% floor honest, since that file is n
 
 ## No settings, one preset
 
-Every channel but the M6+ and RMC BFM Play ones is public and free, and those two sign in by a code at play time
+Every channel but the M6+, RMC BFM Play and five of the TF1+ ones is public and free, and those sign in by a code at play time
 rather than through a setting. A preset lets the user add the source in one click. The catalog is compiled in rather than fetched: it costs no request, cannot fail, and the services have no
 list that covers them all anyway.
 
@@ -88,6 +88,22 @@ The live's page hands out DRMtoday's play token and the license address together
 `drm.context` and `license` sends the message where the service said, provided it is on DRMtoday's host. A refused
 license reads the page again for a fresh play token and tries once more.
 
+## TF1+: the TV device code, LCI without one
+
+TF1+ also signs in by email and password on the web, but Antenne keeps no password (see M6+ above): its TV host gives
+a device code the viewer confirms at tf1.fr/tv, after which Antenne keeps the TV's refresh token. That token is
+replaced at each renewal, so the newest one is always written back, and a refused one is retried with the kept one
+before giving up, in case another call renewed it meanwhile. The lookup goes out without a token until a sign-in
+exists, so LCI, which TF1+ gives anyone, never asks for a code.
+
+## TF1+: the broadcast feed, with a browser User-Agent
+
+For TF1 and TMC, mediainfo's main address is Broadpeak's ad-insertion feed, behind a 307 and with playlists hours
+long; its `fallback` is the broadcast feed, with a one-minute window like the other channels. Antenne plays the
+fallback when it is playable: it is what the TNT shows, and its playlists stay small. Novo19 is taken from TF1+, clear,
+rather than from Red Bee Media, where it is Widevine. TF1's CDN refuses libmpv's User-Agent, so the playback names a
+browser's, which costs nothing and needs no relay.
+
 ## Fixed addresses where the survey found static ones
 
 KTO, Gong, viàMaTélé, BIP TV, Tébéo, TéléPaese, Figaro TV and Antenne Réunion serve unsigned, unchanging masters,
@@ -107,3 +123,4 @@ numbering; nothing else is numbered rather than guessed.
 - [src/wasm.rs](../src/wasm.rs)
 - [src/m6plus.rs](../src/m6plus.rs)
 - [src/rmc.rs](../src/rmc.rs)
+- [src/tf1plus.rs](../src/tf1plus.rs)

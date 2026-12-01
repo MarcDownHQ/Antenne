@@ -35,6 +35,7 @@ M6+ channels and the three RMC BFM Play ones, which are Widevine, Nightglass als
 | How does M6+ sign in, and what happens when the viewer removes the device? | [features/m6plus.md](features/m6plus.md) |
 | How does RMC BFM Play sign in, and what happens when the viewer signs the TV out? | [features/rmc.md](features/rmc.md) |
 | What does the `license` export send, and where? | [features/m6plus.md](features/m6plus.md), [features/rmc.md](features/rmc.md), [architecture/services.md](architecture/services.md) |
+| How does TF1+ sign in, why does LCI need no account, and why a browser User-Agent? | [features/tf1plus.md](features/tf1plus.md) |
 | How are BFM, Kick, Equidia and the local players resolved? | [features/players.md](features/players.md) |
 | What does Antenne keep in storage, and for how long? | [architecture/overview.md](architecture/overview.md) |
 | How is it tested without the network, and how is it checked live? | [architecture/testing.md](architecture/testing.md) |

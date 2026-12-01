@@ -1,0 +1,16 @@
+{
+ "delivery": {
+  "code": 403,
+  "error": "Permission insuffisante",
+  "country": "FR",
+  "format": "hls",
+  "stream-id": "L_TFX_hls_nodrm_nomax"
+ },
+ "media": {
+  "id": "L_TFX",
+  "type": "live",
+  "title": "Seconde Chance",
+  "geolock": true,
+  "channel": "tfx"
+ }
+}

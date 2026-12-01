@@ -43,6 +43,9 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 - [x] RMC BFM Play (RMC Story, RMC Découverte, RMC Life) as protected channels. Decided: sign-in by the TV device
       code only, never a password; the refresh token is the whole sign-in; the play token and its license address
       carried in the playback's context.
+- [x] TF1+ (TF1, TMC, TFX, TF1 Séries Films, Novo19, LCI) as clear lives. Decided: sign-in by the TF1+ TV device
+      code for the five that need an account, LCI without one, the broadcast feed over Broadpeak's ad-insertion one,
+      and Novo19 from TF1+ rather than its Widevine live at Red Bee.
 
 ## Later
 
@@ -52,6 +55,6 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 
 ## Not planned
 
-- The other DRM or sign-in channels (TF1+, Novo19, myCanal) for now: each is its own sign-in to build.
+- The other DRM or sign-in channels (myCanal, CStar) for now: each is its own sign-in to build.
 - YouTube lives (RTL, TV7 Bordeaux, LMTV, TLC, TV Vendée): getting HLS out of YouTube is its own problem.
 - Twitch (TL7's event channel).

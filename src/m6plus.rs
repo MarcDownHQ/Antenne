@@ -8,7 +8,7 @@ use serde_json::Value;
 use sha1::Sha1;
 
 use crate::drmtoday::{self, LICENSE};
-use crate::host::{Http, Request, Storage, encode};
+use crate::host::{Http, Request, Storage, encode, hex, random_uuid};
 use crate::model::{Drm, Error, LicenseRequest, Manifest, Playback, Prompt};
 
 pub const PAIRING_URL: &str = "https://www.m6.fr/device-pairing";
@@ -117,26 +117,9 @@ fn device(storage: &impl Storage) -> Result<String, Error> {
     if let Some(device) = storage.get(DEVICE) {
         return Ok(device);
     }
-    let mut bytes = [0u8; 16];
-    getrandom::fill(&mut bytes).map_err(|e| Error::BadResponse(format!("no random source: {e}")))?;
-    let device = uuid(bytes);
+    let device = random_uuid()?;
     let _ = storage.set(DEVICE, &device, None, true);
     Ok(device)
-}
-
-fn uuid(mut bytes: [u8; 16]) -> String {
-    bytes[6] = bytes[6] & 0x0f | 0x40;
-    bytes[8] = bytes[8] & 0x3f | 0x80;
-    let h = hex(&bytes);
-    format!("{}-{}-{}-{}-{}", &h[..8], &h[8..12], &h[12..16], &h[16..20], &h[20..])
-}
-
-fn hex(bytes: &[u8]) -> String {
-    use std::fmt::Write;
-    bytes.iter().fold(String::with_capacity(bytes.len() * 2), |mut out, b| {
-        let _ = write!(out, "{b:02x}");
-        out
-    })
 }
 
 fn box_id(device: &str) -> String {
@@ -476,8 +459,7 @@ pub mod tests {
     }
 
     #[test]
-    fn device_ids_are_version_4_uuids() {
-        assert_eq!(uuid([0xff; 16]), "ffffffff-ffff-4fff-bfff-ffffffffffff");
+    fn an_unreadable_token_has_no_expiry() {
         assert_eq!(expiry("a.!!.c"), None);
     }
 }

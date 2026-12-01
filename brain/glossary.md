@@ -51,12 +51,17 @@ their account.
 
 **Box token**: the 30-minute JWT M6+ gives a paired TV (`getJwt`), sent as a bearer token to its other services.
 
-**Device code**: RMC BFM Play's TV sign-in. The TV gets a `device_code` it keeps to itself and a `user_code` (like
-`434-JWP`) the viewer enters at connect.rmcbfm.com/device; once they did, polling with the device code gives the
-TV its tokens.
+**Device code**: the TV sign-in of RMC BFM Play and TF1+. The TV gets a `device_code` it keeps to itself and a
+`user_code` the viewer enters (like `434-JWP` at connect.rmcbfm.com/device, `1234-5678` at tf1.fr/tv); once they did,
+polling with the device code gives the TV its tokens.
 
-**Refresh token**: the long-lived, opaque token RMC BFM Play gives a signed-in TV, which buys a new one-hour access
-token. Antenne keeps it on disk; revoking it signs the TV out.
+**Refresh token**: the long-lived, opaque token RMC BFM Play or TF1+ gives a signed-in TV, which buys a new access
+token (one hour for RMC BFM Play, 12 hours for TF1+, whose answer also replaces the refresh token). Antenne keeps it
+on disk; revoking it signs the TV out.
+
+**Mediainfo**: TF1+'s lookup of a live (`mediainfo.tf1.fr/mediainfocombo/<live id>`), whose `delivery` gives the HLS
+address, or a `code` 403 and the reason. **Fallback**: its second address for TF1 and TMC, the broadcast feed beside
+Broadpeak's ad-insertion one.
 
 **Play token**: DRMtoday's token for one RMC BFM Play live, handed out with the live in its page, valid 24 h and sent as
 `x-dt-auth-token` with every license request of that live.
