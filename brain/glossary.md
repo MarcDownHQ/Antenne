@@ -60,3 +60,11 @@ token. Antenne keeps it on disk; revoking it signs the TV out.
 
 **Play token**: DRMtoday's token for one RMC BFM Play live, handed out with the live in its page, valid 24 h and sent as
 `x-dt-auth-token` with every license request of that live.
+
+**Pass token**: canalplus.com's identity token. Its public `createToken` gives one to any visitor, anonymous, with the
+rights of free TV; `InitLiveTV` takes it.
+
+**EPG id**: canalplus.com's channel number in its live TV (CStar 513, CNews 480), the key to a channel in `InitLiveTV`.
+
+**Live token**: canalplus.com's token for one live TV session, from `InitLiveTV`, sent with every license request of
+that session.

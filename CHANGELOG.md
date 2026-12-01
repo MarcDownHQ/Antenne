@@ -18,5 +18,8 @@
 - RMC Story, RMC Découverte and RMC Life (TNT 23, 24, 25) from RMC BFM Play, as protected channels: Widevine HLS
   played by Nightglass with Google's CDM. Sign-in by the RMC BFM Play TV code entered on connect.rmcbfm.com; Antenne
   keeps the TV's refresh token, never a password, and asks for a new code when the TV is signed out.
+- CStar (TNT 17) from canalplus.com, as a protected channel with no account: Widevine DASH played by Nightglass with
+  Google's CDM, through the anonymous token canalplus.com gives every visitor. Google's desktop CDM gets its 540p
+  only.
 - `antenne.wasm` is attached to each GitHub release.
 - Built for the Nightglass plugin contract 0.5.0 (Nightglass PRs #47 and #48); an older Nightglass does not load it.

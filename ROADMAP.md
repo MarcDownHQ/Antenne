@@ -43,6 +43,8 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 - [x] RMC BFM Play (RMC Story, RMC Découverte, RMC Life) as protected channels. Decided: sign-in by the TV device
       code only, never a password; the refresh token is the whole sign-in; the play token and its license address
       carried in the playback's context.
+- [x] CStar from canalplus.com as a protected channel. Decided: no account, the anonymous token canalplus.com's web
+      player gets, asked for on each play; CNews stays on Dailymotion after a comparison (see decisions).
 
 ## Later
 
@@ -52,6 +54,9 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 
 ## Not planned
 
-- The other DRM or sign-in channels (TF1+, Novo19, myCanal) for now: each is its own sign-in to build.
+- The other DRM or sign-in channels (TF1+, Novo19, the myCanal subscriber channels) for now: each is its own sign-in
+  to build. canalplus.com's other free channels (CANAL+ en clair, CNews Prime, Europe 1 TV, Sport+, After Foot TV,
+  CANAL+LIVE 19, Red Bull TV) are listed in [brain/features/canalplus.md](brain/features/canalplus.md) and not
+  planned.
 - YouTube lives (RTL, TV7 Bordeaux, LMTV, TLC, TV Vendée): getting HLS out of YouTube is its own problem.
 - Twitch (TL7's event channel).

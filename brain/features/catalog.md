@@ -6,11 +6,11 @@ channel id Nightglass hands back to `stream-url`), a name, a group, an optional 
 
 ## Channels
 
-102 channels in nine groups:
+103 channels in nine groups:
 
 | Group | Count | Channels |
 | --- | --- | --- |
-| National | 15 | France 2, 3, 4, 5, M6, Arte, LCP / Public Sénat, Public Sénat (its own Dailymotion feed), W9, Gulli, T18, 6ter, RMC Story, RMC Découverte, RMC Life |
+| National | 16 | France 2, 3, 4, 5, M6, Arte, LCP / Public Sénat, Public Sénat (its own Dailymotion feed), W9, Gulli, CStar, T18, 6ter, RMC Story, RMC Découverte, RMC Life |
 | News | 7 | BFM TV, CNews, franceinfo:, BFM Business, BFM2, B Smart, France 24 |
 | Sport | 15 | L'Équipe, France TV Sport, Sport en France, Equidia, Equidia Racing Trot, Mag, Galop, Racing 1 to 8 |
 | Thematic | 7 | France TV Docs, France TV Séries, La chaîne des Maternelles, INA, Mieux, KTO, Gong |
@@ -21,16 +21,17 @@ channel id Nightglass hands back to `stream-url`), a name, a group, an optional 
 | Local | 14 | viàMaTélé, viàVosges, TV7 Colmar, 8 Mont-Blanc, Moselle TV, TéléNantes, BIP TV, Figaro TV Île-de-France, 20 Minutes TV Île-de-France, Tébéo, TéléPaese, TG+, TVR, TV Monaco |
 
 By source: 42 France TV, 14 Dailymotion, 13 BFM, 12 Equidia, 8 fixed addresses, 4 M6+, 3 RMC BFM Play, 2 `HDR_VISIO`, 1 each
-Kick, EasyBroadcast, Ultimedia and TV Monaco.
+canalplus.com, Kick, EasyBroadcast, Ultimedia and TV Monaco.
 
-The four M6+ channels and the three RMC BFM Play ones are `protected`: their lives are Widevine, which Nightglass
-plays only once the viewer turns on protected content, and they need an account signed in by a code (see
-[m6plus.md](m6plus.md) and [rmc.md](rmc.md)). Every other channel is clear.
+The four M6+ channels, the three RMC BFM Play ones and CStar are `protected`: their lives are Widevine, which
+Nightglass plays only once the viewer turns on protected content. The M6+ and RMC BFM Play ones need an account signed
+in by a code (see [m6plus.md](m6plus.md) and [rmc.md](rmc.md)); CStar needs none (see
+[canalplus.md](canalplus.md)). Every other channel is clear.
 
 ## Numbers and logos
 
 Only the national TNT channels carry a number: France 2 (2), France 3 (3), France 4 (4), France 5 (5), M6 (6),
-Arte (7), LCP (8), W9 (9), Gulli (12), BFM TV (13), CNews (14), franceinfo (16), T18 (18), L'Équipe (21), 6ter (22), RMC Story (23), RMC Découverte (24), RMC Life (25). Public Sénat shares LCP's slot and gets
+Arte (7), LCP (8), W9 (9), Gulli (12), BFM TV (13), CNews (14), franceinfo (16), CStar (17), T18 (18), L'Équipe (21), 6ter (22), RMC Story (23), RMC Découverte (24), RMC Life (25). Public Sénat shares LCP's slot and gets
 none. The numbers come from ARCOM's current numbering (see [services.md](../architecture/services.md)).
 
 Logos, in order of preference: France TV's square (`carre`) images, Dailymotion account avatars, Télérama's
@@ -51,7 +52,7 @@ a network address, and the real one is only known at play time.
 | RTL, TV7 Bordeaux, LMTV Sarthe, TLC Cholet, TV Vendée | YouTube lives |
 | TL7 | Twitch only |
 | TVPI, TVT Val de Loire, TV78, viàOccitanie | No live found |
-| TF1, TMC, TFX, TF1 Séries Films, LCI, Novo19, CStar | Behind a sign-in or DRM, not done yet |
+| TF1, TMC, TFX, TF1 Séries Films, LCI, Novo19 | Behind a sign-in or DRM, not done yet |
 
 ## Sources
 
@@ -59,3 +60,4 @@ a network address, and the real one is only known at play time.
 - [src/provider.rs](../../src/provider.rs)
 - [src/m6plus.rs](../../src/m6plus.rs)
 - [src/rmc.rs](../../src/rmc.rs)
+- [src/canalplus.rs](../../src/canalplus.rs)

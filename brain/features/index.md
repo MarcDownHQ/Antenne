@@ -7,4 +7,5 @@
 | [france-tv.md](france-tv.md) | France Télévisions lives: k7, hdfauth, DRM, how long a signature lasts |
 | [m6plus.md](m6plus.md) | M6+ lives: the TV pairing code, the box token, Widevine through DRMtoday |
 | [rmc.md](rmc.md) | RMC BFM Play lives: the TV device code, the refresh token, Widevine HLS through DRMtoday |
+| [canalplus.md](canalplus.md) | canalplus.com lives (CStar): the anonymous Pass token, Widevine DASH, the CNews comparison |
 | [players.md](players.md) | BFM, Kick, Equidia, EasyBroadcast, `HDR_VISIO`, Ultimedia, TV Monaco, fixed addresses |
