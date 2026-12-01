@@ -126,6 +126,10 @@ const fn rmc(page: &'static str) -> Source {
     Source::Rmc { page }
 }
 
+const fn tf1(live: &'static str) -> Source {
+    Source::Tf1plus { live }
+}
+
 const fn france_3(id: &'static str, name: &'static str, si_id: &'static str) -> Entry {
     ch(id, name, "Regional", FRANCE_3_LOGO, ftv(si_id))
 }
@@ -136,6 +140,7 @@ const fn bfm_local(id: &'static str, name: &'static str, path: &'static str) -> 
 
 pub const CHANNELS: &[Entry] = &[
     // National
+    tnt(1, ch("tf1", "TF1", "National", telerama!(192), tf1("L_TF1"))),
     tnt(
         2,
         ch(
@@ -196,8 +201,12 @@ pub const CHANNELS: &[Entry] = &[
         dm_in("xkxbzc", "https://www.publicsenat.fr/"),
     ),
     tnt(9, ch("w9", "W9", "National", telerama!(119), m6("W9"))),
+    tnt(10, ch("tmc", "TMC", "National", telerama!(195), tf1("L_TMC"))),
+    tnt(11, ch("tfx", "TFX", "National", telerama!(446), tf1("L_TFX"))),
     tnt(12, ch("gulli", "Gulli", "National", telerama!(482), m6("gulli"))),
     tnt(18, ch("t18", "T18", "National", Some("https://s1.dmcdn.net/u/CRoWo1g_t-yODpTe1/720x720"), dm_in("x9jhhyc", "https://t18.fr/"))),
+    tnt(19, ch("novo19", "Novo19", "National", telerama!(4138), tf1("L_NOVO19"))),
+    tnt(20, ch("tf1-series-films", "TF1 Séries Films", "National", telerama!(1404), tf1("L_TF1-SERIES-FILMS"))),
     tnt(22, ch("6ter", "6ter", "National", telerama!(1403), m6("6T"))),
     tnt(23, ch("rmc-story", "RMC Story", "National", telerama!(1402), rmc("rmc_story"))),
     tnt(24, ch("rmc-decouverte", "RMC Découverte", "National", telerama!(1400), rmc("rmc_decouverte"))),
@@ -205,6 +214,7 @@ pub const CHANNELS: &[Entry] = &[
     // News
     tnt(13, ch("bfmtv", "BFM TV", "News", telerama!(481), bfm("en-direct/"))),
     tnt(14, ch("cnews", "CNews", "News", Some("https://s1.dmcdn.net/u/DhmL1h00UJEql98f/720x720"), dm("x3b68jn"))),
+    tnt(15, ch("lci", "LCI", "News", telerama!(112), tf1("L_LCI"))),
     tnt(
         16,
         ch(
@@ -423,6 +433,7 @@ mod tests {
         assert_eq!(
             numbered,
             [
+                (1, "tf1"),
                 (2, "france-2"),
                 (3, "france-3"),
                 (4, "france-4"),
@@ -431,14 +442,19 @@ mod tests {
                 (7, "arte"),
                 (8, "lcp"),
                 (9, "w9"),
+                (10, "tmc"),
+                (11, "tfx"),
                 (12, "gulli"),
                 (18, "t18"),
+                (19, "novo19"),
+                (20, "tf1-series-films"),
                 (22, "6ter"),
                 (23, "rmc-story"),
                 (24, "rmc-decouverte"),
                 (25, "rmc-life"),
                 (13, "bfmtv"),
                 (14, "cnews"),
+                (15, "lci"),
                 (16, "franceinfo"),
                 (21, "lequipe")
             ]
@@ -487,6 +503,7 @@ mod tests {
         assert_eq!(find("tvr").unwrap().source, Source::EasyBroadcast { tenant: "captaprod", event: "54_tvr_vtucuxt" });
         assert_eq!(find("6ter").unwrap().source, m6("6T"));
         assert_eq!(find("rmc-life").unwrap().source, rmc("rmc_life"));
+        assert_eq!(find("tf1-series-films").unwrap().source, tf1("L_TF1-SERIES-FILMS"));
         assert_eq!(find("nope"), None);
     }
 }
