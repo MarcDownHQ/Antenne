@@ -45,6 +45,10 @@ pub enum Source {
     Rmc {
         page: &'static str,
     },
+    /// A TF1+ live, by its mediainfo id: clear, behind a free sign-in with the viewer's account for all but LCI.
+    Tf1plus {
+        live: &'static str,
+    },
     /// An address that does not change.
     Static {
         url: &'static str,

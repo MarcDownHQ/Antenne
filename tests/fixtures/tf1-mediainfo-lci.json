@@ -1,0 +1,15 @@
+{
+ "delivery": {
+  "code": 200,
+  "url": "https://alive-lci-hls.cdn-0.diff.tf1.fr/JWT/prod/LCI/cmaf/out/LCI.m3u8",
+  "country": "FR",
+  "format": "hls",
+  "stream-id": "L_LCI_hls_nodrm_nomax"
+ },
+ "media": {
+  "id": "L_LCI",
+  "type": "live",
+  "title": "Edition spéciale LCI - Les candidats face aux petits patrons",
+  "channel": "lci"
+ }
+}

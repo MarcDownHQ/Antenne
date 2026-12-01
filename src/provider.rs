@@ -3,7 +3,7 @@
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
 use crate::model::{Catalog, Config, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo};
-use crate::{bfm, dailymotion, francetv, hls, m6plus, rmc, sites};
+use crate::{bfm, dailymotion, francetv, hls, m6plus, rmc, sites, tf1plus};
 
 pub const ID: &str = "antenne";
 pub const NAME: &str = "Antenne";
@@ -36,6 +36,7 @@ pub fn stream_url(http: &impl Http, storage: &impl Storage, _config: &Config, ch
         Source::TvMonaco => sites::tv_monaco(http),
         Source::M6plus { code } => m6plus::resolve(http, storage, code, now()),
         Source::Rmc { page } => rmc::resolve(http, storage, page, now()),
+        Source::Tf1plus { live } => tf1plus::resolve(http, storage, live),
         Source::Static { url } => Ok(Playback::direct(url)),
     }
 }
