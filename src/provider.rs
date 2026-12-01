@@ -3,7 +3,7 @@
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
 use crate::model::{Catalog, Config, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo};
-use crate::{bfm, dailymotion, francetv, hls, m6plus, rmc, sites};
+use crate::{bfm, canalplus, dailymotion, francetv, hls, m6plus, rmc, sites};
 
 pub const ID: &str = "antenne";
 pub const NAME: &str = "Antenne";
@@ -36,6 +36,7 @@ pub fn stream_url(http: &impl Http, storage: &impl Storage, _config: &Config, ch
         Source::TvMonaco => sites::tv_monaco(http),
         Source::M6plus { code } => m6plus::resolve(http, storage, code, now()),
         Source::Rmc { page } => rmc::resolve(http, storage, page, now()),
+        Source::Canalplus { epg } => canalplus::resolve(http, epg, now_ms()),
         Source::Static { url } => Ok(Playback::direct(url)),
     }
 }
@@ -62,13 +63,19 @@ pub fn license(http: &impl Http, storage: &impl Storage, _config: &Config, reque
     let context: serde_json::Value = serde_json::from_str(&request.context).unwrap_or_default();
     if context["service"] == rmc::SERVICE {
         rmc::license(http, storage, request, now())
+    } else if context["service"] == canalplus::SERVICE {
+        canalplus::license(http, request, now_ms())
     } else {
         m6plus::license(http, storage, request, now())
     }
 }
 
 fn now() -> u64 {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs())
+    now_ms() / 1000
+}
+
+fn now_ms() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| u64::try_from(d.as_millis()).unwrap_or(0))
 }
 
 #[cfg(test)]
@@ -158,6 +165,24 @@ mod tests {
             LicenseRequest { kind: crate::model::LicenseKind::Request, challenge: vec![8, 4], url: playback.url, context: drm.context };
         assert_eq!(license(&http, &storage, &Vec::new(), &request), Ok(vec![8, 5]));
         assert_eq!(http.urls().last().map(String::as_str), Some(LICENSE));
+    }
+
+    #[test]
+    fn cstar_resolves_to_a_widevine_live_and_gets_its_license() {
+        let http = FakeHttp::new()
+            .on("https://pass-api-v2.canal-plus.com/*", 200, &fixture("canalplus-token.json"))
+            .on("https://ltv.services.canalplustech.pro/api/V4/zones/cpfra/devices/3/*", 200, &fixture("canalplus-init.json"))
+            .on("https://routemeup.canalplus-bo.net/*", 200, &fixture("canalplus-route-cstar.json"))
+            .on("https://ltv.services.canalplustech.pro/api/V4/zones/cpfra/devices/31/*", 200, &fixture("canalplus-license.json"));
+        let storage = FakeStorage::new();
+        let playback = stream_url(&http, &storage, &Vec::new(), "cstar").unwrap();
+        let drm = playback.drm.unwrap();
+        assert_eq!(drm.manifest, crate::model::Manifest::Dash);
+        let request =
+            LicenseRequest { kind: crate::model::LicenseKind::Request, challenge: vec![8, 4], url: playback.url, context: drm.context };
+        assert_eq!(license(&http, &storage, &Vec::new(), &request), Ok(vec![8, 2]));
+        assert!(http.urls().last().is_some_and(|u| u.ends_with("/providers/Widevine/jobs/GetLicence")));
+        assert!(storage.values.borrow().is_empty());
     }
 
     #[test]
