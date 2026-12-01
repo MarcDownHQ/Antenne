@@ -45,6 +45,10 @@ pub enum Source {
     Rmc {
         page: &'static str,
     },
+    /// A canalplus.com live, by its EPG id: Widevine, free without an account.
+    Canalplus {
+        epg: u32,
+    },
     /// A TF1+ live, by its mediainfo id: clear, behind a free sign-in with the viewer's account for all but LCI.
     Tf1plus {
         live: &'static str,
@@ -58,7 +62,7 @@ pub enum Source {
 impl Source {
     /// Whether the live is encrypted, so the app only plays it once the viewer allows protected content.
     pub const fn protected(self) -> bool {
-        matches!(self, Source::M6plus { .. } | Source::Rmc { .. })
+        matches!(self, Source::M6plus { .. } | Source::Rmc { .. } | Source::Canalplus { .. })
     }
 }
 
@@ -124,6 +128,10 @@ const fn m6(code: &'static str) -> Source {
 
 const fn rmc(page: &'static str) -> Source {
     Source::Rmc { page }
+}
+
+const fn canalplus(epg: u32) -> Source {
+    Source::Canalplus { epg }
 }
 
 const fn tf1(live: &'static str) -> Source {
@@ -204,6 +212,7 @@ pub const CHANNELS: &[Entry] = &[
     tnt(10, ch("tmc", "TMC", "National", telerama!(195), tf1("L_TMC"))),
     tnt(11, ch("tfx", "TFX", "National", telerama!(446), tf1("L_TFX"))),
     tnt(12, ch("gulli", "Gulli", "National", telerama!(482), m6("gulli"))),
+    tnt(17, ch("cstar", "CStar", "National", telerama!(458), canalplus(513))),
     tnt(18, ch("t18", "T18", "National", Some("https://s1.dmcdn.net/u/CRoWo1g_t-yODpTe1/720x720"), dm_in("x9jhhyc", "https://t18.fr/"))),
     tnt(19, ch("novo19", "Novo19", "National", telerama!(4138), tf1("L_NOVO19"))),
     tnt(20, ch("tf1-series-films", "TF1 Séries Films", "National", telerama!(1404), tf1("L_TF1-SERIES-FILMS"))),
@@ -445,6 +454,7 @@ mod tests {
                 (10, "tmc"),
                 (11, "tfx"),
                 (12, "gulli"),
+                (17, "cstar"),
                 (18, "t18"),
                 (19, "novo19"),
                 (20, "tf1-series-films"),
@@ -476,7 +486,7 @@ mod tests {
         assert_eq!(cnews.group.as_deref(), Some("News"));
         assert_eq!(cnews.stream, "https://antenne.invalid/cnews");
         let protected: Vec<_> = catalog.channels.iter().filter(|c| c.protected).map(|c| c.id.as_str()).collect();
-        assert_eq!(protected, ["m6", "w9", "gulli", "6ter", "rmc-story", "rmc-decouverte", "rmc-life"]);
+        assert_eq!(protected, ["m6", "w9", "gulli", "cstar", "6ter", "rmc-story", "rmc-decouverte", "rmc-life"]);
         let groups: HashSet<_> = catalog.channels.iter().filter_map(|c| c.group.clone()).collect();
         let expected = ["National", "News", "Sport", "Thematic", "International", "Radio", "Regional", "Overseas", "Local"];
         assert_eq!(groups, expected.iter().map(ToString::to_string).collect());

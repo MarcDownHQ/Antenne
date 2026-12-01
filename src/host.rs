@@ -97,9 +97,13 @@ pub fn encode(value: &str) -> String {
 
 /// A random version 4 UUID.
 pub fn random_uuid() -> Result<String, Error> {
-    let mut bytes = [0u8; 16];
+    Ok(uuid(random()?))
+}
+
+pub fn random<const N: usize>() -> Result<[u8; N], Error> {
+    let mut bytes = [0u8; N];
     getrandom::fill(&mut bytes).map_err(|e| Error::BadResponse(format!("no random source: {e}")))?;
-    Ok(uuid(bytes))
+    Ok(bytes)
 }
 
 fn uuid(mut bytes: [u8; 16]) -> String {
@@ -166,5 +170,7 @@ mod tests {
         assert_eq!(uuid([0xff; 16]), "ffffffff-ffff-4fff-bfff-ffffffffffff");
         let random = random_uuid().unwrap();
         assert_eq!((random.len(), &random[14..15]), (36, "4"));
+        assert_eq!(hex(&[0, 0xab]), "00ab");
+        assert_ne!(super::random::<16>().unwrap(), [0; 16]);
     }
 }

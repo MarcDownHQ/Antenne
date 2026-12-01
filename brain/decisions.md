@@ -22,8 +22,8 @@ keeping logic out of it is what makes the 98% floor honest, since that file is n
 
 ## No settings, one preset
 
-Every channel but the M6+, RMC BFM Play and five of the TF1+ ones is public and free, and those sign in by a code at play time
-rather than through a setting. A preset lets the user add the source in one click. The catalog is compiled in rather than fetched: it costs no request, cannot fail, and the services have no
+Every channel but the M6+, RMC BFM Play and five of the TF1+ ones is public and free (CStar is Widevine but free, with
+no account), and those sign in by a code at play time rather than through a setting. A preset lets the user add the source in one click. The catalog is compiled in rather than fetched: it costs no request, cannot fail, and the services have no
 list that covers them all anyway.
 
 ## Dailymotion: the browser handshake, not HTTP/1.1 and cookies
@@ -52,7 +52,7 @@ signature 5 minutes saves two requests when zapping back without ever handing ou
 
 Antenne refused DRM until Nightglass could play Widevine itself (contract 0.5.0). It still refuses a protected stream
 from a service that also has clear ones (France TV `video.drm`, Dailymotion `protected_delivery`): those are errors,
-not a reason to switch to DRM. M6, W9, Gulli, 6ter and the three RMC channels have no clear live at all, so they are protected channels: the
+not a reason to switch to DRM. M6, W9, Gulli, CStar, 6ter and the three RMC channels have no clear live at all, so they are protected channels: the
 CDM is Google's, downloaded by Nightglass when the viewer allows it, and Antenne only carries license messages. It
 never touches keys or media.
 
@@ -110,6 +110,21 @@ KTO, Gong, viàMaTélé, BIP TV, Tébéo, TéléPaese, Figaro TV and Antenne Ré
 found by reading each page. Scraping the pages at play time would trade a rare address change for page layouts
 that change more often. Rediscovering them is on the roadmap.
 
+## canalplus.com: the web player's anonymous token, not an account
+
+canalplus.com gives every visitor a Pass token from its public `createToken`, and that token's rights include the
+free channels (CStar among them). Antenne asks for that token on each play, as the web player does on each visit, and
+keeps nothing: there is no account, no code to enter and no setting. The Pass TV code sign-in exists but is not
+needed for CStar.
+
+## CNews stays on Dailymotion
+
+canalplus.com also has CNews, and in the clear. On 2026-12-01 the two were compared (see
+[features/canalplus.md](features/canalplus.md)): canalplus.com brings 5.1 sound, audio description, subtitles, an
+8-hour window and the native 50 frames a second, but its top picture is 1080p at 4.5 Mbit/s against Dailymotion's
+1080p at 7.8 Mbit/s. That is not clearly better, so CNews keeps its Dailymotion live; canalplus.com is the fallback if
+that live goes away.
+
 ## TNT numbers only where confirmed
 
 The survey's numbers were from memory. Only the national TNT channels get one, confirmed against ARCOM's current
@@ -123,4 +138,5 @@ numbering; nothing else is numbered rather than guessed.
 - [src/wasm.rs](../src/wasm.rs)
 - [src/m6plus.rs](../src/m6plus.rs)
 - [src/rmc.rs](../src/rmc.rs)
+- [src/canalplus.rs](../src/canalplus.rs)
 - [src/tf1plus.rs](../src/tf1plus.rs)

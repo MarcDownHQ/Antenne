@@ -1,0 +1,20 @@
+{
+ "cdn": "aka",
+ "dvr": {
+  "src": "https://dsh-m015-live-aka-canalplus.akamaized.net/__token__exp=1796110000~acl=%2f*~hmac=0123/live/disk/cstar-hd/dash-fhddvr-event/cstar-hd.mpd"
+ },
+ "nodvr": {
+  "src": "https://dsh-m015-live-aka-canalplus.akamaized.net/__token__exp=1796110000~acl=%2f*~hmac=0123/live/disk/cstar-hd/dash-fhd-event/cstar-hd.mpd"
+ },
+ "primary": {
+  "src": "https://dsh-m015-live-aka-canalplus.akamaized.net/__token__exp=1796110000~acl=%2f*~hmac=0123/live/disk/cstar-hd/dash-fhddvr-event/cstar-hd.mpd"
+ },
+ "route": "akamai",
+ "type": "live",
+ "adswitched": [
+  {
+   "src": "https://pmk-dai-prod-canal-eu-west-1.canalplus-cdn.net/composer/channels/c1341e99-6bb1-5811-bcbc-f738b95e0602/manifest.mpd",
+   "type": "neacomposer"
+  }
+ ]
+}

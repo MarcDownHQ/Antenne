@@ -25,6 +25,13 @@ Small, concrete work: fixes, chores, decisions to make before a roadmap item sta
       and asks again on its own: on 2026-11-30 M6 started within 7.5 s of the pairing's approval, without playing
       the channel again.
 
+- [ ] **CStar in Nightglass's full player.** canalplus.com's license gives Google's desktop CDM the audio key and the
+      540p key only; the 720p and 1080p keys are not in it. Nightglass's decoded stream picks the tallest picture
+      under its cap (1080p in the full player, 720p in a large tile) and every picture is then refused ("No key for
+      ..."): on 2026-12-01 nothing played for over two minutes and no error came back. With the 540p cap of a small
+      multi-view tile CStar played 94 s without a gap. Reported to Nightglass: pick only representations whose key
+      the license gave, or drop to one when pictures are refused. Require the Nightglass release that does it in the
+      README.
 - [ ] **RMC BFM Play splices.** The Broadpeak streams of RMC BFM Play put `EXT-X-DISCONTINUITY` at programme and
       ad splices. Nightglass #48's decoded HLS path does not handle it: crossing one on RMC Découverte on 2026-11-30
       stepped the video's timestamps back 0.6 s and drifted sound and picture 1.2 s apart for about 10 s (see

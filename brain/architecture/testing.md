@@ -45,12 +45,14 @@ cargo run -p antenne-smoke --release -- cnews france-2 bfmtv lcp
 ```
 
 `smoke/` implements `Http` with the clients the Nightglass host uses (reqwest, and wreq with Chrome or Firefox
-emulation when a request asks for a browser), resolves each channel through `provider::stream_url`, then does what
+emulation when a request asks for a browser), resolves each channel through `provider::stream_url` (requests keep their method and body), then does what
 the relay and the player would: fetch the master with the playback's headers and handshake, pass it through
 `provider::filter` when the relay filters, and fetch the first variant and the first audio rendition. It fails a
-channel whose master has no variant or no audio. Building it needs cmake (BoringSSL). It cannot check the M6+
-or RMC BFM Play channels: they need a sign-in and a CDM, so they are checked in Nightglass itself. Nor the TF1+ ones
-but LCI: it only sends GETs, and the others need a TV sign-in (LCI passed on 2026-12-01).
+channel whose master has no variant or no audio. A DASH live (CStar) is only read: it reports the adaptation sets,
+the representations and whether Widevine is named, since the segments need the CDM. Building it needs cmake
+(BoringSSL). It cannot check the M6+ or RMC BFM Play channels: they need a sign-in and a CDM, so they are checked in
+Nightglass itself, as CStar's playback is. Nor the TF1+ ones but LCI: it only sends GETs, and the others need a TV
+sign-in (LCI passed on 2026-12-01).
 
 ## Sources
 

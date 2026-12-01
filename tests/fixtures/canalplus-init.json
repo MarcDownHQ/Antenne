@@ -1,0 +1,122 @@
+{
+ "ServiceResponse": {
+  "Status": "0",
+  "NowUTC": "20261201063300",
+  "OutData": {
+   "User": {
+    "EncryptionMethod": null
+   },
+   "LiveToken": "pr0100-live-token",
+   "RMUToken": "rmu-token",
+   "StreamTokens": {},
+   "PDS": {
+    "ChannelsGroups": {
+     "ChannelsGroup": [
+      {
+       "GroupType": "1",
+       "Channels": [
+        {
+         "Nb": "4",
+         "NumZap": "4",
+         "AuthorityNumZap": "30",
+         "EpgId": "601",
+         "Name": "CANAL+",
+         "Hybrid": "true",
+         "HasCat5": "true",
+         "FullCat5": "false",
+         "AuthentOnly": "true",
+         "SubscribedOnly": "true",
+         "NoEncrypt": "true",
+         "IsCastable": "true",
+         "StreamType": "DASH",
+         "WSXUrl": "https://routemeup.canalplus-bo.net/plfiles/v2/metr/dash-ssl-event/canalplusclair-hd.json?token={RMUToken}",
+         "AccessRights": {
+          "NoAccess": "false",
+          "Cat5Access": "false"
+         },
+         "ReplayPlaybackMode": "dvr",
+         "PlaybackExperience": "liveEdge",
+         "DVRDepth": "480"
+        },
+        {
+         "Nb": "92",
+         "NumZap": "92",
+         "AuthorityNumZap": "17",
+         "EpgId": "513",
+         "Name": "CSTAR",
+         "IsAdSwitch": "true",
+         "HasCat5": "false",
+         "FullCat5": "false",
+         "AuthentOnly": "true",
+         "SubscribedOnly": "true",
+         "DVR": "true",
+         "IsCastable": "true",
+         "StreamType": "DASH",
+         "WSXUrl": "https://routemeup.canalplus-bo.net/plfiles/v2/metr/dash-ssl-event/cstar-hd.json?token={RMUToken}",
+         "AccessRights": {
+          "NoAccess": "false",
+          "Cat5Access": "false"
+         },
+         "ReplayPlaybackMode": "dvr",
+         "PlaybackExperience": "full",
+         "DVRDepth": "480"
+        },
+        {
+         "Nb": "161",
+         "NumZap": "161",
+         "AuthorityNumZap": "14",
+         "EpgId": "480",
+         "Name": "CNEWS",
+         "IsAdSwitch": "true",
+         "HasCat5": "false",
+         "FullCat5": "false",
+         "AuthentOnly": "true",
+         "SubscribedOnly": "true",
+         "DVR": "true",
+         "NoEncrypt": "true",
+         "IsCastable": "true",
+         "StreamType": "DASH",
+         "WSXUrl": "https://routemeup.canalplus-bo.net/plfiles/v2/metr/dash-ssl-event/cnews-clair-hd.json?token={RMUToken}",
+         "AccessRights": {
+          "NoAccess": "false",
+          "Cat5Access": "false"
+         },
+         "ReplayPlaybackMode": "dvr",
+         "PlaybackExperience": "full",
+         "DVRDepth": "480"
+        }
+       ]
+      },
+      {
+       "GroupType": "2",
+       "Channels": [
+        {
+         "Nb": "4",
+         "NumZap": "4",
+         "AuthorityNumZap": "30",
+         "EpgId": "301",
+         "Name": "CANAL+",
+         "HasCat5": "true",
+         "FullCat5": "false",
+         "AuthentOnly": "true",
+         "SubscribedOnly": "true",
+         "DVR": "true",
+         "IsCastable": "true",
+         "StreamType": "DASH",
+         "WSXUrl": "https://routemeup.canalplus-bo.net/plfiles/v2/metr/dash-ssl-event/canalplus-4k.json?device=PC&capabilities=0x4",
+         "AccessRights": {
+          "NoAccess": "true",
+          "Cat5Access": "false"
+         },
+         "ReplayPlaybackMode": "dvr",
+         "PlaybackExperience": "full",
+         "DVRDepth": "480"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

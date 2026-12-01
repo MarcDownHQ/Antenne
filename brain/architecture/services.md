@@ -205,6 +205,48 @@ segments on the `live-origin-*` host, a window of 11, `EXT-X-PROGRAM-DATE-TIME`.
 **License**: DRMtoday as for M6+, with `x-dt-auth-token: <play token>`; with `specConform=true` the answer is the bare
 license.
 
+## canalplus.com
+
+Observed anonymously from France on 2026-12-01, first in a headless browser on the site's own live page, then replayed
+with plain HTTP (no browser headers or cookies needed past the page itself).
+
+- **Page**: `www.cstar.fr` 301s to `https://www.canalplus.com/chaines/cstar/`, which answers 403 without browser
+  headers. The page embeds `window.__data` (offer zone `cpfra`, offer location `fr`, a CMS token for
+  `hodor.canalplus.pro`) and the player config `https://player.canalplus.com/one/configs/v2/14/mycanal/prod.json`.
+  Antenne needs neither.
+- **Anonymous Pass token**: `POST https://pass-api-v2.canal-plus.com/provider/services/cpfra-fr/public/createToken`,
+  form `portailId=vbdTj7eb6aM.&media=web&vect=INTERNET&passIdType=pass&noCache=false` (no cookie, any user agent),
+  answers `response.passToken` (925 characters) and `userData` with `isAuthenticated: false`, `isGeoblocked`,
+  `isVpnFiltered`, `macroEligibility: "ALD_TVGRAT,OFFER,SERVICES"` and
+  `microEligibility` holding `ALD_TVGRAT:[RCST,RPRO,RCNW,RIFS]`: free TV rights, CStar's among them.
+- **Live channels**: `POST https://ltv.services.canalplustech.pro/api/V4/zones/cpfra/devices/3/apps/1/jobs/InitLiveTV`,
+  JSON `{"ServiceRequest":{"InData":{"PassData":{"Id":0,"Token":<pass>},"UserKeyId":<uuid>,"DeviceKeyId":<ms>-<12
+  hex>,"PDSData":{"GroupTypes":"1"},"UseRmuTokenPlaceHolder":true}}}`. The web player makes up both key ids. The
+  answer has `LiveToken`, `RMUToken` and `PDS.ChannelsGroups.ChannelsGroup[].Channels[]`, each with `EpgId`,
+  `Name`, `NumZap`, `NoEncrypt` (only on clear channels), `StreamType: "DASH"`, `WSXUrl` (with a `{RMUToken}`
+  placeholder) and `AccessRights.NoAccess`. Group 1 (9 channels) is what an anonymous visitor may watch; group 2 (206)
+  is the subscribers' list, all `NoAccess: "true"`. A bad body is a 500.
+- **What an anonymous visitor gets** (group 1, `NoAccess: "false"`): CANAL+ en clair (EPG 601, clear), Sport+ (72),
+  Red Bull TV (1211), After Foot TV (1215), CStar (513, Widevine), CNews (480, clear), CNews Prime (1172), Europe 1
+  TV (1173, clear) and CANAL+LIVE 19 (1153). CANAL+ en clair carries only the free slots of CANAL+.
+- **Stream route**: `GET` the `WSXUrl` with the RMU token (`https://routemeup.canalplus-bo.net/plfiles/v2/metr/
+  dash-ssl-event/cstar-hd.json?token=...`): `primary`, `dvr` and `nodvr` addresses on Akamai
+  (`dsh-m015-live-aka-canalplus.akamaized.net/__token__.../live/disk/cstar-hd/dash-fhddvr-event/cstar-hd.mpd`), the
+  token in the path, plus an `adswitched` ad-insertion manifest.
+- **Manifest**: dynamic DASH, 1.92 s segments, `timeShiftBufferDepth` 8 h (`primary`, `dvr`) or 5 min (`nodvr`).
+  CStar: H.264 from 360p to 1080p (1080p at 4.5 Mbit/s and 50 frames a second, the rest at 25), EC-3 5.1 and AAC
+  stereo in French, original version (`qaa`) and audio description (`qad`), two TTML subtitle tracks. Widevine,
+  PlayReady and a third system (`adb41c24-...`), four keys: audio, SD, 720p and 1080p. CNews: the same ladder from
+  540p, clear.
+- **License**: `POST https://ltv.services.canalplustech.pro/api/V4/zones/cpfra/devices/31/apps/1/providers/Widevine/
+  jobs/GetLicence`, JSON `{"ServiceRequest":{"InData":{"EpgId":513,"LiveToken":...,"UserKeyId":...,"DeviceKeyId":
+  ...,"ChallengeInfo":<base64 challenge>,"Mode":"MKPL","PersistentLicense":"false"}}}`; the answer's
+  `ServiceResponse.OutData.LicenseInfo` is the base64 license (`LicenseDuration` 108000). A refusal is a 200 with
+  `Status: "-1"` and `ErrorData.TechnicalStatus` (a challenge it cannot read:
+  `C0041002_UNABLE_TO_EXTRACT_KEYID_FROM_CHALLENGE`).
+- **Sign-in**, not needed for CStar: the Pass identity has a TV code page,
+  `https://account.int.canalplus.com/{offerLocation}/{offerLinguisticRegion}/tvscreen/login/code?display=tv&...`.
+
 ## TF1+
 
 Observed on 2026-12-01 with the owner's free TF1+ account, signed in as a TV.
@@ -252,15 +294,15 @@ issued keeps working until it expires (seen: still 200 at mediainfo right after)
 
 - **TNT numbers** (ARCOM numbering since 2025, per its deliberation 2025-06, read off the French Wikipedia table
   that cites it): TF1 is 1, France 2 2, France 3 3, France 4 4, France 5 5, M6 6, Arte 7, LCP 8, W9 9, TMC 10, TFX 11, Gulli 12, BFM TV 13,
-  CNews 14, LCI 15 (it left 26 for the news block on 6 June 2025), franceinfo 16, T18 18, Novo19 19 (on air since
-  1 September 2025), TF1 Séries Films 20, L'Équipe 21, 6ter 22, RMC Story 23, RMC Découverte 24, RMC Life 25 (which
-  replaced Chérie 25 on 1 October 2025). The TF1 group's were checked against the press coverage of the 2025
+  CNews 14, LCI 15 (it left 26 for the news block on 6 June 2025), franceinfo 16, CStar 17, T18 18, Novo19 19 (on air
+  since 1 September 2025), TF1 Séries Films 20, L'Équipe 21, 6ter 22, RMC Story 23, RMC Découverte 24, RMC Life 25
+  (which replaced Chérie 25 on 1 October 2025). The TF1 group's were checked against the press coverage of the 2025
   renumbering on 2026-12-01. No service answer carries a number.
 - **Télérama icons**: `https://focus.telerama.fr/500x500/0000/00/01/clear-<n>.png`, 500x500 PNGs; the 20 first used
   answered 200. Added on 2026-11-26 and checked by eye: M6 118, W9 119, Gulli 482, 6ter 1403. On 2026-11-30: RMC
   Story 1402, RMC Découverte 1400, RMC Life 1399 (Chérie 25's id, now drawing the RMC Life logo). On 2026-12-01:
-  TF1 192, TMC 195, TFX 446, TF1 Séries Films 1404, LCI 112, Novo19 4138 (found by scanning ids), each checked by
-  eye.
+  CStar 458, TF1 192, TMC 195, TFX 446, TF1 Séries Films 1404, LCI 112, Novo19 4138 (found by scanning ids), each
+  checked by eye.
 - **Dailymotion avatars**: `owner.avatar_720_url`, `s1/s2.dmcdn.net/u/<hash>/720x720`.
 
 ## Sources
@@ -269,4 +311,5 @@ issued keeps working until it expires (seen: still 200 at mediainfo right after)
 - [smoke/src/main.rs](../../smoke/src/main.rs)
 - [src/m6plus.rs](../../src/m6plus.rs)
 - [src/rmc.rs](../../src/rmc.rs)
+- [src/canalplus.rs](../../src/canalplus.rs)
 - [src/tf1plus.rs](../../src/tf1plus.rs)

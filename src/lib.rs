@@ -4,6 +4,7 @@
 //! exports of `wit/provider.wit` to it.
 
 pub mod bfm;
+pub mod canalplus;
 pub mod catalog;
 pub mod dailymotion;
 pub mod drmtoday;
