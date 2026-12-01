@@ -9,6 +9,7 @@ use sha1::Sha1;
 
 use crate::drmtoday::{self, LICENSE};
 use crate::host::{Http, Request, Storage, encode};
+use crate::ids;
 use crate::model::{Drm, Error, LicenseRequest, Manifest, Playback, Prompt};
 
 pub const PAIRING_URL: &str = "https://www.m6.fr/device-pairing";
@@ -117,26 +118,9 @@ fn device(storage: &impl Storage) -> Result<String, Error> {
     if let Some(device) = storage.get(DEVICE) {
         return Ok(device);
     }
-    let mut bytes = [0u8; 16];
-    getrandom::fill(&mut bytes).map_err(|e| Error::BadResponse(format!("no random source: {e}")))?;
-    let device = uuid(bytes);
+    let device = ids::uuid(ids::random()?);
     let _ = storage.set(DEVICE, &device, None, true);
     Ok(device)
-}
-
-fn uuid(mut bytes: [u8; 16]) -> String {
-    bytes[6] = bytes[6] & 0x0f | 0x40;
-    bytes[8] = bytes[8] & 0x3f | 0x80;
-    let h = hex(&bytes);
-    format!("{}-{}-{}-{}-{}", &h[..8], &h[8..12], &h[12..16], &h[16..20], &h[20..])
-}
-
-fn hex(bytes: &[u8]) -> String {
-    use std::fmt::Write;
-    bytes.iter().fold(String::with_capacity(bytes.len() * 2), |mut out, b| {
-        let _ = write!(out, "{b:02x}");
-        out
-    })
 }
 
 fn box_id(device: &str) -> String {
@@ -224,7 +208,7 @@ fn signed(request: Request, path: &str, fields: &[(&str, &str)], device: &str, n
     request
         .header("X-Customer-Name", CUSTOMER)
         .header("x-auth-device-id", device)
-        .header("X-Auth-Token", &hex(&mac.finalize().into_bytes()))
+        .header("X-Auth-Token", &ids::hex(&mac.finalize().into_bytes()))
         .header("X-Auth-Token-Timestamp", &now.to_string())
 }
 
@@ -476,8 +460,7 @@ pub mod tests {
     }
 
     #[test]
-    fn device_ids_are_version_4_uuids() {
-        assert_eq!(uuid([0xff; 16]), "ffffffff-ffff-4fff-bfff-ffffffffffff");
+    fn expiries_need_a_readable_payload() {
         assert_eq!(expiry("a.!!.c"), None);
     }
 }

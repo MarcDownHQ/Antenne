@@ -11,6 +11,7 @@ pub mod francetv;
 mod hls;
 pub mod host;
 mod html;
+mod ids;
 pub mod m6plus;
 pub mod model;
 pub mod provider;
