@@ -1,10 +1,12 @@
-//! The component boundary: `wit/provider.wit` exports and imports, adapted to the plain Rust of the crate.
+//! The component boundary: the Nightglass contract's exports and imports, from the `nightglass-plugin` crate, adapted to
+//! the plain Rust of the crate.
 
 #![allow(clippy::too_many_arguments, clippy::same_length_and_capacity, reason = "the code wit-bindgen generates")]
 
 use crate::{host, model};
 
-wit_bindgen::generate!({ path: "wit", world: "provider" });
+use nightglass_plugin::types::{Catalog, Channel, Config, Episode, Error, LicenseRequest, Media, Movie, Playback, ProviderInfo, Series};
+use nightglass_plugin::{Guest, export};
 
 struct Antenne;
 
@@ -15,12 +17,9 @@ fn error(e: model::Error) -> Error {
         model::Error::BadResponse(m) => Error::BadResponse(m),
         model::Error::Network(m) => Error::Network(m),
         model::Error::Setting(m) => Error::Setting(m),
-        model::Error::ActionRequired(p) => Error::ActionRequired(nightglass::provider::types::Prompt {
-            message: p.message,
-            url: p.url,
-            code: p.code,
-            retry_in: p.retry_in,
-        }),
+        model::Error::ActionRequired(p) => {
+            Error::ActionRequired(nightglass_plugin::types::Prompt { message: p.message, url: p.url, code: p.code, retry_in: p.retry_in })
+        }
     }
 }
 
@@ -28,7 +27,7 @@ struct HostHttp;
 
 impl host::Http for HostHttp {
     fn send(&self, request: &host::Request) -> Result<host::Response, model::Error> {
-        use nightglass::provider::http;
+        use nightglass_plugin::http;
         let request = http::Request {
             method: request.method.clone(),
             url: request.url.clone(),
@@ -47,20 +46,20 @@ struct HostStorage;
 
 impl host::Storage for HostStorage {
     fn get(&self, key: &str) -> Option<String> {
-        nightglass::provider::storage::get(key)
+        nightglass_plugin::storage::get(key)
     }
 
     fn set(&self, key: &str, value: &str, ttl: Option<u32>, persist: bool) -> Result<(), String> {
-        nightglass::provider::storage::set(key, value, ttl, persist)
+        nightglass_plugin::storage::set(key, value, ttl, persist)
     }
 
     fn delete(&self, key: &str) {
-        nightglass::provider::storage::delete(key);
+        nightglass_plugin::storage::delete(key);
     }
 }
 
-fn browser(b: model::Browser) -> nightglass::provider::types::Browser {
-    use nightglass::provider::types::Browser;
+fn browser(b: model::Browser) -> nightglass_plugin::types::Browser {
+    use nightglass_plugin::types::Browser;
     match b {
         model::Browser::Chrome => Browser::Chrome,
         model::Browser::Edge => Browser::Edge,
@@ -86,15 +85,15 @@ fn playback(p: model::Playback) -> Playback {
     Playback {
         url: p.url,
         headers: p.headers,
-        relay: p.relay.map(|r| nightglass::provider::types::Relay { browser: r.browser.map(browser), filter: r.filter }),
+        relay: p.relay.map(|r| nightglass_plugin::types::Relay { browser: r.browser.map(browser), filter: r.filter }),
         tracks: Vec::new(),
         chapters: Vec::new(),
         drm: p.drm.map(drm),
     }
 }
 
-fn drm(d: model::Drm) -> nightglass::provider::types::Drm {
-    use nightglass::provider::types::{Drm, KeySystem, Manifest};
+fn drm(d: model::Drm) -> nightglass_plugin::types::Drm {
+    use nightglass_plugin::types::{Drm, KeySystem, Manifest};
     Drm {
         key_system: KeySystem::Widevine,
         manifest: match d.manifest {
@@ -108,7 +107,7 @@ fn drm(d: model::Drm) -> nightglass::provider::types::Drm {
 }
 
 fn license_request(r: LicenseRequest) -> model::LicenseRequest {
-    use nightglass::provider::types::LicenseKind;
+    use nightglass_plugin::types::LicenseKind;
     let kind = match r.kind {
         LicenseKind::Request => model::LicenseKind::Request,
         LicenseKind::Renewal => model::LicenseKind::Renewal,
@@ -144,7 +143,7 @@ impl Guest for Antenne {
             presets: info
                 .presets
                 .into_iter()
-                .map(|p| nightglass::provider::types::Preset { label: p.label, name: p.name, config: p.config })
+                .map(|p| nightglass_plugin::types::Preset { label: p.label, name: p.name, config: p.config })
                 .collect(),
         }
     }
@@ -180,16 +179,20 @@ impl Guest for Antenne {
     fn episode_url(_config: Config, _series: Series, episode: Episode) -> Result<Playback, Error> {
         crate::provider::video_url(&episode.id).map(playback).map_err(error)
     }
+}
 
+impl nightglass_plugin::filter::Guest for Antenne {
     fn filter(config: Config, url: String, media: Media) -> Result<Media, Error> {
         let media = model::Media { content_type: media.content_type, body: media.body };
         let media = crate::provider::filter(&HostStorage, &config, &url, media);
         Ok(Media { content_type: media.content_type, body: media.body })
     }
+}
 
+impl nightglass_plugin::license::Guest for Antenne {
     fn license(config: Config, request: LicenseRequest) -> Result<Vec<u8>, Error> {
         crate::provider::license(&HostHttp, &HostStorage, &config, &license_request(request)).map_err(error)
     }
 }
 
-export!(Antenne);
+export!(Antenne, filter, license);
