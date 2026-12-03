@@ -1,12 +1,14 @@
 //! Live check: `cargo run -p antenne-smoke -- [CHANNEL...]` resolves each channel against the real services, as the
 //! app would, then fetches its master (through `filter` when the playback asks for it), one variant and one audio
 //! rendition. With the clients the Nightglass host uses: reqwest, or wreq with a browser's handshake when asked.
+//! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::fmt::Write;
 use std::process::ExitCode;
 
+use antenne::catalog::{CHANNELS, Entry, Source};
 use antenne::host::{Http, Request, Response, Storage};
 use antenne::model::{Browser, Error, Manifest, Media, Playback};
 use antenne::provider;
@@ -171,18 +173,100 @@ fn dash(text: &str) -> Result<String, String> {
     if count("<Representation") == 0 { Err(format!("no representations: {report}")) } else { Ok(report) }
 }
 
-fn main() -> ExitCode {
-    let mut ids: Vec<String> = std::env::args().skip(1).collect();
-    if ids.is_empty() {
-        ids = ["cnews", "france-2", "bfmtv"].map(String::from).to_vec();
+fn kind(source: &Source) -> &'static str {
+    match source {
+        Source::Dailymotion { .. } => "dailymotion",
+        Source::FranceTv { .. } => "francetv",
+        Source::Bfm { .. } => "bfm",
+        Source::Kick { .. } => "kick",
+        Source::Equidia { .. } => "equidia",
+        Source::EasyBroadcast { .. } => "easybroadcast",
+        Source::HdrVisio { .. } => "hdrvisio",
+        Source::Digiteka { .. } => "digiteka",
+        Source::TvMonaco => "tvmonaco",
+        Source::M6plus { .. } => "m6plus",
+        Source::Rmc { .. } => "rmc",
+        Source::Canalplus { .. } => "canalplus",
+        Source::Tf1plus { .. } => "tf1plus",
+        Source::Static { .. } => "static",
     }
+}
+
+fn needs_account(entry: &Entry) -> bool {
+    match entry.source {
+        Source::M6plus { .. } | Source::Rmc { .. } => true,
+        Source::Tf1plus { .. } => entry.id != "lci",
+        _ => false,
+    }
+}
+
+/// One channel per kind of source, the first one that plays without an account; `None` when every channel of the kind
+/// needs one.
+fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
+    let mut picks: Vec<(&'static str, Option<&'static str>)> = Vec::new();
+    for entry in CHANNELS {
+        let k = kind(&entry.source);
+        let open = (!needs_account(entry)).then_some(entry.id);
+        match picks.iter_mut().find(|(seen, _)| *seen == k) {
+            Some((_, pick @ None)) => *pick = open,
+            Some(_) => {}
+            None => picks.push((k, open)),
+        }
+    }
+    picks
+}
+
+/// The error with each address cut to its host and last path segment: the rest can carry a session.
+fn redact(error: &str) -> String {
+    let mut out = String::with_capacity(error.len());
+    let mut rest = error;
+    while let Some(start) = [rest.find("http://"), rest.find("https://")].into_iter().flatten().min() {
+        out.push_str(&rest[..start]);
+        let tail = &rest[start..];
+        let end = tail.find(|c: char| c.is_whitespace() || matches!(c, '"' | '\'' | ')' | '\\')).unwrap_or(tail.len());
+        let url = tail[..end].strip_suffix(':').unwrap_or(&tail[..end]);
+        match Url::parse(url) {
+            Ok(u) => {
+                let last = u.path_segments().and_then(|mut s| s.next_back()).unwrap_or_default();
+                let _ = write!(out, "{}://{}/…/{last}", u.scheme(), u.host_str().unwrap_or_default());
+            }
+            Err(_) => out.push_str("<address>"),
+        }
+        rest = &tail[url.len()..];
+    }
+    out.push_str(rest);
+    out
+}
+
+fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
+    provider::stream_url(client, storage, &Vec::new(), id).map_err(|e| format!("{e:?}")).and_then(|p| check(client, storage, &p))
+}
+
+fn main() -> ExitCode {
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
     let (client, storage) = (Client::new(), Memory::default());
     let mut failed = false;
-    for id in &ids {
-        let outcome = provider::stream_url(&client, &storage, &Vec::new(), id)
-            .map_err(|e| format!("{e:?}"))
-            .and_then(|p| check(&client, &storage, &p));
-        match outcome {
+    if args.first().is_some_and(|a| a == "--canary") {
+        for (k, pick) in canaries() {
+            let Some(id) = pick else {
+                println!("skip {k}: every channel needs an account");
+                continue;
+            };
+            match run(&client, &storage, id) {
+                Ok(report) => println!("ok   {k} {id}: {report}"),
+                Err(e) => {
+                    failed = true;
+                    println!("FAIL {k} {id}: {}", redact(&e));
+                }
+            }
+        }
+        return if failed { ExitCode::FAILURE } else { ExitCode::SUCCESS };
+    }
+    if args.is_empty() {
+        args = ["cnews", "france-2", "bfmtv"].map(String::from).to_vec();
+    }
+    for id in &args {
+        match run(&client, &storage, id) {
             Ok(report) => println!("ok   {id}: {report}"),
             Err(e) => {
                 failed = true;
@@ -191,4 +275,25 @@ fn main() -> ExitCode {
         }
     }
     if failed { ExitCode::FAILURE } else { ExitCode::SUCCESS }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn redact_keeps_host_and_last_segment() {
+        assert_eq!(
+            redact(r#"https://a.b/tok=1~h=2/m.m3u8?token=x: Http(403) at \"http://c.d/p?s=2\" and https://e.f"#),
+            r#"https://a.b/…/m.m3u8: Http(403) at \"http://c.d/…/p\" and https://e.f/…/"#
+        );
+    }
+
+    #[test]
+    fn canaries_cover_every_kind_once() {
+        let picks = canaries();
+        assert_eq!(picks.len(), picks.iter().map(|(k, _)| k).collect::<std::collections::HashSet<_>>().len());
+        assert!(picks.contains(&("tf1plus", Some("lci"))));
+        assert!(picks.contains(&("m6plus", None)));
+    }
 }
