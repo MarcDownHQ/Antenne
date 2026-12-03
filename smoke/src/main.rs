@@ -279,3 +279,24 @@ fn main() -> ExitCode {
     }
     if failed { ExitCode::FAILURE } else { ExitCode::SUCCESS }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn redact_drops_queries_only() {
+        assert_eq!(
+            redact("https://a.b/m.m3u8?token=x&e=1: Http(403) at \"http://c.d/p?s=2\" and https://e.f/g"),
+            "https://a.b/m.m3u8?…: Http(403) at \"http://c.d/p?…\" and https://e.f/g"
+        );
+    }
+
+    #[test]
+    fn canaries_cover_every_kind_once() {
+        let picks = canaries();
+        assert_eq!(picks.len(), picks.iter().map(|(k, _)| k).collect::<std::collections::HashSet<_>>().len());
+        assert!(picks.contains(&("tf1plus", Some("lci"))));
+        assert!(picks.contains(&("m6plus", None)));
+    }
+}
