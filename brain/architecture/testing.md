@@ -62,13 +62,13 @@ cargo run -p antenne-smoke --release -- --canary
 
 Checks one channel per kind of source instead: the first in the catalogue that plays without an account (LCI for
 TF1+), and skips M6+ and RMC BFM Play, where every channel needs one. The kinds are an exhaustive match, so a new
-source does not build until it gets a name there. Errors drop the query strings of their addresses, which can carry
-a session.
+source does not build until it gets a name there. Errors cut each address to its host and last path segment, since the
+rest can carry a session.
 
 `.github/workflows/canary.yml` runs it every morning (05:17 UTC) and on demand on the self-hosted runner
 `zemmourz0zz`, which is in France, where GitHub's hosted runners are not: the geo-blocked lives would fail there. Each failing
 kind gets an issue labelled `canary` (`Canary: <kind> fails`), commented on when its error changes and closed when it
-passes again; a run that checks nothing opens `Canary: the run itself fails`. The runner's group admits Antenne, a
+passes again; a run that fails without a failing source (a build error, a crash) opens `Canary: the run itself fails`. The runner's group admits Antenne, a
 public repository, so the workflow has no pull request trigger, and Antenne asks for approval before running any
 outside contributor's workflow.
 
