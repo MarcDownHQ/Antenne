@@ -19,8 +19,8 @@ scripts/coverage.sh --html     # browsable report
 ```
 
 `cargo-llvm-cov` over the `antenne` crate, measured natively. `src/wasm.rs` only builds for wasm and is not counted;
-it is kept to conversions with no logic. The smoke crate is not a default member, so it is neither tested nor
-counted. CI runs `shellcheck scripts/*.sh` then the check.
+it is kept to conversions with no logic. The smoke crate is not a default member, so it is not counted and its own tests run
+only with `cargo test -p antenne-smoke`. CI runs `shellcheck scripts/*.sh` then the check.
 
 ## No network in tests
 
@@ -50,9 +50,27 @@ the relay and the player would: fetch the master with the playback's headers and
 `provider::filter` when the relay filters, and fetch the first variant and the first audio rendition. It fails a
 channel whose master has no variant or no audio. A DASH live (CStar) is only read: it reports the adaptation sets,
 the representations and whether Widevine is named, since the segments need the CDM. Building it needs cmake
-(BoringSSL). It cannot check the M6+ or RMC BFM Play channels: they need a sign-in and a CDM, so they are checked in
+(BoringSSL, in `.mise.toml`) and libclang. It cannot check the M6+ or RMC BFM Play channels: they need a sign-in and a CDM, so they are checked in
 Nightglass itself, as CStar's playback is. Nor the TF1+ ones but LCI: it only sends GETs, and the others need a TV
 sign-in (LCI passed on 2026-12-01).
+
+## The canary
+
+```bash
+cargo run -p antenne-smoke --release -- --canary
+```
+
+Checks one channel per kind of source instead: the first in the catalogue that plays without an account (LCI for
+TF1+), and skips M6+ and RMC BFM Play, where every channel needs one. The kinds are an exhaustive match, so a new
+source does not build until it gets a name there. Errors drop the query strings of their addresses, which can carry
+a session.
+
+`.github/workflows/canary.yml` runs it every morning (05:17 UTC) and on demand on the self-hosted runner
+`zemmourz0zz`, which is in France, where GitHub's hosted runners are not: the geo-blocked lives would fail there. Each failing
+kind gets an issue labelled `canary` (`Canary: <kind> fails`), commented on when its error changes and closed when it
+passes again; a run that checks nothing opens `Canary: the run itself fails`. The runner's group admits Antenne, a
+public repository, so the workflow has no pull request trigger, and Antenne asks for approval before running any
+outside contributor's workflow.
 
 ## Sources
 
@@ -60,4 +78,5 @@ sign-in (LCI passed on 2026-12-01).
 - [tests/fixtures/README.md](../../tests/fixtures/README.md)
 - [smoke/src/main.rs](../../smoke/src/main.rs)
 - [scripts/coverage.sh](../../scripts/coverage.sh)
+- [.github/workflows/canary.yml](../../.github/workflows/canary.yml)
 - [.github/workflows/ci.yml](../../.github/workflows/ci.yml)

@@ -111,6 +111,7 @@ cargo test
 scripts/coverage.sh --check                       # 98% of lines
 cargo build --release --target wasm32-wasip2       # target/wasm32-wasip2/release/antenne.wasm
 cargo run -p antenne-smoke --release -- cnews france-2 bfmtv   # against the live services
+cargo run -p antenne-smoke --release -- --canary   # one channel per source, what the daily canary runs
 ```
 
 The toolchain (Rust with the `wasm32-wasip2` target) is pinned in `rust-toolchain.toml` and `.mise.toml`.

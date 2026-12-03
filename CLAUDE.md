@@ -38,7 +38,8 @@ fact about a service goes into `brain/architecture/services.md` with the date it
 - **No password.** Accounts are paired by a code the viewer enters on the service's site; Antenne keeps a device id
   and an account id (M6+) or the TV's refresh token (RMC BFM Play, TF1+), never a password.
 - **Tests never reach the network**: they run on `FakeHttp` and the fixtures in `tests/fixtures`. The live check is
-  on demand: `cargo run -p antenne-smoke --release -- [CHANNEL...]`.
+  on demand: `cargo run -p antenne-smoke --release -- [CHANNEL...]`, and daily with `--canary` on the self-hosted
+  runner (`.github/workflows/canary.yml`), which opens an issue per failing source.
 
 ## Conventions
 
