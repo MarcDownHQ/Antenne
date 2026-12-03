@@ -20,7 +20,7 @@ version's `CHANGELOG.md` section. The pipeline is in `brain/architecture/distrib
 - Anything still on a feature branch is not in this release: finish it first (the **feature-treatment** skill) or
   leave it out on purpose.
 - Last version: `git describe --tags --abbrev=0` (tags are `vX.Y.Z`; before the first release there is none). Pick
-  the next semver: minor for new channels, sources or behaviour, patch for fix-only. A change to the vendored WIT
+  the next semver: minor for new channels, sources or behaviour, patch for fix-only. Moving to a `nightglass-plugin` tag
   that needs a newer Nightglass is a minor bump that says so in the changelog.
 
 ## 2. Docs sweep (review against `git diff v<last>..HEAD`)

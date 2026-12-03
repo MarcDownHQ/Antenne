@@ -6,8 +6,9 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 
 ## M0 - Foundation
 
-- [x] Single Rust crate building a `wasm32-wasip2` component against Nightglass's `wit/provider.wit` (vendored),
-      with the logic in plain Rust behind `Http` and `Storage` traits. A workspace only for the live smoke check.
+- [x] Single Rust crate building a `wasm32-wasip2` component against the Nightglass contract (now the
+      `nightglass-plugin` crate), with the logic in plain Rust behind `Http` and `Storage` traits. A workspace only for
+      the live smoke check.
 - [x] CI on the MarcDownHQ runner: format, clippy (host and wasm), tests, the component builds, 98% line coverage.
 - [x] Release workflow: a `v*` tag attaches `antenne.wasm` and its SHA-256 to a GitHub release.
 - [x] Name chosen: Antenne, the French word for a TV aerial and for a broadcaster's airtime.

@@ -5,10 +5,10 @@ One crate, `antenne`, built two ways:
 - for `wasm32-wasip2` as a `cdylib`: the component Nightglass loads, `antenne.wasm`;
 - natively as an `rlib`: what the tests, the coverage and the smoke check run.
 
-Only `src/wasm.rs` is wasm-specific (`#[cfg(target_family = "wasm")]`). It runs `wit_bindgen::generate!` on
-`wit/provider.wit`, implements the generated `Guest` trait by calling `provider`, and adapts the host imports to two
-traits: `HostHttp` implements `Http` with `http.send`, `HostStorage` implements `Storage` with `storage`. Everything
-else is plain Rust over those traits, so it builds and is tested on the host.
+Only `src/wasm.rs` is wasm-specific (`#[cfg(target_family = "wasm")]`). It implements the `Guest`, `filter::Guest` and
+`license::Guest` traits of the `nightglass-plugin` crate (the contract's bindings) by calling `provider`, and adapts
+the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `HostStorage` implements `Storage` with
+`storage`. Everything else is plain Rust over those traits, so it builds and is tested on the host.
 
 ## Modules
 
