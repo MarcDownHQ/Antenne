@@ -216,28 +216,25 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     picks
 }
 
-/// The error without the query strings of its addresses, which can carry a session.
+/// The error with each address cut to its host and last path segment: the rest can carry a session.
 fn redact(error: &str) -> String {
     let mut out = String::with_capacity(error.len());
-    let mut in_url = false;
-    let mut in_query = false;
     let mut rest = error;
-    while let Some(c) = rest.chars().next() {
-        if rest.starts_with("http://") || rest.starts_with("https://") {
-            in_url = true;
+    while let Some(start) = [rest.find("http://"), rest.find("https://")].into_iter().flatten().min() {
+        out.push_str(&rest[..start]);
+        let tail = &rest[start..];
+        let end = tail.find(|c: char| c.is_whitespace() || matches!(c, '"' | '\'' | ')' | '\\')).unwrap_or(tail.len());
+        let url = tail[..end].strip_suffix(':').unwrap_or(&tail[..end]);
+        match Url::parse(url) {
+            Ok(u) => {
+                let last = u.path_segments().and_then(|mut s| s.next_back()).unwrap_or_default();
+                let _ = write!(out, "{}://{}/…/{last}", u.scheme(), u.host_str().unwrap_or_default());
+            }
+            Err(_) => out.push_str("<address>"),
         }
-        if c.is_whitespace() || c == '"' || c == '\'' || c == ')' || rest.starts_with(": ") {
-            in_url = false;
-            in_query = false;
-        } else if in_url && c == '?' {
-            in_query = true;
-            out.push_str("?…");
-        }
-        if !in_query {
-            out.push(c);
-        }
-        rest = &rest[c.len_utf8()..];
+        rest = &tail[url.len()..];
     }
+    out.push_str(rest);
     out
 }
 
@@ -285,10 +282,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn redact_drops_queries_only() {
+    fn redact_keeps_host_and_last_segment() {
         assert_eq!(
-            redact("https://a.b/m.m3u8?token=x&e=1: Http(403) at \"http://c.d/p?s=2\" and https://e.f/g"),
-            "https://a.b/m.m3u8?…: Http(403) at \"http://c.d/p?…\" and https://e.f/g"
+            redact(r#"https://a.b/tok=1~h=2/m.m3u8?token=x: Http(403) at \"http://c.d/p?s=2\" and https://e.f"#),
+            r#"https://a.b/…/m.m3u8: Http(403) at \"http://c.d/…/p\" and https://e.f/…/"#
         );
     }
 
