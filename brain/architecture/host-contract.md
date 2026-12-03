@@ -1,8 +1,9 @@
 # The host contract
 
-`wit/provider.wit` (package `nightglass:provider@0.5.0`, world `provider`) is vendored from Nightglass; its header
-names the source commit. Nightglass is MIT. 0.5.0 comes from Nightglass PRs #47 and #48 (Widevine), not merged when
-it was vendored; an older Nightglass does not load Antenne.
+The contract is Nightglass's `contract/wit/provider.wit` (package `nightglass:provider@0.6.0`, world `provider`), taken
+through the `nightglass-plugin` crate at the `contract-v0.6.0` tag (`Cargo.toml`). Nightglass is MIT. Antenne exports
+both optional interfaces, `filter` and `license` (`export!(Antenne, filter, license)` in `src/wasm.rs`). Nightglass
+loads a 0.6.0 plugin from its first release after 0.6.0; Nightglass 0.6.0 itself binds contract 0.5.0 only.
 
 ## Exports
 
@@ -29,7 +30,7 @@ it was vendored; an older Nightglass does not load Antenne.
 
 A `playback` with a `relay` makes the player open a 127.0.0.1 address: the app fetches the stream itself, with the
 playback's headers and the requested handshake, and rewrites HLS playlists so every playlist, segment and key comes
-back through it. With `relay.filter`, every 2xx answer (segments included) goes whole through the `filter` export
+back through it. With `relay.filter`, every 2xx answer (segments included) goes whole through the `filter` interface
 before the player gets it. A non-2xx answer is passed to the player as is, unfiltered and not retried.
 
 ## Protected channels
@@ -57,7 +58,7 @@ channel again once done.
 
 ## Sources
 
-- [wit/provider.wit](../../wit/provider.wit)
+- [Cargo.toml](../../Cargo.toml) (the contract version)
 - [src/wasm.rs](../../src/wasm.rs)
 - [src/provider.rs](../../src/provider.rs)
 - [src/m6plus.rs](../../src/m6plus.rs)

@@ -14,9 +14,9 @@ probing them, and implemented from that spec and from fresh probes. The implemen
 addon code for these services. New facts are added the same way, with a date, in
 [architecture/services.md](architecture/services.md), and the trimmed answers become fixtures.
 
-## Plain Rust behind traits, wit-bindgen in one module
+## Plain Rust behind traits, the bindings in one module
 
-The resolvers take `&impl Http` and `&impl Storage`, which mirror the WIT imports, so the whole plugin but its glue
+The resolvers take `&impl Http` and `&impl Storage`, which mirror the contract's imports, so the whole plugin but its glue
 builds and is tested natively with fakes, recorded answers and native coverage. `src/wasm.rs` only converts records;
 keeping logic out of it is what makes the 98% floor honest, since that file is not measured.
 

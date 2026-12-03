@@ -25,9 +25,10 @@ fact about a service goes into `brain/architecture/services.md` with the date it
 
 ## Invariants
 
-- **The contract is `wit/provider.wit`**, vendored from Nightglass (its header names the commit). Only `src/wasm.rs`
-  touches wit-bindgen; everything else is plain Rust behind the `Http` and `Storage` traits of `src/host.rs`, so it
-  builds and is tested natively.
+- **The contract comes from the `nightglass-plugin` crate**, taken from Nightglass's git at a `contract-v*` tag; never
+  copy the WIT into this repo. Antenne exports both optional interfaces, `filter` and `license`. Only `src/wasm.rs`
+  touches the crate's bindings; everything else is plain Rust behind the `Http` and `Storage` traits of
+  `src/host.rs`, so it builds and is tested natively.
 - **Each call runs in a fresh instance.** Anything kept between calls goes through `Storage`, with a time to live no
   longer than what it keeps stays valid (see `brain/features/`). A storage failure never fails playback.
 - **Host limits**: `describe` 10 s, other calls 5 min, `filter` 30 s. `filter` runs on every answer of a filtered

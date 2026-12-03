@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Built against the Nightglass plugin contract 0.6.0, from the `nightglass-plugin` crate: Antenne needs the first
+  Nightglass release after 0.6.0.
+
 ### Added
 
 - A Nightglass source of 95 French live channels, no settings, added from its preset: France Télévisions
