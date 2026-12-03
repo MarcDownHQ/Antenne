@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Built against the Nightglass plugin contract 0.6.0, from the `nightglass-plugin` crate: Antenne needs the first
+  Nightglass release after 0.6.0.
+
 ### Added
 
 - France TV replays: the news bulletins, magazines, talk shows and the programmes of the France 2, 3, 4, 5 and

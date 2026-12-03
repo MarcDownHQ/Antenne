@@ -119,4 +119,4 @@ The toolchain (Rust with the `wasm32-wasip2` target) is pinned in `rust-toolchai
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). `wit/provider.wit` comes from Nightglass, MIT as well.
+MIT, see [LICENSE](LICENSE). The Nightglass contract (the `nightglass-plugin` crate) is MIT as well.

@@ -42,7 +42,7 @@ source of truth for the code - if a doc disagrees with reality, fix the doc.
 - A new fact about a service, or a fact that changed -> `brain/architecture/services.md`, with the date it was
   observed and **Corrected** when it contradicts an earlier entry. Never cite third-party addon code (see
   `CLAUDE.md`, "Clean room").
-- `wit/provider.wit` re-vendored -> `brain/architecture/host-contract.md` and the commit in the WIT header.
+- The `nightglass-plugin` tag bumped in `Cargo.toml` -> `brain/architecture/host-contract.md`.
 - Release or CI changed -> `brain/architecture/distribution.md`. The gate or the smoke check changed ->
   `brain/architecture/testing.md`.
 - New non-obvious decision -> append it to `brain/decisions.md` with its "why". New term -> `brain/glossary.md`.
