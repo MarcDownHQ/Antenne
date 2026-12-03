@@ -1,5 +1,5 @@
 // Vendored from github.com/MarcDownHQ/nightglass, windows/wit/provider.wit at commit
-// 8f941fdd64b665a81eaa48978c27a12062b449ec (widevine-cdm, PR #48 on PR #47; unchanged since c9bacb2 of PR #47).
+// 3a21bb9e425e89150ba6370e20c526a0e050e888 (master, PR #49; unchanged since 0eb43c8 of PR #47).
 // MIT, Copyright (c) 2026 MarcDownHQ.
 
 package nightglass:provider@0.5.0;
