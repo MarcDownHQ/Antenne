@@ -69,16 +69,18 @@ jobs:
               }
             };
             const crash = 'Canary: the run itself fails';
-            let seen = 0;
+            let failures = 0;
             for (const line of lines) {
               const m = line.match(/^(ok|FAIL)\s+(\S+) (\S+): (.*)$/);
               if (!m) continue;
-              seen++;
               const title = `Canary: ${m[2]} fails`;
               if (m[1] === 'ok') await recover(title);
-              else await fail(title, `${m[3]}: ${m[4]}`);
+              else {
+                failures++;
+                await fail(title, `${m[3]}: ${m[4]}`);
+              }
             }
-            if (seen === 0 && process.env.SMOKE_OUTCOME !== 'success') await fail(crash, 'No source was checked, see the run log.');
+            if (failures === 0 && process.env.SMOKE_OUTCOME !== 'success') await fail(crash, 'The run failed without a failing source, see its log.');
             else await recover(crash);
 
       - name: The run is red while a source fails
