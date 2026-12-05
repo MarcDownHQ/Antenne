@@ -31,7 +31,8 @@ fact about a service goes into `brain/architecture/services.md` with the date it
 - **Each call runs in a fresh instance.** Anything kept between calls goes through `Storage`, with a time to live no
   longer than what it keeps stays valid (see `brain/features/`). A storage failure never fails playback.
 - **Host limits**: `describe` 10 s, other calls 5 min, `filter` 30 s. `filter` runs on every answer of a filtered
-  relay, segments included: anything that is not a Dailymotion master passes through untouched and fast.
+  relay, segments included: anything that is not a Dailymotion master or a marked catch-up playlist passes through
+  untouched and fast.
 - **DRM only through the host.** A protected channel's playback carries `drm` and Antenne only relays license
   messages through the `license` export; it never handles keys or media. A source that also has clear streams and
   reports DRM (France TV `video.drm`, Dailymotion `protected_delivery`) is still an error.

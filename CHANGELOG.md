@@ -26,5 +26,7 @@
   refresh token, never a password, and asks for a new code when the TV is disconnected from the account.
 - `antenne.wasm` is attached to each GitHub release.
 - A programme guide for 84 channels, from xmltvfr.fr's nightly XMLTV of the channels receivable in France.
+- Catch-up on France 2, 3, 4, 5, franceinfo, LCP, Arte, TV5Monde, Mieux and France 24: "Replay" and "Watch from the
+  start" on their programmes of the last 4 hours.
 - Built for the Nightglass plugin contract 0.5.0, which first ships in Nightglass 0.6.0; an older Nightglass does not
   load it.

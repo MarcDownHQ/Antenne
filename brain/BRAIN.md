@@ -32,6 +32,7 @@ M6+ channels, the three RMC BFM Play ones and CStar, which are Widevine, Nightgl
 | Why would a Dailymotion live play without sound, or out of sync? | [features/dailymotion.md](features/dailymotion.md) |
 | What does `filter` change, and what does it leave alone? | [features/dailymotion.md](features/dailymotion.md) |
 | How is a France TV live signed, and for how long does it play? | [features/france-tv.md](features/france-tv.md) |
+| Which channels have catch-up, and how is a programme cut out of the live? | [features/france-tv.md](features/france-tv.md) |
 | What happens with DRM? | [features/m6plus.md](features/m6plus.md), [features/rmc.md](features/rmc.md), [features/canalplus.md](features/canalplus.md), [decisions.md](decisions.md), [features/france-tv.md](features/france-tv.md), [features/dailymotion.md](features/dailymotion.md) |
 | How does M6+ sign in, and what happens when the viewer removes the device? | [features/m6plus.md](features/m6plus.md) |
 | How does RMC BFM Play sign in, and what happens when the viewer signs the TV out? | [features/rmc.md](features/rmc.md) |
