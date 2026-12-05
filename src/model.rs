@@ -52,6 +52,7 @@ pub struct Channel {
     pub number: Option<i64>,
     pub group: Option<String>,
     pub logo: Option<String>,
+    pub epg_id: Option<String>,
     pub stream: String,
     pub protected: bool,
 }
@@ -59,6 +60,8 @@ pub struct Channel {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Catalog {
     pub channels: Vec<Channel>,
+    /// An XMLTV guide the app downloads itself, matched to the channels by `epg_id`.
+    pub epg_url: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
