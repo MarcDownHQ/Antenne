@@ -1,14 +1,15 @@
 //! Live check: `cargo run -p antenne-smoke -- [CHANNEL...]` resolves each channel against the real services, as the
 //! app would, then fetches its master (through `filter` when the playback asks for it), one variant and one audio
 //! rendition. With the clients the Nightglass host uses: reqwest, or wreq with a browser's handshake when asked.
-//! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account.
+//! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
+//! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, and the guide.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::fmt::Write;
 use std::process::ExitCode;
 
-use antenne::catalog::{CHANNELS, Entry, Source};
+use antenne::catalog::{CHANNELS, EPG_IDS, Entry, GUIDE, Source};
 use antenne::host::{Http, Request, Response, Storage};
 use antenne::model::{Browser, Error, Manifest, Media, Playback};
 use antenne::provider;
@@ -213,7 +214,26 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
             None => picks.push((k, open)),
         }
     }
+    picks.push(("guide", Some("guide")));
     picks
+}
+
+/// The guide's channels and how many programmes it lists for each mapped one; an error naming those it lacks.
+fn guide(client: &Client) -> Result<String, String> {
+    use std::io::Read;
+    let response = client.send(&Request::get(GUIDE)).map_err(|e| format!("{e:?}"))?;
+    if !response.ok() {
+        return Err(format!("{GUIDE}: HTTP {}", response.status));
+    }
+    let mut xml = String::new();
+    flate2::read::GzDecoder::new(response.body.as_slice()).read_to_string(&mut xml).map_err(|e| format!("{GUIDE}: {e}"))?;
+    let listed = |epg: &str| xml.matches(&format!("channel=\"{epg}\"")).count();
+    let missing: Vec<&str> = EPG_IDS.iter().filter(|(_, epg)| listed(epg) == 0).map(|(channel, _)| *channel).collect();
+    if !missing.is_empty() {
+        return Err(format!("{GUIDE} has no programme for {}", missing.join(", ")));
+    }
+    let programmes: usize = EPG_IDS.iter().map(|(_, epg)| listed(epg)).sum();
+    Ok(format!("{} channels mapped, {programmes} programmes", EPG_IDS.len()))
 }
 
 /// The error with each address cut to its host and last path segment: the rest can carry a session.
@@ -239,6 +259,9 @@ fn redact(error: &str) -> String {
 }
 
 fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
+    if id == "guide" {
+        return guide(client);
+    }
     provider::stream_url(client, storage, &Vec::new(), id).map_err(|e| format!("{e:?}")).and_then(|p| check(client, storage, &p))
 }
 
@@ -295,5 +318,6 @@ mod tests {
         assert_eq!(picks.len(), picks.iter().map(|(k, _)| k).collect::<std::collections::HashSet<_>>().len());
         assert!(picks.contains(&("tf1plus", Some("lci"))));
         assert!(picks.contains(&("m6plus", None)));
+        assert!(picks.contains(&("guide", Some("guide"))));
     }
 }

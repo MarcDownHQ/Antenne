@@ -125,7 +125,7 @@ fn channel(c: model::Channel) -> Channel {
         number: c.number,
         group: c.group,
         logo: c.logo,
-        epg_id: None,
+        epg_id: c.epg_id,
         stream: c.stream,
         headers: Vec::new(),
         catchup_window: None,
@@ -155,7 +155,7 @@ impl Guest for Antenne {
             channels: catalog.channels.into_iter().map(channel).collect(),
             movies: Vec::new(),
             series: Vec::new(),
-            epg_url: None,
+            epg_url: catalog.epg_url,
             account: None,
             programmes: Vec::new(),
         })
