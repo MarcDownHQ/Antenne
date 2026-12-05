@@ -52,7 +52,9 @@ channel whose master has no variant or no audio. A DASH live (CStar) is only rea
 the representations and whether Widevine is named, since the segments need the CDM. Building it needs cmake
 (BoringSSL, in `.mise.toml`) and libclang. It cannot check the M6+ or RMC BFM Play channels: they need a sign-in and a CDM, so they are checked in
 Nightglass itself, as CStar's playback is. Nor the TF1+ ones but LCI: it only sends GETs, and the others need a TV
-sign-in (LCI passed on 2026-12-01).
+sign-in (LCI passed on 2026-12-01). `replay:<programme_path>` (`replay:france-2_journal-20h00`) checks a France TV
+programme instead: its episodes through `provider::episodes`, then its newest broadcast through `provider::video_url`
+(Journal 20h00, Astrid et Raphaëlle and C dans l'air passed on 2026-12-05).
 
 ## The canary
 
@@ -61,7 +63,8 @@ cargo run -p antenne-smoke --release -- --canary
 ```
 
 Checks one channel per kind of source instead: the first in the catalogue that plays without an account (LCI for
-TF1+), and skips M6+ and RMC BFM Play, where every channel needs one. The kinds are an exhaustive match, so a new
+TF1+), and skips M6+ and RMC BFM Play, where every channel needs one. It also plays the newest Journal 20h00 as
+`francetv-replay`. The kinds are an exhaustive match, so a new
 source does not build until it gets a name there. Errors cut each address to its host and last path segment, since the
 rest can carry a session.
 
