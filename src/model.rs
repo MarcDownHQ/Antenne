@@ -56,9 +56,49 @@ pub struct Channel {
     pub protected: bool,
 }
 
+/// A standalone video (a film, a documentary); `stream` is what `movie-url` reads back.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Movie {
+    pub id: String,
+    pub name: String,
+    pub group: Option<String>,
+    pub poster: Option<String>,
+    pub stream: String,
+    pub plot: Option<String>,
+    pub duration: Option<u32>,
+    pub available_until: Option<i64>,
+}
+
+/// A programme whose broadcasts `episodes` lists.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Series {
+    pub id: String,
+    pub name: String,
+    pub group: Option<String>,
+    pub poster: Option<String>,
+    pub plot: Option<String>,
+}
+
+/// One broadcast of a series; `stream` is what `episode-url` reads back.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Episode {
+    pub id: String,
+    pub title: String,
+    pub season: Option<i64>,
+    pub number: Option<i64>,
+    pub stream: String,
+    pub plot: Option<String>,
+    pub aired: Option<i64>,
+    pub duration: Option<u32>,
+    pub thumbnail: Option<String>,
+    pub available_until: Option<i64>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Catalog {
     pub channels: Vec<Channel>,
+    pub movies: Vec<Movie>,
+    pub series: Vec<Series>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
