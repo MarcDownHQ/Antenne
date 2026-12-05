@@ -1,0 +1,304 @@
+{
+ "label": "Astrid et Raphaëlle",
+ "collections": [
+  {
+   "label": "Saison 7",
+   "type": "playlist_video",
+   "items": [
+    {
+     "episode": 1,
+     "duration": 3032,
+     "season": 7,
+     "episode_title": "S7 E1 - Kitsune",
+     "end_date": 1904248740,
+     "broadcast_begin_date": 1795205400,
+     "description": "Apu Tanaka, l’oncle de Tetsuo et proche d’Astrid, est retrouvé mort empoisonné au cœur de la documentation criminelle. Pour élucider ce meurtre, Raphaëlle brave les procédures et envoie Astrid et Tetsuo à Tokyo sur la piste d’un mystérieux crime non résolu auquel Apu semble avoir été mêlé par le passé…",
+     "title": "Kitsune",
+     "id": 9039760,
+     "si_id": "bb698f40-1550-4322-aae6-6a1da45532d5",
+     "type": "integrale",
+     "images": [
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/meVZDd58PAkHvwfwfTtppMw8v5E/400x0/filters:quality(85)/d/3/a/d89be1e06881424a8a09c48e3b854a3d.jpg",
+        "w:800": "https://medias.france.tv/19TI0pCmtl9s2FfIGExYa-Thras/800x450/filters:quality(85)/d/3/a/d89be1e06881424a8a09c48e3b854a3d.jpg"
+       }
+      }
+     ],
+     "channel": {
+      "id": 1,
+      "label": "France 2",
+      "type": "channel",
+      "channel_path": "france-2",
+      "images": [
+       {
+        "urls": {
+         "w:800": "https://medias.france.tv/mLqXUD7pGPZMQDNu6nAHm1HRS4M/800x450/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:1024": "https://medias.france.tv/wPgCVt5lCy78c0Dz87UTaVb2tfU/1024x576/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:2500": "https://medias.france.tv/Wd3atkIPrSuUXyP5SPease6wKZs/2500x1406/filters:quality(85)/1/k/m/phppfemk1.jpg"
+        },
+        "type": "background_16x9"
+       },
+       {
+        "urls": {
+         "w:265": "https://medias.france.tv/ANKNqY3gzyyG5GIAyePKRrZiMdA/265x265/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:300": "https://medias.france.tv/Hvxatu-k_sKN-NBK-X6Hg1tjVco/300x300/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:400": "https://medias.france.tv/v25lgE50IPcm5SkmaN7WLDiOuEo/400x400/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:800": "https://medias.france.tv/3UhtTybWFPZvEotF2qlav8OWrW8/800x800/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:1024": "https://medias.france.tv/6oz4Bmu7itJjIT1Mnh3asxClwPc/1024x1024/filters:quality(85)/c/7/t/php6kjt7c.png"
+        },
+        "type": "carre"
+       },
+       {
+        "urls": {
+         "w:0": "https://medias.france.tv/debMOnbWg8TetTZhLF-K56IQ2Mo/0x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:25": "https://medias.france.tv/wtQQS-esm6t16I6olBef3VTJQIg/25x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:150": "https://medias.france.tv/jKWZKoynXaOcxrbmGmpPM66U3E0/150x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:300": "https://medias.france.tv/mUab8olpguMyPRii8N425DQmlIs/300x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:450": "https://medias.france.tv/tv2YD3WsEHwdY7ySwWlfWGXzB2w/450x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:1024": "https://medias.france.tv/p2KkmucENa0CMGIvA_1KWC4SBFc/1024x0/filters:quality(85)/a/c/h/phpi0hhca.png"
+        },
+        "type": "logo"
+       },
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/7iMGREATX7UsKTEq35pMallmdy8/400x0/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:800": "https://medias.france.tv/vDTl5ncJJEu6Jd11KR-TY4xF1fA/800x450/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:1024": "https://medias.france.tv/Q-4oPgpeaL6wMcE6r6-SxXB_mnQ/1024x576/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:2500": "https://medias.france.tv/SyuTNozmt9jee_kyUHzHfSbI8MI/2500x1406/filters:quality(85)/j/k/s/phpn0qskj.jpg"
+        },
+        "type": "vignette_16x9"
+       },
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/KFtHQ8BAnDpwElwFdcBvZlQ6OM0/400x533/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:800": "https://medias.france.tv/ftci3wQ-G6qjjN9c1-ToTJV4iX4/800x1066/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:1024": "https://medias.france.tv/eRwxerP2BRgddRX72HBRRZVkEwU/1024x1365/filters:quality(85)/3/d/y/phpkiyyd3.jpg"
+        },
+        "type": "vignette_3x4"
+       }
+      ],
+      "si_id": "006194ea-117d-4bcf-94a9-153d999c59ae",
+      "channel_url": "france-2",
+      "marker": {
+       "level_2": null,
+       "page": null,
+       "indicators": null,
+       "custom_variables": null
+      },
+      "marker_piano": {
+       "contextual_properties": null,
+       "additional_properties": {
+        "category": null,
+        "sub_category": null
+       }
+      },
+      "call_to_action": "",
+      "call_to_action_url": "",
+      "synopsis": null,
+      "offer": "france-2"
+     }
+    },
+    {
+     "episode": 2,
+     "duration": 3241,
+     "season": 7,
+     "episode_title": "S7 E2 - La forêt",
+     "end_date": 1904248740,
+     "broadcast_begin_date": 1795810200,
+     "description": "Entre Paris et Tokyo, Astrid, Raphaëlle et l’inspectrice japonaise Reiko Kondo unissent leurs forces pour faire éclater la vérité sur la mort d’Apu Tanaka. Fausses identités, légendes nipponnes et mystérieuse forêt maudite, nos enquêtrices vont devoir se confronter à de sombres secrets familiaux…",
+     "title": "La forêt",
+     "id": 9049381,
+     "si_id": "fd25b489-7777-461a-b038-2252f9c165f7",
+     "type": "integrale",
+     "images": [
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/NkefeRdO-aOYfN8EXL1tkTp6vcY/400x0/filters:quality(85)/0/2/3/64772ec1e5504b6eb445050cdd3d4320.jpg",
+        "w:800": "https://medias.france.tv/ZEcoRKZUdjWEk1sAfiMcdhA3k50/800x450/filters:quality(85)/0/2/3/64772ec1e5504b6eb445050cdd3d4320.jpg"
+       }
+      }
+     ],
+     "channel": {
+      "id": 1,
+      "label": "France 2",
+      "type": "channel",
+      "channel_path": "france-2",
+      "images": [
+       {
+        "urls": {
+         "w:800": "https://medias.france.tv/mLqXUD7pGPZMQDNu6nAHm1HRS4M/800x450/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:1024": "https://medias.france.tv/wPgCVt5lCy78c0Dz87UTaVb2tfU/1024x576/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:2500": "https://medias.france.tv/Wd3atkIPrSuUXyP5SPease6wKZs/2500x1406/filters:quality(85)/1/k/m/phppfemk1.jpg"
+        },
+        "type": "background_16x9"
+       },
+       {
+        "urls": {
+         "w:265": "https://medias.france.tv/ANKNqY3gzyyG5GIAyePKRrZiMdA/265x265/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:300": "https://medias.france.tv/Hvxatu-k_sKN-NBK-X6Hg1tjVco/300x300/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:400": "https://medias.france.tv/v25lgE50IPcm5SkmaN7WLDiOuEo/400x400/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:800": "https://medias.france.tv/3UhtTybWFPZvEotF2qlav8OWrW8/800x800/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:1024": "https://medias.france.tv/6oz4Bmu7itJjIT1Mnh3asxClwPc/1024x1024/filters:quality(85)/c/7/t/php6kjt7c.png"
+        },
+        "type": "carre"
+       },
+       {
+        "urls": {
+         "w:0": "https://medias.france.tv/debMOnbWg8TetTZhLF-K56IQ2Mo/0x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:25": "https://medias.france.tv/wtQQS-esm6t16I6olBef3VTJQIg/25x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:150": "https://medias.france.tv/jKWZKoynXaOcxrbmGmpPM66U3E0/150x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:300": "https://medias.france.tv/mUab8olpguMyPRii8N425DQmlIs/300x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:450": "https://medias.france.tv/tv2YD3WsEHwdY7ySwWlfWGXzB2w/450x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:1024": "https://medias.france.tv/p2KkmucENa0CMGIvA_1KWC4SBFc/1024x0/filters:quality(85)/a/c/h/phpi0hhca.png"
+        },
+        "type": "logo"
+       },
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/7iMGREATX7UsKTEq35pMallmdy8/400x0/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:800": "https://medias.france.tv/vDTl5ncJJEu6Jd11KR-TY4xF1fA/800x450/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:1024": "https://medias.france.tv/Q-4oPgpeaL6wMcE6r6-SxXB_mnQ/1024x576/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:2500": "https://medias.france.tv/SyuTNozmt9jee_kyUHzHfSbI8MI/2500x1406/filters:quality(85)/j/k/s/phpn0qskj.jpg"
+        },
+        "type": "vignette_16x9"
+       },
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/KFtHQ8BAnDpwElwFdcBvZlQ6OM0/400x533/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:800": "https://medias.france.tv/ftci3wQ-G6qjjN9c1-ToTJV4iX4/800x1066/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:1024": "https://medias.france.tv/eRwxerP2BRgddRX72HBRRZVkEwU/1024x1365/filters:quality(85)/3/d/y/phpkiyyd3.jpg"
+        },
+        "type": "vignette_3x4"
+       }
+      ],
+      "si_id": "006194ea-117d-4bcf-94a9-153d999c59ae",
+      "channel_url": "france-2",
+      "marker": {
+       "level_2": null,
+       "page": null,
+       "indicators": null,
+       "custom_variables": null
+      },
+      "marker_piano": {
+       "contextual_properties": null,
+       "additional_properties": {
+        "category": null,
+        "sub_category": null
+       }
+      },
+      "call_to_action": "",
+      "call_to_action_url": "",
+      "synopsis": null,
+      "offer": "france-2"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Saison 1",
+   "type": "playlist_video",
+   "items": [
+    {
+     "episode": 0,
+     "duration": 5401,
+     "season": 1,
+     "episode_title": "Pilote",
+     "end_date": 1817071199,
+     "broadcast_begin_date": 1753183724,
+     "description": "<p>Lorsque le commandant Raphaëlle Coste s'adresse au service des archives judiciaires de la police pour une de ses enquêtes, elle ne se doute pas qu'elle va rencontrer Astrid, 30 ans, autiste Asperger. Une jeune femme aussi brillante que déroutante, mémoire vivante des enquêtes criminelles.</p>",
+     "title": "Pilote",
+     "id": 1125807,
+     "si_id": "2e816854-998b-4d91-b2a8-cdda2b0c5791",
+     "type": "integrale",
+     "images": [
+      {
+       "type": "carre",
+       "urls": {
+        "w:400": "https://medias.france.tv/WsZrWkOdahxSwRmz3WzNCz9c_24/400x400/filters:quality(85)/i/0/c/php8ssc0i.jpg",
+        "w:800": "https://medias.france.tv/LoBVQ38uc1LG_TdWB7-qEWYF3ZM/800x800/filters:quality(85)/i/0/c/php8ssc0i.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/ZR6Z7aUj_vnN2H2eFQ2P3epZCN8/400x0/filters:quality(85)/m/c/d/phpvycdcm.jpg",
+        "w:800": "https://medias.france.tv/NEMlp3IXnZvt2bqPpZL9SbnX1bw/800x450/filters:quality(85)/m/c/d/phpvycdcm.jpg"
+       }
+      }
+     ],
+     "channel": null
+    },
+    {
+     "episode": 1,
+     "duration": 3050,
+     "season": 1,
+     "episode_title": "S1 E1 - Hantise - Partie 1",
+     "end_date": 1857160799,
+     "broadcast_begin_date": 1658235360,
+     "description": "<p>Prêt à tous les effets de manche, Maître Kardishian est un avocat jouissant d'une forte notoriété. Dans le cadre d'une affaire qui défraye la chronique, il engage un vibrant plaidoyer. Mais il s'effondre en pleine audience. Le diagnostic est sans appel : il est mort de peur. Raphaëlle et Astrid se voient confier l'enquête. Mais, très vite, les éléments qu'elles rassemblent laissent perplexes les deux femmes. En effet, leurs investigations les mènent progressivement jusqu'à une maison qui serait hantée. Refusant de se laisser impressionner, elles se mettent en tête de percer les secrets de cette singulière bâtisse...</p>",
+     "title": "Hantise - Partie 1",
+     "id": 1297151,
+     "si_id": "16c3984e-cfa0-47ca-a262-694dff65ec23",
+     "type": "integrale",
+     "images": [
+      {
+       "type": "carre",
+       "urls": {
+        "w:400": "https://medias.france.tv/bIcwfiiqpUynrY7DiusgDS9u63g/400x400/filters:quality(85)/d/6/5/php58856d.jpg",
+        "w:800": "https://medias.france.tv/bJcR6Yh_rBUeeM5fqd_KjpbX7MU/800x800/filters:quality(85)/d/6/5/php58856d.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/1j7e9q6LTHxjeBe4q_Ygo_d_yAU/400x0/filters:quality(85)/e/k/w/phpia8wke.jpg",
+        "w:800": "https://medias.france.tv/3cSfc-U_ger_fimrkcGjfEQzd8A/800x450/filters:quality(85)/e/k/w/phpia8wke.jpg"
+       }
+      }
+     ],
+     "channel": null
+    }
+   ]
+  },
+  {
+   "label": "Enquêter à deux, c'est mieux !",
+   "type": "playlist_mixed",
+   "items": [
+    {
+     "program_path": "series-et-fictions_saint-pierre",
+     "label": "Saint-Pierre ",
+     "description": "Après avoir enquêté sur les activités troubles d'un politicien à Terre-Neuve, l'inspecteur Donny \"Fitz\" Fitzpatrick est exilé à Saint-Pierre et Miquelon, un archipel de l'océan Atlantique. Son arrivée perturbe la vie de la cheffe adjointe Geneviève \"Arch\" Archambault, une Parisienne déracinée pour de mystérieuses raisons. Ensemble, ils doivent résoudre des crimes qui dénotent avec le cadre idyllique des lieux.",
+     "id": 95502,
+     "type": "program",
+     "images": [
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/WZcXp2xtUMdrPuJiQBJZMsWAW70/400x0/filters:quality(85)/g/c/u/php9vhucg.jpg",
+        "w:800": "https://medias.france.tv/Qk4U-LQ6H0bMALtMTc-9tgB9P14/800x450/filters:quality(85)/g/c/u/php9vhucg.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/jrX_m-CjkRJHYX39rkHxScNeL1g/400x533/filters:quality(85)/r/8/4/phpogd48r.jpg",
+        "w:800": "https://medias.france.tv/nRCNc1dKk24vK3EoPPHnTV1fYOc/800x1066/filters:quality(85)/r/8/4/phpogd48r.jpg"
+       }
+      }
+     ],
+     "channel": "france-3"
+    }
+   ]
+  }
+ ],
+ "item": {
+  "id": 10821,
+  "label": "Astrid et Raphaëlle",
+  "program_path": "france-2_astrid-et-raphaelle",
+  "description": "Survivalisme, Égypte antique, communauté hindouiste, meurtres sur des péniches ou mystérieuses investigations à mener entre Paris et le Japon… Pour cette nouvelle saison, Astrid et Raphaëlle vont avoir fort à faire alors que leur quotidien est soudain chamboulé.",
+  "channel": "france-2"
+ }
+}

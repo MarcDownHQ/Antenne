@@ -1,0 +1,388 @@
+{
+ "label": "France 2",
+ "collections": [
+  {
+   "label": "Notre sélection",
+   "type": "mise_en_avant",
+   "items": [
+    {
+     "program_path": "france-2_astrid-et-raphaelle",
+     "label": "Astrid et Raphaëlle",
+     "description": "Survivalisme, Égypte antique, communauté hindouiste, meurtres sur des péniches ou mystérieuses investigations à mener entre Paris et le Japon… Pour cette nouvelle saison, Astrid et Raphaëlle vont avoir fort à faire alors que leur quotidien est soudain chamboulé.",
+     "id": 10821,
+     "type": "program",
+     "images": [
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/mwh6heJQbq4Z0zb9IwH_vnNWShM/400x0/filters:quality(85)/5/6/b/php9jrb65.jpg",
+        "w:800": "https://medias.france.tv/g0m7krTJ9kaDkgALL-MKf8M9IOg/800x450/filters:quality(85)/5/6/b/php9jrb65.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/pIuPog_x2HsCGhSNWbTKeHYjTDo/400x533/filters:quality(85)/c/s/t/phpbxotsc.jpg",
+        "w:800": "https://medias.france.tv/5-NOPuiLSXJ4kWZ_7PIc54nQjUA/800x1066/filters:quality(85)/c/s/t/phpbxotsc.jpg"
+       }
+      }
+     ],
+     "channel": "france-2"
+    },
+    {
+     "program_path": "france-2_telethon",
+     "label": "Téléthon",
+     "description": "Ensemble, restons mobiliser pour renverser la maladie ! Faites un don au 3637 ou sur telethon.fr. Sophie Davant, Nagui et Cyril Féraud seront accompagnés par Patrick Fiori, marraine de cette 40e édition. ",
+     "id": 1483,
+     "type": "program",
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/0VXQNReXv2bZm1AOgJWD2KqrjBQ/400x533/filters:quality(85)/2/6/b/3e74fcded6494b0b9740836d32632b62.jpg",
+        "w:800": "https://medias.france.tv/Ld4NMlxtlOm-qKrCpfupR9569vM/800x1066/filters:quality(85)/2/6/b/3e74fcded6494b0b9740836d32632b62.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/n9DAvYoFkPARkI-9fy1s9G82Yn8/400x0/filters:quality(85)/f/3/2/948edae4198241d0818092cccadd423f.jpg",
+        "w:800": "https://medias.france.tv/vcU6Rmtos-JNgjBZ8Mme2YihZhk/800x450/filters:quality(85)/f/3/2/948edae4198241d0818092cccadd423f.jpg"
+       }
+      }
+     ],
+     "channel": "france-2"
+    },
+    {
+     "episode": 6,
+     "duration": 2610,
+     "season": null,
+     "episode_title": "Vincent Lacoste",
+     "end_date": 1827529199,
+     "broadcast_begin_date": 1796593920,
+     "description": "Dans cette nouvelle édition de \"Beau Geste\", Pierre Lescure s'entretient avec l'acteur Vincent Lacoste. Dans \"Le Petit Beau Geste\", Lala Cinéma part à la rencontre de Reem Kherici et Fred Testot en plein tournage du film \"Je rêvais d'un autre monde\", de Méliane Marcaggi, puis de celle de Javier Calvo et Javier Ambrossi, réalisateurs de \"La Bola Negra\" et s'intéresse au film d'animation \"Wildwood, la prophétie de la forêt\", de Travis Knight",
+     "title": "Vincent Lacoste",
+     "id": 9103896,
+     "si_id": "c7936350-96c0-4e73-9406-600daadb5c3a",
+     "type": "integrale",
+     "images": [
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/XwckoTikUohc8uhO6IrIjrd_0j4/400x0/filters:quality(85)/2/0/d/20a2a3e7631e4d89b68775c80fbf3d02.jpg",
+        "w:800": "https://medias.france.tv/Ca3iiGCpBkDqrdjhw_hCfMv5ozU/800x450/filters:quality(85)/2/0/d/20a2a3e7631e4d89b68775c80fbf3d02.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/cr83aMIz6nHXLFFOCa4aPy1hs24/400x533/filters:quality(85)/3/a/8/363c3e7c65d54c3cb46f9bdc213308a3.jpg",
+        "w:800": "https://medias.france.tv/7H8H2Olo9CODNbzgGzZyHNyKJjA/800x1066/filters:quality(85)/3/a/8/363c3e7c65d54c3cb46f9bdc213308a3.jpg"
+       }
+      }
+     ],
+     "channel": {
+      "id": 1,
+      "label": "France 2",
+      "type": "channel",
+      "channel_path": "france-2",
+      "images": [
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/KFtHQ8BAnDpwElwFdcBvZlQ6OM0/400x533/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:800": "https://medias.france.tv/ftci3wQ-G6qjjN9c1-ToTJV4iX4/800x1066/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:1024": "https://medias.france.tv/eRwxerP2BRgddRX72HBRRZVkEwU/1024x1365/filters:quality(85)/3/d/y/phpkiyyd3.jpg"
+        },
+        "type": "vignette_3x4"
+       },
+       {
+        "urls": {
+         "w:265": "https://medias.france.tv/ANKNqY3gzyyG5GIAyePKRrZiMdA/265x265/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:300": "https://medias.france.tv/Hvxatu-k_sKN-NBK-X6Hg1tjVco/300x300/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:400": "https://medias.france.tv/v25lgE50IPcm5SkmaN7WLDiOuEo/400x400/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:800": "https://medias.france.tv/3UhtTybWFPZvEotF2qlav8OWrW8/800x800/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:1024": "https://medias.france.tv/6oz4Bmu7itJjIT1Mnh3asxClwPc/1024x1024/filters:quality(85)/c/7/t/php6kjt7c.png"
+        },
+        "type": "carre"
+       },
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/7iMGREATX7UsKTEq35pMallmdy8/400x0/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:800": "https://medias.france.tv/vDTl5ncJJEu6Jd11KR-TY4xF1fA/800x450/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:1024": "https://medias.france.tv/Q-4oPgpeaL6wMcE6r6-SxXB_mnQ/1024x576/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:2500": "https://medias.france.tv/SyuTNozmt9jee_kyUHzHfSbI8MI/2500x1406/filters:quality(85)/j/k/s/phpn0qskj.jpg"
+        },
+        "type": "vignette_16x9"
+       },
+       {
+        "urls": {
+         "w:800": "https://medias.france.tv/mLqXUD7pGPZMQDNu6nAHm1HRS4M/800x450/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:1024": "https://medias.france.tv/wPgCVt5lCy78c0Dz87UTaVb2tfU/1024x576/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:2500": "https://medias.france.tv/Wd3atkIPrSuUXyP5SPease6wKZs/2500x1406/filters:quality(85)/1/k/m/phppfemk1.jpg"
+        },
+        "type": "background_16x9"
+       },
+       {
+        "urls": {
+         "w:0": "https://medias.france.tv/debMOnbWg8TetTZhLF-K56IQ2Mo/0x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:25": "https://medias.france.tv/wtQQS-esm6t16I6olBef3VTJQIg/25x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:150": "https://medias.france.tv/jKWZKoynXaOcxrbmGmpPM66U3E0/150x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:300": "https://medias.france.tv/mUab8olpguMyPRii8N425DQmlIs/300x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:450": "https://medias.france.tv/tv2YD3WsEHwdY7ySwWlfWGXzB2w/450x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:1024": "https://medias.france.tv/p2KkmucENa0CMGIvA_1KWC4SBFc/1024x0/filters:quality(85)/a/c/h/phpi0hhca.png"
+        },
+        "type": "logo"
+       }
+      ],
+      "si_id": "006194ea-117d-4bcf-94a9-153d999c59ae",
+      "channel_url": "france-2",
+      "marker": {
+       "level_2": null,
+       "page": null,
+       "indicators": null,
+       "custom_variables": null
+      },
+      "marker_piano": {
+       "contextual_properties": null,
+       "additional_properties": {
+        "category": null,
+        "sub_category": null
+       }
+      },
+      "call_to_action": null,
+      "call_to_action_url": null,
+      "synopsis": null,
+      "offer": "france-2"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Séries et fictions",
+   "type": "playlist_mixed",
+   "items": [
+    {
+     "program_path": "france-2_noir-comme-neige",
+     "label": "Noir comme neige",
+     "description": "",
+     "id": 27619,
+     "type": "program",
+     "images": [
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/t8fnFG-GysTsmEGOUV8XKKWjmTc/400x0/filters:quality(85)/f/s/t/php5oatsf.jpg",
+        "w:800": "https://medias.france.tv/8brGBxRb06PaxEN2KxqnYBYJLSM/800x450/filters:quality(85)/f/s/t/php5oatsf.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/SIK1uKO4A87MJeJmq1kA3wj8PG8/400x533/filters:quality(85)/x/z/z/phpzrgzzx.jpg",
+        "w:800": "https://medias.france.tv/qZocUPAVavqL0Zb7r5nE56xrHrU/800x1066/filters:quality(85)/x/z/z/phpzrgzzx.jpg"
+       }
+      }
+     ],
+     "channel": "france-2"
+    },
+    {
+     "program_path": "series-et-fictions_series-drame_les-disparus-des-argonnes",
+     "label": "Les disparus des Argonnes",
+     "description": "Découvrez Les disparus des Argonnes, la mini-série de France Télévisions adaptée du roman de Julie Peyr, avec Alix Poisson, Anne Charrier, Felix Moati et Mehdi Nebbou. ",
+     "id": 101060,
+     "type": "program",
+     "images": [
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/OxnTOqA6arPHcYmXBqClhaCoWO0/400x0/filters:quality(85)/r/7/n/phpepqn7r.jpg",
+        "w:800": "https://medias.france.tv/u0sKxlySlA4ZKM_Gb2yR9i3bCbY/800x450/filters:quality(85)/r/7/n/phpepqn7r.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/IeltReKKbfwtgpKfFRtAIcQ_9G8/400x533/filters:quality(85)/j/1/d/php1ktd1j.jpg",
+        "w:800": "https://medias.france.tv/i4BiZzuCiAe6MUgRu94dfny1bkU/800x1066/filters:quality(85)/j/1/d/php1ktd1j.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "episode": null,
+     "duration": 5378,
+     "season": null,
+     "episode_title": "Harceleurs",
+     "end_date": 1900960778,
+     "broadcast_begin_date": 1792609890,
+     "description": "<p>Camille est professeure dans un collège d'une ville pavillonnaire, son fils Mathias est en 3e dans le même établissement. Des faits de harcèlement lui sont signalés et, avant qu'elle n'ait le temps d'en comprendre l'ampleur et d'agir, l'élève harcelé fait une tentative de suicide et tombe dans le coma. Les parents, les autres élèves, tout le monde est sous le choc. En attendant le verdict autour du sort de la victime, les efforts se concentrent sur la recherche du coupable, et tout tend à croire que c'est le fils de Camille. Qui est vraiment son fils, que cache-t-il ? Comment gérer la situation ? Et surtout pourquoi n'a-t-elle rien vu ? Camille se retrouve prise en étau entre son rôle de professeure et de mère...</p>",
+     "title": "Harceleurs",
+     "id": 8920062,
+     "si_id": "08e3db78-74c3-4b24-b99c-aef89a91c7d7",
+     "type": "unitaire",
+     "images": [
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/Qm1iwB5FYKwz55jYRGhXOxWHPLQ/400x0/filters:quality(85)/w/v/c/phpdg4cvw.jpg",
+        "w:800": "https://medias.france.tv/YCC9pZo5dSMPoLMkm563wp177_4/800x450/filters:quality(85)/w/v/c/phpdg4cvw.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/ErAN_yhtkjpNz_n2hN57WzbEs9s/400x533/filters:quality(85)/v/x/g/phpqpngxv.jpg",
+        "w:800": "https://medias.france.tv/7M0TiuzYukLqO__I0B3UcE_XQH8/800x1066/filters:quality(85)/v/x/g/phpqpngxv.jpg"
+       }
+      }
+     ],
+     "channel": {
+      "id": 1,
+      "label": "France 2",
+      "type": "channel",
+      "channel_path": "france-2",
+      "images": [
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/KFtHQ8BAnDpwElwFdcBvZlQ6OM0/400x533/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:800": "https://medias.france.tv/ftci3wQ-G6qjjN9c1-ToTJV4iX4/800x1066/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:1024": "https://medias.france.tv/eRwxerP2BRgddRX72HBRRZVkEwU/1024x1365/filters:quality(85)/3/d/y/phpkiyyd3.jpg"
+        },
+        "type": "vignette_3x4"
+       },
+       {
+        "urls": {
+         "w:265": "https://medias.france.tv/ANKNqY3gzyyG5GIAyePKRrZiMdA/265x265/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:300": "https://medias.france.tv/Hvxatu-k_sKN-NBK-X6Hg1tjVco/300x300/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:400": "https://medias.france.tv/v25lgE50IPcm5SkmaN7WLDiOuEo/400x400/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:800": "https://medias.france.tv/3UhtTybWFPZvEotF2qlav8OWrW8/800x800/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:1024": "https://medias.france.tv/6oz4Bmu7itJjIT1Mnh3asxClwPc/1024x1024/filters:quality(85)/c/7/t/php6kjt7c.png"
+        },
+        "type": "carre"
+       },
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/7iMGREATX7UsKTEq35pMallmdy8/400x0/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:800": "https://medias.france.tv/vDTl5ncJJEu6Jd11KR-TY4xF1fA/800x450/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:1024": "https://medias.france.tv/Q-4oPgpeaL6wMcE6r6-SxXB_mnQ/1024x576/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:2500": "https://medias.france.tv/SyuTNozmt9jee_kyUHzHfSbI8MI/2500x1406/filters:quality(85)/j/k/s/phpn0qskj.jpg"
+        },
+        "type": "vignette_16x9"
+       },
+       {
+        "urls": {
+         "w:800": "https://medias.france.tv/mLqXUD7pGPZMQDNu6nAHm1HRS4M/800x450/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:1024": "https://medias.france.tv/wPgCVt5lCy78c0Dz87UTaVb2tfU/1024x576/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:2500": "https://medias.france.tv/Wd3atkIPrSuUXyP5SPease6wKZs/2500x1406/filters:quality(85)/1/k/m/phppfemk1.jpg"
+        },
+        "type": "background_16x9"
+       },
+       {
+        "urls": {
+         "w:0": "https://medias.france.tv/debMOnbWg8TetTZhLF-K56IQ2Mo/0x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:25": "https://medias.france.tv/wtQQS-esm6t16I6olBef3VTJQIg/25x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:150": "https://medias.france.tv/jKWZKoynXaOcxrbmGmpPM66U3E0/150x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:300": "https://medias.france.tv/mUab8olpguMyPRii8N425DQmlIs/300x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:450": "https://medias.france.tv/tv2YD3WsEHwdY7ySwWlfWGXzB2w/450x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:1024": "https://medias.france.tv/p2KkmucENa0CMGIvA_1KWC4SBFc/1024x0/filters:quality(85)/a/c/h/phpi0hhca.png"
+        },
+        "type": "logo"
+       }
+      ],
+      "si_id": "006194ea-117d-4bcf-94a9-153d999c59ae",
+      "channel_url": "france-2",
+      "marker": {
+       "level_2": null,
+       "page": null,
+       "indicators": null,
+       "custom_variables": null
+      },
+      "marker_piano": {
+       "contextual_properties": null,
+       "additional_properties": {
+        "category": null,
+        "sub_category": null
+       }
+      },
+      "call_to_action": null,
+      "call_to_action_url": null,
+      "synopsis": null,
+      "offer": "france-2"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Magazines",
+   "type": "playlist_program",
+   "items": [
+    {
+     "program_path": "france-2_ca-commence-aujourd-hui",
+     "label": "Ça commence aujourd'hui",
+     "description": "Ça commence aujourd’hui sur France 2 avec Faustine Bollaert : témoignages marquants, récits inspirants et parcours de vie. ",
+     "id": 4333,
+     "type": "program",
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/f7-g4Tjv1m8jipswH20j17wyTPg/400x533/filters:quality(85)/s/u/f/phpqe7fus.jpg",
+        "w:800": "https://medias.france.tv/ANwRMnIDcWbjY8R5HcvYNsIBrwc/800x1066/filters:quality(85)/s/u/f/phpqe7fus.jpg"
+       }
+      },
+      {
+       "type": "carre",
+       "urls": {
+        "w:400": "https://medias.france.tv/_Xziy2xKjfE0p3xlmrKRT83IQIk/400x400/filters:quality(85)/t/s/g/phprqygst.jpg",
+        "w:800": "https://medias.france.tv/G1ROPhNs3GHaTPG4e6tDCINv2jw/800x800/filters:quality(85)/t/s/g/phprqygst.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/Zw2eo_IxSxq54UQgSiGT8gxw7BY/400x0/filters:quality(85)/s/r/l/phpwo5lrs.jpg",
+        "w:800": "https://medias.france.tv/qLQx7Ty99d-BaorR7c3PieRP3gA/800x450/filters:quality(85)/s/r/l/phpwo5lrs.jpg"
+       }
+      }
+     ],
+     "channel": "france-2"
+    },
+    {
+     "program_path": "societe_la-maison-des-maternelles",
+     "label": "La maison des Maternelles",
+     "description": "La maison des Maternelles, animée par Marie Portolano et Houssem Loussaief, explore parentalité, éducation et vie de famille avec conseils d’experts et témoignages. ",
+     "id": 1379,
+     "type": "program",
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/cW_54Ijhnqu9YrzmLjDeG7fwJ0w/400x533/filters:quality(85)/w/u/z/phpg5mzuw.jpg",
+        "w:800": "https://medias.france.tv/f6IiPGekqPnEZ-0ebIs5hYvhpso/800x1066/filters:quality(85)/w/u/z/phpg5mzuw.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/Fnu7VNzO5F6gI6YUmg88bQPgojg/400x0/filters:quality(85)/s/w/h/phpbtthws.jpg",
+        "w:800": "https://medias.france.tv/XSpr3MK6H3YFUM4iMR1X5bCyeoQ/800x450/filters:quality(85)/s/w/h/phpbtthws.jpg"
+       }
+      },
+      {
+       "type": "carre",
+       "urls": {
+        "w:400": "https://medias.france.tv/jZpNKJt2HjnXPwOV5x1ibOZYmqQ/400x400/filters:quality(85)/n/8/6/phpxx168n.jpg",
+        "w:800": "https://medias.france.tv/wiTZv0MZ7kBQnMAJ_DmZ6GhfezQ/800x800/filters:quality(85)/n/8/6/phpxx168n.jpg"
+       }
+      }
+     ],
+     "channel": "france-4"
+    }
+   ]
+  }
+ ],
+ "item": {
+  "id": 1,
+  "label": "France 2"
+ }
+}
