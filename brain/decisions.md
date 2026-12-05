@@ -130,6 +130,16 @@ that live goes away.
 The survey's numbers were from memory. Only the national TNT channels get one, confirmed against ARCOM's current
 numbering; nothing else is numbered rather than guessed.
 
+## The guide: xmltvfr.fr's file, not a guide of Antenne's own
+
+France TV exposes only what is on now, and Nightglass offers catch-up only from its guide. xmltvfr.fr publishes a
+nightly XMLTV of 401 channels receivable in France with a day of past programmes, which Nightglass reads as is: the
+plugin only names it and maps ids. iptv-org/epg was the alternative: a scraper to run and host ourselves, trimmed to
+Antenne's channels, with nobody else's bandwidth involved. xmltvfr.fr is one person's free service, paid by
+donations, with no licence stated for its data, and asks for the compressed files: Antenne names the gzipped France
+file, not the raw 68 MB one nor the 782-channel one. If that service goes away or asks clients to stop, the same
+`epg-url` and ids can point at a guide built with iptv-org/epg.
+
 ## Sources
 
 - [src/dailymotion.rs](../src/dailymotion.rs)

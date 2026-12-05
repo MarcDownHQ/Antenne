@@ -22,8 +22,9 @@ since in Nightglass 0.6.0; the RMC BFM Play channels played at 1080p through Nig
 splices; the six TF1+ channels played in Nightglass on 2026-12-01 (Novo19 at 1080p, the others at 720p). CStar played
 at 540p through Nightglass's CDM decoder on 2026-12-01; canalplus.com licenses its 720p and 1080p only to stronger
 devices, and since [PR #49](https://github.com/MarcDownHQ/nightglass/pull/49) Nightglass only picks the qualities the
-license gives a key for. These fixes have not been checked live on a 0.6.0 build yet (see [TODO.md](TODO.md)). No
-programme guide yet, so no catch-up on a live channel (see [ROADMAP.md](ROADMAP.md)).
+license gives a key for. These fixes have not been checked live on a 0.6.0 build yet (see [TODO.md](TODO.md)). The
+programme guide comes from [xmltvfr.fr](https://xmltvfr.fr/) for 84 channels. Catch-up on a live channel is not
+there yet (see [ROADMAP.md](ROADMAP.md)).
 
 ## Install
 

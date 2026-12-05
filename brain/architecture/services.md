@@ -314,6 +314,15 @@ segments.
 `SmartTV`) and disconnects one. After that, its refresh token answers 401 as above; an access token it already
 issued keeps working until it expires (seen: still 200 at mediainfo right after).
 
+## xmltvfr.fr
+
+Observed 2026-12-05. `https://xmltvfr.fr/xmltv.php` lists three guides, each as `.xml`, `.xml.gz`, `.zip` and `.xz`:
+complete (782 channels, 17 MB gzipped), TNT and France (401 channels, 9.3 MB gzipped, 68 MB raw). The files are
+rebuilt about 04:38 Paris time (`last-modified`), served behind Cloudflare with `cache-control: max-age=14400`. The
+France file ran from about 38 hours back to 8 days ahead, 111,476 programmes. Channel ids are CamelCase with a country
+suffix (`France2.fr`, `LEquipe21.fr`), some keeping a channel's former name (`NT1.fr` for TFX, `Numero23.fr` for RMC
+Story, `Cherie25.fr` for RMC Life). Placeholder schedules exist: Europe 1 TV is "La chaine EUROPE 1" in 3-hour blocks.
+
 ## Numbers and logos
 
 - **TNT numbers** (ARCOM numbering since 2025, per its deliberation 2025-06, read off the French Wikipedia table
