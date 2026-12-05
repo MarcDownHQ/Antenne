@@ -54,6 +54,9 @@ the representations and whether Widevine is named, since the segments need the C
 Nightglass itself, as CStar's playback is. Nor the TF1+ ones but LCI: it only sends GETs, and the others need a TV
 sign-in (LCI passed on 2026-12-01).
 
+`guide` downloads the guide and fails when it lists no programme for a channel of `catalog::EPG_IDS` (84 channels and
+28,328 programmes on 2026-12-05).
+
 ## The canary
 
 ```bash
@@ -61,7 +64,8 @@ cargo run -p antenne-smoke --release -- --canary
 ```
 
 Checks one channel per kind of source instead: the first in the catalogue that plays without an account (LCI for
-TF1+), and skips M6+ and RMC BFM Play, where every channel needs one. The kinds are an exhaustive match, so a new
+TF1+), and skips M6+ and RMC BFM Play, where every channel needs one. It also runs the `guide` check, so a renamed
+guide id opens an issue. The kinds are an exhaustive match, so a new
 source does not build until it gets a name there. Errors cut each address to its host and last path segment, since the
 rest can carry a session.
 

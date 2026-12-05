@@ -46,4 +46,3 @@ Small, concrete work: fixes, chores, decisions to make before a roadmap item sta
 - [ ] The TG+ logo is a Kick upload URL that changes when the channel changes its picture; read
       `user.profile_pic` at catalog time if it breaks.
 - [ ] France 3 editions all show the France 3 logo; France TV has no per-edition logo.
-- [ ] `epg-id` is empty everywhere until M2 decides where guide data comes from.

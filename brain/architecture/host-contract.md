@@ -9,7 +9,7 @@ ships in Nightglass 0.6.0; an older Nightglass does not load Antenne.
 | Export | Antenne |
 | --- | --- |
 | `describe` | Id `antenne`, name "Antenne", no fields, `resolves-streams: true`, one preset ("French live TV") with an empty config |
-| `load-catalog` | The compiled-in channels; no network call |
+| `load-catalog` | The compiled-in channels, each with its `epg-id` when the guide covers it, and xmltvfr.fr's guide as `epg-url`; no network call |
 | `stream-url` | Resolves the channel's live now (see the features); `action-required` while M6+, RMC BFM Play or TF1+ waits for its sign-in code |
 | `catchup-url` | An error: no replay yet |
 | `episodes`, `movie-url`, `episode-url` | An error: live channels only |

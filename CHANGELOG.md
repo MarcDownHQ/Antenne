@@ -25,5 +25,6 @@
   plays without an account; the others ask once for the TF1+ TV code entered on tf1.fr/tv. Antenne keeps the TV's
   refresh token, never a password, and asks for a new code when the TV is disconnected from the account.
 - `antenne.wasm` is attached to each GitHub release.
+- A programme guide for 84 channels, from xmltvfr.fr's nightly XMLTV of the channels receivable in France.
 - Built for the Nightglass plugin contract 0.5.0, which first ships in Nightglass 0.6.0; an older Nightglass does not
   load it.
