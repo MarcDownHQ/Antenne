@@ -9,10 +9,11 @@ ships in Nightglass 0.6.0; an older Nightglass does not load Antenne.
 | Export | Antenne |
 | --- | --- |
 | `describe` | Id `antenne`, name "Antenne", no fields, `resolves-streams: true`, one preset ("French live TV") with an empty config |
-| `load-catalog` | The compiled-in channels; no network call |
+| `load-catalog` | The compiled-in channels, then the France TV replays as series and movies (see [replays](../features/replays.md)) |
 | `stream-url` | Resolves the channel's live now (see the features); `action-required` while M6+, RMC BFM Play or TF1+ waits for its sign-in code |
-| `catchup-url` | An error: no replay yet |
-| `episodes`, `movie-url`, `episode-url` | An error: live channels only |
+| `catchup-url` | An error: no catch-up without a programme guide |
+| `episodes` | The broadcasts of a France TV programme |
+| `movie-url`, `episode-url` | Resolves the France TV replay whose `si_id` is the `stream`, like a live |
 | `filter` | Cuts Dailymotion masters to one encoder; everything else unchanged |
 | `license` | Sends the CDM's message of an M6+ or RMC BFM Play playback to DRMtoday and returns the license bytes; the context's `service` picks which |
 
