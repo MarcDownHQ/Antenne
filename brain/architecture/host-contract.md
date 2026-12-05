@@ -1,8 +1,8 @@
 # The host contract
 
 `wit/provider.wit` (package `nightglass:provider@0.5.0`, world `provider`) is vendored from Nightglass; its header
-names the source commit. Nightglass is MIT. 0.5.0 comes from Nightglass PRs #47 and #48 (Widevine), not merged when
-it was vendored; an older Nightglass does not load Antenne.
+names the source commit. Nightglass is MIT. 0.5.0 comes from Nightglass PRs #47 and #48 (Widevine) and first
+ships in Nightglass 0.6.0; an older Nightglass does not load Antenne.
 
 ## Exports
 
