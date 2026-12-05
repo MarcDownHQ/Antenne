@@ -64,6 +64,7 @@ name = "antenne-smoke"
 version = "0.1.0"
 dependencies = [
  "antenne",
+ "flate2",
  "reqwest",
  "tokio",
  "wreq",
