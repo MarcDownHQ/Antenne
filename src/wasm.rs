@@ -133,6 +133,25 @@ fn channel(c: model::Channel) -> Channel {
     }
 }
 
+fn movie(m: model::Movie) -> Movie {
+    Movie {
+        id: m.id,
+        name: m.name,
+        group: m.group,
+        poster: m.poster,
+        stream: m.stream,
+        rating: None,
+        plot: m.plot,
+        duration: m.duration,
+        available_until: m.available_until,
+        protected: false,
+    }
+}
+
+fn series(s: model::Series) -> Series {
+    Series { id: s.id, name: s.name, group: s.group, poster: s.poster, rating: None, plot: s.plot }
+}
+
 impl Guest for Antenne {
     fn describe() -> ProviderInfo {
         let info: model::ProviderInfo = crate::provider::describe();
@@ -153,8 +172,8 @@ impl Guest for Antenne {
         let catalog = crate::provider::load_catalog(&config).map_err(error)?;
         Ok(Catalog {
             channels: catalog.channels.into_iter().map(channel).collect(),
-            movies: Vec::new(),
-            series: Vec::new(),
+            movies: catalog.movies.into_iter().map(movie).collect(),
+            series: catalog.series.into_iter().map(series).collect(),
             epg_url: None,
             account: None,
             programmes: Vec::new(),
