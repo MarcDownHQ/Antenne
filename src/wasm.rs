@@ -152,6 +152,22 @@ fn series(s: model::Series) -> Series {
     Series { id: s.id, name: s.name, group: s.group, poster: s.poster, rating: None, plot: s.plot }
 }
 
+fn episode(e: model::Episode) -> Episode {
+    Episode {
+        id: e.id,
+        title: e.title,
+        season: e.season,
+        number: e.number,
+        stream: e.stream,
+        plot: e.plot,
+        aired: e.aired,
+        duration: e.duration,
+        thumbnail: e.thumbnail,
+        available_until: e.available_until,
+        protected: false,
+    }
+}
+
 impl Guest for Antenne {
     fn describe() -> ProviderInfo {
         let info: model::ProviderInfo = crate::provider::describe();
@@ -169,7 +185,7 @@ impl Guest for Antenne {
     }
 
     fn load_catalog(config: Config) -> Result<Catalog, Error> {
-        let catalog = crate::provider::load_catalog(&config).map_err(error)?;
+        let catalog = crate::provider::load_catalog(&HostHttp, &HostStorage, &config).map_err(error)?;
         Ok(Catalog {
             channels: catalog.channels.into_iter().map(channel).collect(),
             movies: catalog.movies.into_iter().map(movie).collect(),
@@ -188,16 +204,16 @@ impl Guest for Antenne {
         crate::provider::catchup_url(&channel.id).map(playback).map_err(error)
     }
 
-    fn episodes(_config: Config, _series: Series) -> Result<Vec<Episode>, Error> {
-        crate::provider::episodes().map(|()| Vec::new()).map_err(error)
+    fn episodes(_config: Config, series: Series) -> Result<Vec<Episode>, Error> {
+        crate::provider::episodes(&HostHttp, &series.id).map(|e| e.into_iter().map(episode).collect()).map_err(error)
     }
 
     fn movie_url(_config: Config, movie: Movie) -> Result<Playback, Error> {
-        crate::provider::video_url(&movie.id).map(playback).map_err(error)
+        crate::provider::video_url(&HostHttp, &HostStorage, &movie.stream).map(playback).map_err(error)
     }
 
     fn episode_url(_config: Config, _series: Series, episode: Episode) -> Result<Playback, Error> {
-        crate::provider::video_url(&episode.id).map(playback).map_err(error)
+        crate::provider::video_url(&HostHttp, &HostStorage, &episode.stream).map(playback).map_err(error)
     }
 
     fn filter(config: Config, url: String, media: Media) -> Result<Media, Error> {
