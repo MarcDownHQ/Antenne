@@ -23,8 +23,8 @@ splices; the six TF1+ channels played in Nightglass on 2026-12-01 (Novo19 at 108
 at 540p through Nightglass's CDM decoder on 2026-12-01; canalplus.com licenses its 720p and 1080p only to stronger
 devices, and since [PR #49](https://github.com/MarcDownHQ/nightglass/pull/49) Nightglass only picks the qualities the
 license gives a key for. These fixes have not been checked live on a 0.6.0 build yet (see [TODO.md](TODO.md)). The
-programme guide comes from [xmltvfr.fr](https://xmltvfr.fr/) for 82 channels. Catch-up on a live channel is not
-there yet (see [ROADMAP.md](ROADMAP.md)).
+programme guide comes from [xmltvfr.fr](https://xmltvfr.fr/) for 82 channels. Catch-up covers the last 4 hours of
+France 2, 3, 4, 5, franceinfo, LCP, Arte, TV5Monde, Mieux and France 24 (see [ROADMAP.md](ROADMAP.md)).
 
 ## Install
 
