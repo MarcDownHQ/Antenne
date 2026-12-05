@@ -11,3 +11,7 @@ tokens are replaced and the channel list is cut to four channels.
 The TF1+ mediainfo answers (`tf1-mediainfo-*.json`) were captured on 2026-12-01, LCI and TFX without an account and
 TF1 signed in as a TV; they keep `delivery` and a few `media` fields, the delivery tokens in the addresses replaced by
 `JWT` and Broadpeak's session id by `SESSION`.
+
+The France TV replay pages (`ftv-channel-france-2.json`, `ftv-program-*.json`) were captured on 2026-12-05 from
+`api-mobile.yatta.francetv.fr`; they keep a few collections and items each, and of every item only the fields Antenne
+reads, with the 400 and 800 pixel images.

@@ -1,0 +1,448 @@
+{
+ "label": "Journal 20h00",
+ "collections": [
+  {
+   "label": "Les émissions",
+   "type": "playlist_video",
+   "items": [
+    {
+     "episode": null,
+     "duration": 2297,
+     "season": null,
+     "episode_title": "Édition du vendredi 4 décembre 2026",
+     "end_date": 1799005097,
+     "broadcast_begin_date": 1796410687,
+     "description": "Les principales informations nationales et internationales sont passées à la loupe et mises en perspective, illustrées par des reportages sur le terrain.",
+     "title": "Édition du vendredi 4 décembre 2026",
+     "id": 9093884,
+     "si_id": "5e8dbcfa-ed7c-4f69-9f6d-0f0ee9afc11d",
+     "type": "integrale",
+     "images": [
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/rwZUFmYIZQcE-OAZI3sJaSxgWHo/400x0/filters:quality(85)/c/d/c/0febad155a9c4de198228f878c9cdcdc.jpg",
+        "w:800": "https://medias.france.tv/YEphGtWu3tsf739V1vRW23IjuSg/800x450/filters:quality(85)/c/d/c/0febad155a9c4de198228f878c9cdcdc.jpg"
+       }
+      }
+     ],
+     "channel": {
+      "id": 1,
+      "label": "France 2",
+      "type": "channel",
+      "channel_path": "france-2",
+      "images": [
+       {
+        "urls": {
+         "w:800": "https://medias.france.tv/mLqXUD7pGPZMQDNu6nAHm1HRS4M/800x450/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:1024": "https://medias.france.tv/wPgCVt5lCy78c0Dz87UTaVb2tfU/1024x576/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:2500": "https://medias.france.tv/Wd3atkIPrSuUXyP5SPease6wKZs/2500x1406/filters:quality(85)/1/k/m/phppfemk1.jpg"
+        },
+        "type": "background_16x9"
+       },
+       {
+        "urls": {
+         "w:265": "https://medias.france.tv/ANKNqY3gzyyG5GIAyePKRrZiMdA/265x265/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:300": "https://medias.france.tv/Hvxatu-k_sKN-NBK-X6Hg1tjVco/300x300/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:400": "https://medias.france.tv/v25lgE50IPcm5SkmaN7WLDiOuEo/400x400/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:800": "https://medias.france.tv/3UhtTybWFPZvEotF2qlav8OWrW8/800x800/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:1024": "https://medias.france.tv/6oz4Bmu7itJjIT1Mnh3asxClwPc/1024x1024/filters:quality(85)/c/7/t/php6kjt7c.png"
+        },
+        "type": "carre"
+       },
+       {
+        "urls": {
+         "w:0": "https://medias.france.tv/debMOnbWg8TetTZhLF-K56IQ2Mo/0x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:25": "https://medias.france.tv/wtQQS-esm6t16I6olBef3VTJQIg/25x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:150": "https://medias.france.tv/jKWZKoynXaOcxrbmGmpPM66U3E0/150x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:300": "https://medias.france.tv/mUab8olpguMyPRii8N425DQmlIs/300x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:450": "https://medias.france.tv/tv2YD3WsEHwdY7ySwWlfWGXzB2w/450x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:1024": "https://medias.france.tv/p2KkmucENa0CMGIvA_1KWC4SBFc/1024x0/filters:quality(85)/a/c/h/phpi0hhca.png"
+        },
+        "type": "logo"
+       },
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/7iMGREATX7UsKTEq35pMallmdy8/400x0/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:800": "https://medias.france.tv/vDTl5ncJJEu6Jd11KR-TY4xF1fA/800x450/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:1024": "https://medias.france.tv/Q-4oPgpeaL6wMcE6r6-SxXB_mnQ/1024x576/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:2500": "https://medias.france.tv/SyuTNozmt9jee_kyUHzHfSbI8MI/2500x1406/filters:quality(85)/j/k/s/phpn0qskj.jpg"
+        },
+        "type": "vignette_16x9"
+       },
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/KFtHQ8BAnDpwElwFdcBvZlQ6OM0/400x533/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:800": "https://medias.france.tv/ftci3wQ-G6qjjN9c1-ToTJV4iX4/800x1066/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:1024": "https://medias.france.tv/eRwxerP2BRgddRX72HBRRZVkEwU/1024x1365/filters:quality(85)/3/d/y/phpkiyyd3.jpg"
+        },
+        "type": "vignette_3x4"
+       }
+      ],
+      "si_id": "006194ea-117d-4bcf-94a9-153d999c59ae",
+      "channel_url": "france-2",
+      "marker": {
+       "level_2": null,
+       "page": null,
+       "indicators": null,
+       "custom_variables": null
+      },
+      "marker_piano": {
+       "contextual_properties": null,
+       "additional_properties": {
+        "category": null,
+        "sub_category": null
+       }
+      },
+      "call_to_action": "",
+      "call_to_action_url": "",
+      "synopsis": null,
+      "offer": "france-2"
+     }
+    },
+    {
+     "episode": null,
+     "duration": 3526,
+     "season": null,
+     "episode_title": "Édition du jeudi 3 décembre 2026",
+     "end_date": 1798919926,
+     "broadcast_begin_date": 1796324268,
+     "description": "Les principales informations nationales et internationales sont passées à la loupe et mises en perspective, illustrées par des reportages sur le terrain.",
+     "title": "Édition du jeudi 3 décembre 2026",
+     "id": 9088946,
+     "si_id": "fffb5e7b-db2f-461d-b111-64c08da46a9e",
+     "type": "integrale",
+     "images": [
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/ZlUvwEoZ76CW_xkW0SzJK5nr8wQ/400x0/filters:quality(85)/0/2/a/93f5b9c43ca54aa69adaada311220a20.jpg",
+        "w:800": "https://medias.france.tv/gM3D-jjFu0PoVv_cD-j5u7qiIv8/800x450/filters:quality(85)/0/2/a/93f5b9c43ca54aa69adaada311220a20.jpg"
+       }
+      }
+     ],
+     "channel": {
+      "id": 1,
+      "label": "France 2",
+      "type": "channel",
+      "channel_path": "france-2",
+      "images": [
+       {
+        "urls": {
+         "w:800": "https://medias.france.tv/mLqXUD7pGPZMQDNu6nAHm1HRS4M/800x450/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:1024": "https://medias.france.tv/wPgCVt5lCy78c0Dz87UTaVb2tfU/1024x576/filters:quality(85)/1/k/m/phppfemk1.jpg",
+         "w:2500": "https://medias.france.tv/Wd3atkIPrSuUXyP5SPease6wKZs/2500x1406/filters:quality(85)/1/k/m/phppfemk1.jpg"
+        },
+        "type": "background_16x9"
+       },
+       {
+        "urls": {
+         "w:265": "https://medias.france.tv/ANKNqY3gzyyG5GIAyePKRrZiMdA/265x265/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:300": "https://medias.france.tv/Hvxatu-k_sKN-NBK-X6Hg1tjVco/300x300/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:400": "https://medias.france.tv/v25lgE50IPcm5SkmaN7WLDiOuEo/400x400/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:800": "https://medias.france.tv/3UhtTybWFPZvEotF2qlav8OWrW8/800x800/filters:quality(85)/c/7/t/php6kjt7c.png",
+         "w:1024": "https://medias.france.tv/6oz4Bmu7itJjIT1Mnh3asxClwPc/1024x1024/filters:quality(85)/c/7/t/php6kjt7c.png"
+        },
+        "type": "carre"
+       },
+       {
+        "urls": {
+         "w:0": "https://medias.france.tv/debMOnbWg8TetTZhLF-K56IQ2Mo/0x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:25": "https://medias.france.tv/wtQQS-esm6t16I6olBef3VTJQIg/25x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:150": "https://medias.france.tv/jKWZKoynXaOcxrbmGmpPM66U3E0/150x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:300": "https://medias.france.tv/mUab8olpguMyPRii8N425DQmlIs/300x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:450": "https://medias.france.tv/tv2YD3WsEHwdY7ySwWlfWGXzB2w/450x0/filters:quality(85)/a/c/h/phpi0hhca.png",
+         "w:1024": "https://medias.france.tv/p2KkmucENa0CMGIvA_1KWC4SBFc/1024x0/filters:quality(85)/a/c/h/phpi0hhca.png"
+        },
+        "type": "logo"
+       },
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/7iMGREATX7UsKTEq35pMallmdy8/400x0/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:800": "https://medias.france.tv/vDTl5ncJJEu6Jd11KR-TY4xF1fA/800x450/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:1024": "https://medias.france.tv/Q-4oPgpeaL6wMcE6r6-SxXB_mnQ/1024x576/filters:quality(85)/j/k/s/phpn0qskj.jpg",
+         "w:2500": "https://medias.france.tv/SyuTNozmt9jee_kyUHzHfSbI8MI/2500x1406/filters:quality(85)/j/k/s/phpn0qskj.jpg"
+        },
+        "type": "vignette_16x9"
+       },
+       {
+        "urls": {
+         "w:400": "https://medias.france.tv/KFtHQ8BAnDpwElwFdcBvZlQ6OM0/400x533/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:800": "https://medias.france.tv/ftci3wQ-G6qjjN9c1-ToTJV4iX4/800x1066/filters:quality(85)/3/d/y/phpkiyyd3.jpg",
+         "w:1024": "https://medias.france.tv/eRwxerP2BRgddRX72HBRRZVkEwU/1024x1365/filters:quality(85)/3/d/y/phpkiyyd3.jpg"
+        },
+        "type": "vignette_3x4"
+       }
+      ],
+      "si_id": "006194ea-117d-4bcf-94a9-153d999c59ae",
+      "channel_url": "france-2",
+      "marker": {
+       "level_2": null,
+       "page": null,
+       "indicators": null,
+       "custom_variables": null
+      },
+      "marker_piano": {
+       "contextual_properties": null,
+       "additional_properties": {
+        "category": null,
+        "sub_category": null
+       }
+      },
+      "call_to_action": "",
+      "call_to_action_url": "",
+      "synopsis": null,
+      "offer": "france-2"
+     }
+    }
+   ]
+  },
+  {
+   "label": "Grand format",
+   "type": "playlist_video",
+   "items": [
+    {
+     "episode": null,
+     "duration": 127,
+     "season": null,
+     "episode_title": "Et si on votait dès 16 ans",
+     "end_date": 1799754805,
+     "broadcast_begin_date": 1796298861,
+     "description": "Les principales informations nationales et internationales sont passées à la loupe et mises en perspective, illustrées par des reportages sur le terrain.",
+     "title": "Et si on votait dès 16 ans",
+     "id": 9168550,
+     "si_id": "3c0858a2-ef10-11f1-869f-957ddefc544d",
+     "type": "extrait",
+     "images": [
+      {
+       "type": "carre",
+       "urls": {
+        "w:400": "https://medias.france.tv/q8LaZqBt5ViWOAnz2fD9BWdmJmo/400x400/filters:quality(85)/9/4/3/b366542698b347fbbf5e3a716bc64349.jpg",
+        "w:800": "https://medias.france.tv/i2o_hiZ46EfXdqveJ70tR4Bc5nY/800x800/filters:quality(85)/9/4/3/b366542698b347fbbf5e3a716bc64349.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/SEj5siVo5RL329y1X1CSiDIS_IA/400x0/filters:quality(85)/8/5/a/adb8123a80e94b318804b10c5af74a58.jpg",
+        "w:800": "https://medias.france.tv/XgvV_eksgp-6Rql_VlVxrxpZPFU/800x450/filters:quality(85)/8/5/a/adb8123a80e94b318804b10c5af74a58.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/BVhFwSgPRjMypKXsdAP_3---Pbk/400x533/filters:quality(85)/6/b/d/c4e61b42ec5f4c89a5c68d04cee34db6.jpg",
+        "w:800": "https://medias.france.tv/I7phUCVocqP3h7GcZY3-MHiM54I/800x1066/filters:quality(85)/6/b/d/c4e61b42ec5f4c89a5c68d04cee34db6.jpg"
+       }
+      }
+     ],
+     "channel": null
+    },
+    {
+     "episode": null,
+     "duration": 487,
+     "season": null,
+     "episode_title": "Les survivants du Constellation",
+     "end_date": 1799755193,
+     "broadcast_begin_date": 1796299271,
+     "description": "Les principales informations nationales et internationales sont passées à la loupe et mises en perspective, illustrées par des reportages sur le terrain.",
+     "title": "Les survivants du Constellation",
+     "id": 9168559,
+     "si_id": "2426162e-ef11-11f1-aff3-57a09c50f7ce",
+     "type": "extrait",
+     "images": [
+      {
+       "type": "carre",
+       "urls": {
+        "w:400": "https://medias.france.tv/Ksaxkg7kfA_0-rLyd5S7Dmdi_TY/400x400/filters:quality(85)/a/8/7/d3ce123d24bd455db38aa5d50dbda78a.jpg",
+        "w:800": "https://medias.france.tv/CxuHVbnc5Ck9N5-X6v2u_mMYECg/800x800/filters:quality(85)/a/8/7/d3ce123d24bd455db38aa5d50dbda78a.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/SxsAO2dXIq_RvkYL8Iz9uATrDsg/400x0/filters:quality(85)/0/2/8/d1af15d07ca34fb69857c39893f2b820.jpg",
+        "w:800": "https://medias.france.tv/8G87epdwxHx3GbGEcVhcJKMbQfA/800x450/filters:quality(85)/0/2/8/d1af15d07ca34fb69857c39893f2b820.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/CWlIv2lLDiGW9Dhb7FS0y-AJAkw/400x533/filters:quality(85)/0/0/3/6c1ad2d7aaac4371bd2d43dd4032d300.jpg",
+        "w:800": "https://medias.france.tv/2SdrA-LQIFLy49vAmW_za2k0Kqg/800x1066/filters:quality(85)/0/0/3/6c1ad2d7aaac4371bd2d43dd4032d300.jpg"
+       }
+      }
+     ],
+     "channel": null
+    }
+   ]
+  },
+  {
+   "label": "L'œil du 20h",
+   "type": "playlist_video",
+   "items": [
+    {
+     "episode": null,
+     "duration": 227,
+     "season": null,
+     "episode_title": "Mousse acoustique, les secrets des Moretti",
+     "end_date": 1799754917,
+     "broadcast_begin_date": 1796298957,
+     "description": "Les principales informations nationales et internationales sont passées à la loupe et mises en perspective, illustrées par des reportages sur le terrain.",
+     "title": "Mousse acoustique, les secrets des Moretti",
+     "id": 9168553,
+     "si_id": "71c299a8-ef10-11f1-890d-19616fa871f9",
+     "type": "extrait",
+     "images": [
+      {
+       "type": "carre",
+       "urls": {
+        "w:400": "https://medias.france.tv/kqicgq0trR9zhUTlA3aTPRuXM44/400x400/filters:quality(85)/d/4/0/d2e2c49973a546f6b10e9d2dcb7f704d.jpg",
+        "w:800": "https://medias.france.tv/qO059PAT5IhJLH2yYSM4l4WGEUw/800x800/filters:quality(85)/d/4/0/d2e2c49973a546f6b10e9d2dcb7f704d.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/hnQtUMHkB0Gcsqa7TvD8Ap0jSJE/400x0/filters:quality(85)/7/5/6/eac0bf788c8b4e1784889dda3cddb657.jpg",
+        "w:800": "https://medias.france.tv/cdTjgz-UemFL0HED4zccCmyrBQk/800x450/filters:quality(85)/7/5/6/eac0bf788c8b4e1784889dda3cddb657.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/G5UeSXfVzU03ylYoxko3RrYeVSE/400x533/filters:quality(85)/3/4/c/f4be8e3be0d246328c5c141c5e20ac43.jpg",
+        "w:800": "https://medias.france.tv/1gWjPm49JXuOb0_uu0Rguz7YYBI/800x1066/filters:quality(85)/3/4/c/f4be8e3be0d246328c5c141c5e20ac43.jpg"
+       }
+      }
+     ],
+     "channel": null
+    },
+    {
+     "episode": null,
+     "duration": 150,
+     "season": null,
+     "episode_title": "Ces dermatologues qui préfèrent le botox",
+     "end_date": 1799062529,
+     "broadcast_begin_date": 1795606555,
+     "description": "Les principales informations nationales et internationales sont passées à la loupe et mises en perspective, illustrées par des reportages sur le terrain.",
+     "title": "Ces dermatologues qui préfèrent le botox",
+     "id": 9135319,
+     "si_id": "5424b7e8-e8c4-11f1-96e1-6dcd43e8ddfd",
+     "type": "extrait",
+     "images": [
+      {
+       "type": "carre",
+       "urls": {
+        "w:400": "https://medias.france.tv/Q2ie6kcAlo-paWxq6GCra1ed7b0/400x400/filters:quality(85)/2/2/1/36e0d251dafe4a6e887de558a8547122.jpg",
+        "w:800": "https://medias.france.tv/_L3w_fbVfA4hEYwDCH7yXy-kg2U/800x800/filters:quality(85)/2/2/1/36e0d251dafe4a6e887de558a8547122.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/kW5RnwOdsEEheRWxbVwwXFJ8OBo/400x0/filters:quality(85)/3/7/7/493fcb2f6e754ba09bbda8a8e75ab773.jpg",
+        "w:800": "https://medias.france.tv/DGMXLeDmw8mmwNdNLbCS3SSF0vM/800x450/filters:quality(85)/3/7/7/493fcb2f6e754ba09bbda8a8e75ab773.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/Ia_iQHS_DYgqqN7risW8j60c2Kg/400x533/filters:quality(85)/1/d/6/9d9d6e2695b540eaab7ebdaba14d96d1.jpg",
+        "w:800": "https://medias.france.tv/dHMHefN11wK2s3OZeLJ8uwiBRVY/800x1066/filters:quality(85)/1/d/6/9d9d6e2695b540eaab7ebdaba14d96d1.jpg"
+       }
+      }
+     ],
+     "channel": null
+    }
+   ]
+  },
+  {
+   "label": "L'invité du 20h",
+   "type": "playlist_video",
+   "items": [
+    {
+     "episode": null,
+     "duration": 333,
+     "season": null,
+     "episode_title": "Marine Tondelier",
+     "end_date": 1799591432,
+     "broadcast_begin_date": 1796135627,
+     "description": "Les principales informations nationales et internationales sont passées à la loupe et mises en perspective, illustrées par des reportages sur le terrain.",
+     "title": "Marine Tondelier",
+     "id": 9161494,
+     "si_id": "ec36cda4-ed93-11f1-869f-957ddefc544d",
+     "type": "extrait",
+     "images": [
+      {
+       "type": "carre",
+       "urls": {
+        "w:400": "https://medias.france.tv/EZJ9-kSYLJ1OfUq4htij7BZvyBQ/400x400/filters:quality(85)/7/8/d/d033f054755344ef9cecd7affccbad87.jpg",
+        "w:800": "https://medias.france.tv/fk2p99L_xmSkDRptkc4wdEJfyv4/800x800/filters:quality(85)/7/8/d/d033f054755344ef9cecd7affccbad87.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/ezVleGingDIO_k0y9Ek-Nf7spP8/400x0/filters:quality(85)/a/8/2/310bc9289e674cc6b800c63fd934528a.jpg",
+        "w:800": "https://medias.france.tv/FO0_Z4OwyhIk3G65zax-9yhlnbY/800x450/filters:quality(85)/a/8/2/310bc9289e674cc6b800c63fd934528a.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/OOYMZnQVsl1RiGi1C2pdSDhME_U/400x533/filters:quality(85)/b/e/4/60cbd22c878146708c8e1a486ef1b4eb.jpg",
+        "w:800": "https://medias.france.tv/--eTCm8nh4dpXX-C3ebunazkclg/800x1066/filters:quality(85)/b/e/4/60cbd22c878146708c8e1a486ef1b4eb.jpg"
+       }
+      }
+     ],
+     "channel": null
+    },
+    {
+     "episode": null,
+     "duration": 1025,
+     "season": null,
+     "episode_title": "David Lisnard",
+     "end_date": 1799149861,
+     "broadcast_begin_date": 1795694589,
+     "description": "Les principales informations nationales et internationales sont passées à la loupe et mises en perspective, illustrées par des reportages sur le terrain.",
+     "title": "David Lisnard",
+     "id": 9139225,
+     "si_id": "4a709cee-e991-11f1-96e3-6dcd43e8ddfd",
+     "type": "extrait",
+     "images": [
+      {
+       "type": "carre",
+       "urls": {
+        "w:400": "https://medias.france.tv/sYukcE31rpDhq_QCBiT9SOYvL1Y/400x400/filters:quality(85)/0/b/4/2f615b3cc53f4130a6faeedd367184b0.jpg",
+        "w:800": "https://medias.france.tv/FxEr9BggSaKIdtsKe9B307pZnFE/800x800/filters:quality(85)/0/b/4/2f615b3cc53f4130a6faeedd367184b0.jpg"
+       }
+      },
+      {
+       "type": "vignette_16x9",
+       "urls": {
+        "w:400": "https://medias.france.tv/n-9wNL3h5mAEbrAxe7Phjkr2r4Y/400x0/filters:quality(85)/9/c/f/16cf2157579b411d98e03aaf01a63fc9.jpg",
+        "w:800": "https://medias.france.tv/sPtN0puR4PHNp4_SvXs4nlWSgx0/800x450/filters:quality(85)/9/c/f/16cf2157579b411d98e03aaf01a63fc9.jpg"
+       }
+      },
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/yvoYxORbKIgh_c9uQw71WlZEZos/400x533/filters:quality(85)/d/1/c/1678f481ef824ba7963ef0da41d3cc1d.jpg",
+        "w:800": "https://medias.france.tv/PnmK02OiG2_5SdBX-mnKUuWwBRw/800x1066/filters:quality(85)/d/1/c/1678f481ef824ba7963ef0da41d3cc1d.jpg"
+       }
+      }
+     ],
+     "channel": null
+    }
+   ]
+  }
+ ],
+ "item": {
+  "id": 2383,
+  "label": "Journal 20h00",
+  "program_path": "france-2_journal-20h00",
+  "description": "Le Journal de 20h propose chaque soir de prendre le temps de comprendre l'actualité et ses enjeux.",
+  "channel": "france-2"
+ }
+}
