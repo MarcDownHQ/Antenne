@@ -57,6 +57,10 @@ sign-in (LCI passed on 2026-12-01).
 `guide` downloads the guide and fails when it lists no programme for a channel of `catalog::EPG_IDS` (84 channels and
 28,328 programmes on 2026-12-05).
 
+`catchup:<channel>` (`catchup:france-2`) asks `provider::catchup_url` for the half hour that started two hours ago,
+passes the master and the playlists through `provider::filter` as the relay would, and fetches the first segment of
+the cut playlist (France 2, Arte and France 24 passed on 2026-12-05, about 235 segments each).
+
 ## The canary
 
 ```bash
@@ -65,7 +69,7 @@ cargo run -p antenne-smoke --release -- --canary
 
 Checks one channel per kind of source instead: the first in the catalogue that plays without an account (LCI for
 TF1+), and skips M6+ and RMC BFM Play, where every channel needs one. It also runs the `guide` check, so a renamed
-guide id opens an issue. The kinds are an exhaustive match, so a new
+guide id opens an issue, and `catchup:france-2`. The kinds are an exhaustive match, so a new
 source does not build until it gets a name there. Errors cut each address to its host and last path segment, since the
 rest can carry a session.
 

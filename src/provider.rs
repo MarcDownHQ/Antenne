@@ -2,8 +2,8 @@
 
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
-use crate::model::{Catalog, Config, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo};
-use crate::{bfm, canalplus, dailymotion, francetv, hls, m6plus, rmc, sites, tf1plus};
+use crate::model::{Catalog, Config, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo, Relay};
+use crate::{bfm, canalplus, catchup, dailymotion, francetv, hls, m6plus, rmc, sites, tf1plus};
 
 pub const ID: &str = "antenne";
 pub const NAME: &str = "Antenne";
@@ -44,11 +44,31 @@ pub fn stream_url(http: &impl Http, storage: &impl Storage, _config: &Config, ch
 
 /// Every answer of a relayed playback whose relay filters, before the player gets it.
 pub fn filter(storage: &impl Storage, _config: &Config, url: &str, media: Media) -> Media {
+    if catchup::window(url).is_some() {
+        let cut = catchup::filter(url, &String::from_utf8_lossy(&media.body), now_secs());
+        return cut.map_or(media, |body| Media { content_type: Some("application/vnd.apple.mpegurl".into()), body: body.into_bytes() });
+    }
     hls::filter(storage, url, media)
 }
 
-pub fn catchup_url(channel: &str) -> Result<Playback, Error> {
-    Err(Error::BadResponse(format!("no replay on Antenne yet ({channel})")))
+/// The programme of `channel` from `start` to `end` (Unix seconds), cut out of the France TV live's last 4 hours.
+pub fn catchup_url(http: &impl Http, storage: &impl Storage, channel: &str, start: i64, end: i64) -> Result<Playback, Error> {
+    catchup_at(http, storage, channel, start, end, now_secs())
+}
+
+fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i64, end: i64, now: i64) -> Result<Playback, Error> {
+    let entry = catalog::find(channel).ok_or_else(|| Error::BadResponse(format!("unknown channel: {channel}")))?;
+    let (Source::FranceTv { si_id }, true) = (entry.source, catchup::CHANNELS.contains(&channel)) else {
+        return Err(Error::BadResponse(format!("no catch-up on {}", entry.name)));
+    };
+    if start >= end || start > now {
+        return Err(Error::BadResponse(format!("{} has not aired that programme yet", entry.name)));
+    }
+    if start < now - i64::from(catchup::WINDOW) {
+        return Err(Error::BadResponse(format!("France TV keeps the last 4 hours of {}", entry.name)));
+    }
+    let live = francetv::resolve(http, storage, si_id)?;
+    Ok(Playback { url: catchup::mark(&live.url, start, end), relay: Some(Relay { browser: None, filter: true }), ..live })
 }
 
 pub fn episodes() -> Result<(), Error> {
@@ -69,6 +89,10 @@ pub fn license(http: &impl Http, storage: &impl Storage, _config: &Config, reque
     } else {
         m6plus::license(http, storage, request, now())
     }
+}
+
+fn now_secs() -> i64 {
+    i64::try_from(now()).unwrap_or(i64::MAX)
 }
 
 fn now() -> u64 {
@@ -202,6 +226,36 @@ mod tests {
     }
 
     #[test]
+    fn a_past_programme_of_a_france_tv_live_is_its_marked_live_through_a_filtering_relay() {
+        let storage =
+            FakeStorage::new().with(&crate::francetv::kept_address("006194ea-117d-4bcf-94a9-153d999c59ae"), "https://a.test/f2.m3u8?t=1");
+        let playback = catchup_at(&FakeHttp::new(), &storage, "france-2", 1000, 2000, 3000).unwrap();
+        assert_eq!(playback.url, "https://a.test/f2.m3u8?t=1&antenne_window=1000-2000");
+        assert_eq!(playback.relay, Some(Relay { browser: None, filter: true }));
+        let none = FakeHttp::new();
+        let refused = |channel: &str, start: i64, end: i64| match catchup_at(&none, &storage, channel, start, end, 20_000) {
+            Err(Error::BadResponse(m)) => m,
+            other => panic!("{other:?}"),
+        };
+        assert!(refused("france-3-bretagne", 19_000, 19_500).contains("no catch-up on France 3 Bretagne"));
+        assert!(refused("france-2", 19_000, 19_000).contains("not aired"));
+        assert!(refused("france-2", 21_000, 22_000).contains("not aired"));
+        assert!(refused("france-2", 1000, 2000).contains("last 4 hours"));
+        assert!(refused("tf1-x", 1, 2).contains("unknown channel"));
+    }
+
+    #[test]
+    fn a_marked_playlist_is_cut_and_anything_else_passes() {
+        let variant = fixture("ftv-live-variant-france-2.m3u8");
+        let url = catchup::mark("https://a.test/v.m3u8", 1_796_311_535, 1_796_311_555);
+        let cut = filter(&FakeStorage::new(), &Vec::new(), &url, Media { content_type: None, body: variant.into_bytes() });
+        assert_eq!(cut.content_type.as_deref(), Some("application/vnd.apple.mpegurl"));
+        assert!(String::from_utf8(cut.body).unwrap().ends_with("#EXT-X-ENDLIST\n"));
+        let segment = Media { content_type: None, body: b"ts".to_vec() };
+        assert_eq!(filter(&FakeStorage::new(), &Vec::new(), &url, segment.clone()), segment);
+    }
+
+    #[test]
     fn filters_relayed_answers() {
         let media = Media { content_type: None, body: b"segment".to_vec() };
         assert_eq!(filter(&FakeStorage::new(), &Vec::new(), "https://a.test/1.ts", media.clone()), media);
@@ -214,7 +268,9 @@ mod tests {
             stream_url(&none, &FakeStorage::new(), &Vec::new(), "culturebox"),
             Err(Error::BadResponse("unknown channel: culturebox".into()))
         );
-        assert!(matches!(catchup_url("cnews"), Err(Error::BadResponse(m)) if m.contains("no replay")));
+        assert!(
+            matches!(catchup_url(&none, &FakeStorage::new(), "cnews", 0, 1), Err(Error::BadResponse(m)) if m.contains("no catch-up on CNews"))
+        );
         assert!(episodes().is_err());
         assert!(matches!(video_url("jt-20h"), Err(Error::BadResponse(m)) if m.contains("live channels only")));
         let request = LicenseRequest {

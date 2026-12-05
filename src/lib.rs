@@ -6,6 +6,7 @@
 pub mod bfm;
 pub mod canalplus;
 pub mod catalog;
+pub mod catchup;
 pub mod dailymotion;
 pub mod drmtoday;
 pub mod francetv;

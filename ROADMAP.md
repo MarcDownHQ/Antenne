@@ -51,7 +51,8 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 
 ## Later
 
-- [ ] Replay (`catchup-url`) for France TV, whose lives keep hours of DVR.
+- [x] Catch-up (`catchup-url`) on the ten France TV lives that keep 4 hours, cut to the guide's programme by the
+      relay's filter.
 - [ ] Line up audio and video at the live edge on Dailymotion by `PROGRAM-DATE-TIME` in `filter`, if players start
       silent for a few seconds.
 

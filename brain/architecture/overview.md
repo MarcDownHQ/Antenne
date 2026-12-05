@@ -21,6 +21,7 @@ else is plain Rust over those traits, so it builds and is tested on the host.
 | `dailymotion` | Metadata, master checks, retries, the ladder memory |
 | `hls` | Master parsing: the one-encoder filter, the tallest variant |
 | `francetv` | Country, k7, hdfauth, the kept signature |
+| `catchup` | The channels with catch-up, the window mark, cutting a live playlist to a programme |
 | `bfm` | The BFM live pages |
 | `sites` | Kick, Equidia, EasyBroadcast, `HDR_VISIO`, Ultimedia, TV Monaco |
 | `m6plus` | The M6+ pairing, its signed calls and box token, the lives, DRMtoday's license token and licenses |
@@ -38,7 +39,8 @@ else is plain Rust over those traits, so it builds and is tested on the host.
    address).
 2. The entry's `Source` picks the resolver, which asks the service and returns a `Playback`: the address, and for
    Dailymotion a relay with a Chrome handshake and the filter on.
-3. Through a relay, every answer of the stream comes back through `filter`, which only rewrites Dailymotion masters.
+3. Through a relay, every answer of the stream comes back through `filter`, which only rewrites Dailymotion masters
+   and the playlists of a France TV catch-up.
 4. A playback with `drm` (the M6+, RMC BFM Play and canalplus.com channels) is always relayed: Nightglass's CDM asks for its keys through the
    `license` export, which Antenne sends to the license server, and the relay serves the player a clear stream.
 
