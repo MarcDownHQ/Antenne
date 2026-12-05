@@ -128,7 +128,7 @@ fn channel(c: model::Channel) -> Channel {
         epg_id: c.epg_id,
         stream: c.stream,
         headers: Vec::new(),
-        catchup_window: None,
+        catchup_window: c.catchup_window,
         protected: c.protected,
     }
 }
@@ -165,8 +165,8 @@ impl Guest for Antenne {
         crate::provider::stream_url(&HostHttp, &HostStorage, &config, &channel.id).map(playback).map_err(error)
     }
 
-    fn catchup_url(_config: Config, channel: Channel, _start: i64, _end: i64) -> Result<Playback, Error> {
-        crate::provider::catchup_url(&channel.id).map(playback).map_err(error)
+    fn catchup_url(_config: Config, channel: Channel, start: i64, end: i64) -> Result<Playback, Error> {
+        crate::provider::catchup_url(&HostHttp, &HostStorage, &channel.id, start, end).map(playback).map_err(error)
     }
 
     fn episodes(_config: Config, _series: Series) -> Result<Vec<Episode>, Error> {
