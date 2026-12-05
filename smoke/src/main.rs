@@ -1,7 +1,8 @@
 //! Live check: `cargo run -p antenne-smoke -- [CHANNEL...]` resolves each channel against the real services, as the
 //! app would, then fetches its master (through `filter` when the playback asks for it), one variant and one audio
 //! rendition. With the clients the Nightglass host uses: reqwest, or wreq with a browser's handshake when asked.
-//! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account.
+//! `replay:<programme>` plays the newest broadcast of a France TV programme instead of a channel.
+//! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, and one replay.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -213,6 +214,7 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
             None => picks.push((k, open)),
         }
     }
+    picks.push(("francetv-replay", Some("replay:france-2_journal-20h00")));
     picks
 }
 
@@ -239,7 +241,14 @@ fn redact(error: &str) -> String {
 }
 
 fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
-    provider::stream_url(client, storage, &Vec::new(), id).map_err(|e| format!("{e:?}")).and_then(|p| check(client, storage, &p))
+    let playback = match id.strip_prefix("replay:") {
+        Some(programme) => provider::episodes(client, programme).and_then(|episodes| {
+            let newest = episodes.first().ok_or_else(|| Error::BadResponse(format!("{programme} has no broadcast")))?;
+            provider::video_url(client, storage, &newest.stream)
+        }),
+        None => provider::stream_url(client, storage, &Vec::new(), id),
+    };
+    playback.map_err(|e| format!("{e:?}")).and_then(|p| check(client, storage, &p))
 }
 
 fn main() -> ExitCode {
@@ -295,5 +304,6 @@ mod tests {
         assert_eq!(picks.len(), picks.iter().map(|(k, _)| k).collect::<std::collections::HashSet<_>>().len());
         assert!(picks.contains(&("tf1plus", Some("lci"))));
         assert!(picks.contains(&("m6plus", None)));
+        assert!(picks.contains(&("francetv-replay", Some("replay:france-2_journal-20h00"))));
     }
 }

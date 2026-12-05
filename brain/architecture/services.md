@@ -80,6 +80,28 @@ description on the main channels), subtitles, TS segments with clear-key AES-128
 `si_id`, label and images (`logo` and `carre` on `medias.france.tv`; none for the france.tv-only channels), plus
 one-off events with neither `channel` nor `partner`. No channel numbers.
 
+**Replays** (observed 2026-12-05, `api-mobile.yatta.francetv.fr/apps/…?platform=apps`, browser UA):
+
+- `channels/<channel>` (`france-2`, `france-3`, `france-4`, `france-5`, `franceinfo`, `la1ere`; `generic/channels`
+  lists them) is the channel's page, 0.5 to 1 MB: `collections`, each with `items` of type `program` (`label`,
+  `program_path`, `description`, `images`), `unitaire` (a standalone video: `title`, `si_id`, `duration`,
+  `broadcast_begin_date`, `end_date`, HTML `description`) or `integrale` (one broadcast). France 2 showed 58
+  programmes and 8 standalone videos, France 4 51 and 41.
+- `program/<program_path>` is a programme's page, up to 3 MB: `label`, and `collections` of type `playlist_video`
+  holding `integrale` items (Journal 20h00: one collection of 250; Astrid et Raphaëlle: one per season, with `season`
+  and `episode`), others of `extrait` items, and `playlist_mixed` or `playlist_to_discover` suggestions. An unknown
+  path answers 200 with `label: null` and no item. Each `integrale` has its `si_id`, `title`, `broadcast_begin_date`,
+  `duration` and `end_date` (the end of its availability: 30 days for Journal 20h00, until 2030 for some fiction).
+- Images: `images` of types `vignette_3x4`, `vignette_16x9`, `carre`, `background_16x9` and more, each with
+  `urls` by width (`w:400`, `w:800`, ...) on `medias.france.tv`.
+- A replay's `si_id` goes through k7 and hdfauth exactly like a live: `is_live: false`, `format` `hls`, `drm`
+  false for a news broadcast, a fiction episode and a standalone film, `video.url` on `cloudreplay.ftven.fr`,
+  signed with the same two tokens. `os=android` gives DASH instead.
+
+**Live window** (observed 2026-12-05): a France 2 live variant lists 1875 segments of 7.68 s, the last 4 hours, with
+one `PROGRAM-DATE-TIME` at its head. Asking for a time range with `vbegin`/`vend`, `t` or `start`/`end` (Unix
+seconds or ISO times) changed nothing: the whole 4 hours came back.
+
 ## BFM
 
 `GET https://www.bfmtv.com/<path>` (for example `en-direct/`, `economie/en-direct/`, `en-direct/bfm2/`,

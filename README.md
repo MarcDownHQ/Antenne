@@ -2,14 +2,15 @@
 
 # Antenne
 
-French live TV for [Nightglass](https://github.com/MarcDownHQ/nightglass).
+French live TV and France TV replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
 Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 109 French live channels. The national
 public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and
 Novo19 from TF1+, CNews, L'Équipe, T18 and the radios with a
 video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W9, Gulli and 6ter from M6+, RMC Story, RMC
 Découverte and RMC Life from RMC BFM Play, CStar from canalplus.com, plus Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since most are signed
-and short-lived.
+and short-lived. France TV's replays come too: its programmes as series, each broadcast as an episode, its films and
+documentaries as movies.
 
 **Status: 0.1.0, not released yet.** A live check over the 95 clear channels on 2026-11-20 played every one end to
 end, T18 on a second try. A Dailymotion master is refused about once in twenty fetches; the Nightglass relay asks it
@@ -22,8 +23,7 @@ splices; the six TF1+ channels played in Nightglass on 2026-12-01 (Novo19 at 108
 at 540p through Nightglass's CDM decoder on 2026-12-01; canalplus.com licenses its 720p and 1080p only to stronger
 devices, and since [PR #49](https://github.com/MarcDownHQ/nightglass/pull/49) Nightglass only picks the qualities the
 license gives a key for. These fixes have not been checked live on a 0.6.0 build yet (see [TODO.md](TODO.md)). No
-replay and no programme guide yet (see
-[ROADMAP.md](ROADMAP.md)).
+programme guide yet, so no catch-up on a live channel (see [ROADMAP.md](ROADMAP.md)).
 
 ## Install
 
