@@ -417,7 +417,7 @@ pub fn load() -> Catalog {
             protected: e.source.protected(),
         })
         .collect();
-    Catalog { channels }
+    Catalog { channels, movies: Vec::new(), series: Vec::new() }
 }
 
 #[cfg(test)]

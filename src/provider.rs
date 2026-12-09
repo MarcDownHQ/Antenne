@@ -2,8 +2,8 @@
 
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
-use crate::model::{Catalog, Config, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo};
-use crate::{bfm, canalplus, dailymotion, francetv, hls, m6plus, rmc, sites, tf1plus};
+use crate::model::{Catalog, Config, Episode, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo};
+use crate::{bfm, canalplus, dailymotion, francetv, hls, m6plus, replays, rmc, sites, tf1plus};
 
 pub const ID: &str = "antenne";
 pub const NAME: &str = "Antenne";
@@ -17,8 +17,10 @@ pub fn describe() -> ProviderInfo {
     }
 }
 
-pub fn load_catalog(_config: &Config) -> Result<Catalog, Error> {
-    Ok(catalog::load())
+/// The compiled-in channels, and the France TV replays when their listing answers.
+pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) -> Result<Catalog, Error> {
+    let (series, movies) = replays::listing(http, storage);
+    Ok(Catalog { movies, series, ..catalog::load() })
 }
 
 /// The live of the channel with this id, resolved now: most addresses are signed and short-lived.
@@ -48,15 +50,20 @@ pub fn filter(storage: &impl Storage, _config: &Config, url: &str, media: Media)
 }
 
 pub fn catchup_url(channel: &str) -> Result<Playback, Error> {
-    Err(Error::BadResponse(format!("no replay on Antenne yet ({channel})")))
+    Err(Error::BadResponse(format!("no catch-up on Antenne yet ({channel})")))
 }
 
-pub fn episodes() -> Result<(), Error> {
-    Err(Error::BadResponse("Antenne has live channels only".into()))
+/// The broadcasts of a France TV programme, listed as a series.
+pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
+    replays::episodes(http, series)
 }
 
-pub fn video_url(video: &str) -> Result<Playback, Error> {
-    Err(Error::BadResponse(format!("Antenne has live channels only ({video})")))
+/// A France TV replay, movie or episode, resolved now: `video` is the `stream` the catalog or `episodes` gave.
+pub fn video_url(http: &impl Http, storage: &impl Storage, video: &str) -> Result<Playback, Error> {
+    if !replays::is_video(video) {
+        return Err(Error::BadResponse(format!("not a France TV video: {video}")));
+    }
+    francetv::resolve(http, storage, video)
 }
 
 /// The license server's answer to a message of the host's CDM, for a playback whose `drm` Antenne gave.
@@ -95,7 +102,10 @@ mod tests {
 
     #[test]
     fn the_catalog_needs_no_setting() {
-        assert_eq!(load_catalog(&Vec::new()).unwrap().channels.len(), catalog::CHANNELS.len());
+        let catalog = load_catalog(&FakeHttp::new(), &FakeStorage::new(), &Vec::new()).unwrap();
+        assert_eq!(catalog.channels.len(), catalog::CHANNELS.len());
+        assert_eq!(catalog.series.len(), replays::CURATED.len());
+        assert_eq!(catalog.movies, Vec::new());
     }
 
     #[test]
@@ -112,6 +122,13 @@ mod tests {
         let storage =
             FakeStorage::new().with(&crate::francetv::kept_address("006194ea-117d-4bcf-94a9-153d999c59ae"), "https://a.test/f2.m3u8");
         assert_eq!(stream_url(&FakeHttp::new(), &storage, &Vec::new(), "france-2"), Ok(Playback::direct("https://a.test/f2.m3u8")));
+    }
+
+    #[test]
+    fn france_tv_replays_resolve_through_k7() {
+        let video = "acd346de-35ba-4eef-b757-52b73b718cb0";
+        let storage = FakeStorage::new().with(&crate::francetv::kept_address(video), "https://a.test/jt.m3u8");
+        assert_eq!(video_url(&FakeHttp::new(), &storage, video), Ok(Playback::direct("https://a.test/jt.m3u8")));
     }
 
     #[test]
@@ -214,9 +231,11 @@ mod tests {
             stream_url(&none, &FakeStorage::new(), &Vec::new(), "culturebox"),
             Err(Error::BadResponse("unknown channel: culturebox".into()))
         );
-        assert!(matches!(catchup_url("cnews"), Err(Error::BadResponse(m)) if m.contains("no replay")));
-        assert!(episodes().is_err());
-        assert!(matches!(video_url("jt-20h"), Err(Error::BadResponse(m)) if m.contains("live channels only")));
+        assert!(matches!(catchup_url("cnews"), Err(Error::BadResponse(m)) if m.contains("no catch-up")));
+        assert!(episodes(&none, "france-2_journal-20h00").is_err());
+        assert!(
+            matches!(video_url(&none, &FakeStorage::new(), "../france-2"), Err(Error::BadResponse(m)) if m.contains("not a France TV video"))
+        );
         let request = LicenseRequest {
             kind: crate::model::LicenseKind::Request,
             challenge: vec![8, 1],

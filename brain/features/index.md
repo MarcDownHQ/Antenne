@@ -5,6 +5,7 @@
 | [catalog.md](catalog.md) | The channel table: groups, numbers, logos, what was left out |
 | [dailymotion.md](dailymotion.md) | Dailymotion lives: metadata, the master, the browser handshake, the encoder filter |
 | [france-tv.md](france-tv.md) | France Télévisions lives: k7, hdfauth, DRM, how long a signature lasts |
+| [replays.md](replays.md) | France TV replays: programmes as series, broadcasts as episodes, films as movies, why no catch-up |
 | [m6plus.md](m6plus.md) | M6+ lives: the TV pairing code, the box token, Widevine through DRMtoday |
 | [rmc.md](rmc.md) | RMC BFM Play lives: the TV device code, the refresh token, Widevine HLS through DRMtoday |
 | [canalplus.md](canalplus.md) | canalplus.com lives (CStar): the anonymous Pass token, Widevine DASH, the CNews comparison |

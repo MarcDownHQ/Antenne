@@ -14,13 +14,14 @@ else is plain Rust over those traits, so it builds and is tested on the host.
 
 | Module | Role |
 | --- | --- |
-| `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
+| `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Movie`, `Series`, `Episode`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
 | `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent, random bytes, hex and v4 UUIDs |
-| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `filter`, `license`, the replay and video errors, the clock |
+| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV replays), `filter`, `license`, the catch-up error, the clock |
 | `catalog` | The compiled-in channel table and its `Source` for each channel |
 | `dailymotion` | Metadata, master checks, retries, the ladder memory |
 | `hls` | Master parsing: the one-encoder filter, the tallest variant |
 | `francetv` | Country, k7, hdfauth, the kept signature |
+| `replays` | The France TV replay listing (curated and fetched), a programme's broadcasts, the video ids accepted back |
 | `bfm` | The BFM live pages |
 | `sites` | Kick, Equidia, EasyBroadcast, `HDR_VISIO`, Ultimedia, TV Monaco |
 | `m6plus` | The M6+ pairing, its signed calls and box token, the lives, DRMtoday's license token and licenses |
@@ -53,7 +54,8 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 | --- | --- | --- | --- |
 | `dm:master:<video>` | The master `stream-url` checked | 120 s, memory | `filter` prefers it when the relay's copy has a shorter ladder |
 | `dm:ladder:<video>` | Tallest variant seen, in lines | 1 day (1 h when the ladder fell short), on disk | When to stop asking for a fuller ladder |
-| `ftv:live:<si_id>` | The signed France TV master | 300 s, memory | Zapping back skips k7 and hdfauth |
+| `ftv:live:<si_id>` | The signed France TV master, live or replay | 300 s, memory | Zapping back skips k7 and hdfauth |
+| `ftv:replays` | The trimmed replay listing of the channel pages | 6 h, on disk | The pages weigh up to 1 MB each |
 | `ftv:country` | The country France TV sees | 6 h, memory | k7 wants it on every call |
 | `bfm:<path>` | The master named by a BFM page | 1 day, on disk | The masters are static; the pages are heavy |
 | `m6:device` | The device id Antenne registers with M6+ | No expiry, on disk | The pairing belongs to it |
@@ -72,6 +74,7 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 - [src/lib.rs](../../src/lib.rs)
 - [src/wasm.rs](../../src/wasm.rs)
 - [src/model.rs](../../src/model.rs)
+- [src/replays.rs](../../src/replays.rs)
 - [src/host.rs](../../src/host.rs)
 - [src/tf1plus.rs](../../src/tf1plus.rs)
 - [src/provider.rs](../../src/provider.rs)
