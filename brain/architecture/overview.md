@@ -16,11 +16,12 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | --- | --- |
 | `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Movie`, `Series`, `Episode`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
 | `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent, random bytes, hex and v4 UUIDs |
-| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
+| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV and arte.tv replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
 | `catalog` | The compiled-in channel table, its `Source` for each channel, the guide address and the guide id of each channel it covers |
 | `dailymotion` | Metadata, master checks, retries, the ladder memory |
 | `hls` | Master parsing: the one-encoder filter, the tallest variant |
 | `francetv` | Country, k7, hdfauth, the kept signature |
+| `arte` | The arte.tv replay listing, a series' videos by season, a video's HLS master |
 | `replays` | The France TV replay listing (curated and fetched), a programme's broadcasts, the video ids accepted back |
 | `catchup` | The channels with catch-up, the window mark, cutting a live playlist to a programme |
 | `bfm` | The BFM live pages |
@@ -58,6 +59,7 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 | `dm:ladder:<video>` | Tallest variant seen, in lines | 1 day (1 h when the ladder fell short), on disk | When to stop asking for a fuller ladder |
 | `ftv:live:<si_id>` | The signed France TV master, live or replay | 300 s, memory | Zapping back skips k7 and hdfauth |
 | `ftv:replays` | The trimmed replay listing of the channel pages | 6 h, on disk | The pages weigh up to 1 MB each |
+| `arte:listing` | The trimmed arte.tv listing of six pages | 6 h (10 min when partial), on disk | Six pages of up to 550 KB |
 | `ftv:country` | The country France TV sees | 6 h, memory | k7 wants it on every call |
 | `bfm:<path>` | The master named by a BFM page | 1 day, on disk | The masters are static; the pages are heavy |
 | `m6:device` | The device id Antenne registers with M6+ | No expiry, on disk | The pairing belongs to it |
@@ -76,6 +78,7 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 - [src/lib.rs](../../src/lib.rs)
 - [src/wasm.rs](../../src/wasm.rs)
 - [src/model.rs](../../src/model.rs)
+- [src/arte.rs](../../src/arte.rs)
 - [src/replays.rs](../../src/replays.rs)
 - [src/host.rs](../../src/host.rs)
 - [src/tf1plus.rs](../../src/tf1plus.rs)

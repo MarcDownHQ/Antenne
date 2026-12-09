@@ -54,7 +54,8 @@ the representations and whether Widevine is named, since the segments need the C
 Nightglass itself, as CStar's playback is. Nor the TF1+ ones but LCI: it only sends GETs, and the others need a TV
 sign-in (LCI passed on 2026-12-01). `replay:<programme_path>` (`replay:france-2_journal-20h00`) checks a France TV
 programme instead: its episodes through `provider::episodes`, then its newest broadcast through `provider::video_url`
-(Journal 20h00, Astrid et Raphaëlle and C dans l'air passed on 2026-12-05).
+(Journal 20h00, Astrid et Raphaëlle and C dans l'air passed on 2026-12-05). An arte.tv series takes its `arte:` id
+(`replay:arte:RC-014085`) and plays its first video (ARTE Journal, Twin Peaks and Eldorado passed on 2026-12-09).
 
 `guide` downloads the guide and fails when it lists no programme for a channel of `catalog::EPG_IDS` (84 channels and
 28,328 programmes on 2026-12-05, 82 since INA's went empty and TéléPaese left the catalog).
@@ -71,9 +72,10 @@ cargo run -p antenne-smoke --release -- --canary
 
 Checks one channel per kind of source instead: the first in the catalogue that plays without an account (LCI for
 TF1+), and skips M6+ and RMC BFM Play, where every channel needs one. It also plays the newest Journal 20h00 as
-`francetv-replay`, half an hour of France 2 from two hours back as `catchup:france-2`, and runs the `guide` check, so
-a renamed guide id opens an issue. The kinds are an exhaustive match, so a new source does not build until it gets a
-name there. Errors cut each address to its host and last path segment, since the rest can carry a session.
+`francetv-replay`, an ARTE Journal as `arte-replay`, half an hour of France 2 from two hours back as
+`catchup:france-2`, and runs the `guide` check, so a renamed guide id opens an issue. The kinds are an exhaustive
+match, so a new source does not build until it gets a name there. Errors cut each address to its host and last path
+segment, since the rest can carry a session.
 
 `.github/workflows/canary.yml` runs it every morning (05:17 UTC) and on demand on the self-hosted runner
 `zemmourz0zz`, which is in France, where GitHub's hosted runners are not: the geo-blocked lives would fail there. Each failing

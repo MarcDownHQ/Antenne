@@ -2,7 +2,7 @@
 
 # Antenne
 
-French live TV and France TV replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
+French live TV and France TV and arte.tv replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
 Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 107 French live channels. The national
 public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and
@@ -10,7 +10,8 @@ Novo19 from TF1+, CNews, L'Équipe, T18 and the radios with a
 video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W9, Gulli and 6ter from M6+, RMC Story, RMC
 Découverte and RMC Life from RMC BFM Play, CStar from canalplus.com, plus Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since most are signed
 and short-lived. France TV's replays come too: its programmes as series, each broadcast as an episode, its films and
-documentaries as movies.
+documentaries as movies. So do arte.tv's: its series and magazines as series, its films and documentaries as
+movies, every language version in one stream.
 
 **Status: 0.2.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
 whose Dailymotion live was off air, along with a France TV replay, the guide and catch-up on France 2 and Arte. A Dailymotion master is refused about once in twenty fetches; the Nightglass relay asks it
@@ -98,6 +99,8 @@ channel when it is played:
 - **TF1+**: TF1's mediainfo gives a clear HLS live, the broadcast feed rather than Broadpeak's ad-insertion one. LCI
   needs no account; for the others Antenne signs in as a TF1+ TV by a device code. TF1's CDN refuses libmpv's
   User-Agent, so the playback carries a browser one.
+- **arte.tv**: its app API lists the series, films and documentaries; a video's player config names a clear HLS
+  master with every language version.
 - **The rest**: Kick, the Equidia racing API, EasyBroadcast, `HDR_VISIO` and Ultimedia players, TV Monaco's API,
   and a few fixed addresses.
 

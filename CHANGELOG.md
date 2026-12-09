@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- arte.tv replays: its series and magazines as series, their seasons in order, and its films, documentaries and
+  programmes as movies, from the home page and the Séries, Documentaires, Cinéma, Émissions and Info pages. Clear HLS
+  with every language version (French, German, original with subtitles, audio description), no account.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added

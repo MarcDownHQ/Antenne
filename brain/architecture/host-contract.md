@@ -10,11 +10,11 @@ both optional interfaces, `filter` and `license` (`export!(Antenne, filter, lice
 | Export | Antenne |
 | --- | --- |
 | `describe` | Id `antenne`, name "Antenne", no fields, `resolves-streams: true`, one preset ("French live TV") with an empty config |
-| `load-catalog` | The compiled-in channels, each with its `epg-id` when the guide covers it, and xmltvfr.fr's guide as `epg-url`, then the France TV replays as series and movies (see [replays](../features/replays.md)) |
+| `load-catalog` | The compiled-in channels, each with its `epg-id` when the guide covers it, and xmltvfr.fr's guide as `epg-url`, then the France TV and arte.tv replays as series and movies (see [replays](../features/replays.md), [arte](../features/arte.md)) |
 | `stream-url` | Resolves the channel's live now (see the features); `action-required` while M6+, RMC BFM Play or TF1+ waits for its sign-in code |
 | `catchup-url` | The France TV live's last 4 hours cut to the programme, for the ten channels with a `catchup-window` (see [France TV](../features/france-tv.md)) |
-| `episodes` | The broadcasts of a France TV programme |
-| `movie-url`, `episode-url` | Resolves the France TV replay whose `si_id` is the `stream`, like a live |
+| `episodes` | The broadcasts of a France TV programme, or the videos of an arte.tv series (`arte:` ids) |
+| `movie-url`, `episode-url` | Resolves the replay the `stream` names: an arte.tv programme (`arte:<programId>`) from its player config, otherwise the France TV `si_id`, like a live |
 | `filter` | Cuts Dailymotion masters to one encoder and France TV catch-up playlists to their programme; everything else unchanged |
 | `license` | Sends the CDM's message of an M6+ or RMC BFM Play playback to DRMtoday and returns the license bytes; the context's `service` picks which |
 

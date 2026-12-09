@@ -7,7 +7,7 @@ with a date, in [architecture/services.md](architecture/services.md).
 
 Antenne is a Nightglass provider plugin. Nightglass loads `antenne.wasm`, asks it for its channel list, and calls it
 again each time a channel is played; Antenne then asks the channel's service for a fresh live address. It also lists
-France TV's replays as series and movies, resolved the same way when one is played. For the four
+France TV's and arte.tv's replays as series and movies, resolved the same way when one is played. For the four
 M6+ channels, the three RMC BFM Play ones and CStar, which are Widevine, Nightglass also calls it for each license.
 
 ## Topics
@@ -34,6 +34,7 @@ M6+ channels, the three RMC BFM Play ones and CStar, which are Widevine, Nightgl
 | What does `filter` change, and what does it leave alone? | [features/dailymotion.md](features/dailymotion.md) |
 | How is a France TV live signed, and for how long does it play? | [features/france-tv.md](features/france-tv.md) |
 | Which France TV replays are listed, and how are they played? | [features/replays.md](features/replays.md) |
+| Which arte.tv replays are listed, and how are seasons numbered? | [features/arte.md](features/arte.md) |
 | Which channels have catch-up, and how is a programme cut out of the live? | [features/france-tv.md](features/france-tv.md) |
 | What happens with DRM? | [features/m6plus.md](features/m6plus.md), [features/rmc.md](features/rmc.md), [features/canalplus.md](features/canalplus.md), [decisions.md](decisions.md), [features/france-tv.md](features/france-tv.md), [features/dailymotion.md](features/dailymotion.md) |
 | How does M6+ sign in, and what happens when the viewer removes the device? | [features/m6plus.md](features/m6plus.md) |
