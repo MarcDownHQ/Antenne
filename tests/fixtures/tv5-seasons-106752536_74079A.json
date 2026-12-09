@@ -1,0 +1,153 @@
+{
+ "items": [
+  {
+   "episodeCount": 0,
+   "episodes": [],
+   "localized": [
+    {
+     "description": "Entouré de conseillers scientifiques et de chroniqueurs, Tanguy Dumortier présente la nature et l'environnement à travers des reportages et des documents inédits.\r\rPrésentation : Tanguy Dumortier.",
+     "images": [],
+     "locale": "fr",
+     "title": "2024-2025"
+    }
+   ],
+   "season": "2024",
+   "seasonId": "107368136_74079A"
+  },
+  {
+   "episodeCount": 1,
+   "episodes": [
+    {
+     "assetId": "107470234_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "60 Years of Telling Nature's Story"
+      },
+      {
+       "description": "60 ans pour raconter la nature\r\r60 ans de voyages sur tous les continents aux quatre coins du monde. 60 ans à conter la vie sur terre ! À l'occasion de l'anniversaire du Jardin : des archives exceptionnelles, des images inédites, fabuleuses et les coulisses de l'émission...\r\rPrésentation : Tanguy Dumortier",
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107470234_74079A/posters/03722a15ac07cc0777ad5697208188e2/03722a15ac07cc0777ad5697208188e2.jpg"
+        }
+       ],
+       "locale": "fr",
+       "shortDescription": "60 ans de voyages sur tous les continents aux quatre coins du monde. 60 ans à conter la vie sur terre ! À l'occasion de l'anniversaire du Jardin : des archives exceptionnelles, des images inédites, fabuleuses et les coulisses de l'émission...",
+       "title": "60 ans pour raconter la nature"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-03-04T23:00:00Z",
+       "toDate": "2027-02-28T22:59:59Z"
+      },
+      {
+       "fromDate": "2026-03-04T23:00:00Z",
+       "toDate": "2027-02-28T22:59:59Z"
+      }
+     ],
+     "duration": 5417520,
+     "episode": "7"
+    }
+   ],
+   "localized": [
+    {
+     "description": "Entouré de conseillers scientifiques et de chroniqueurs, Tanguy Dumortier présente la nature et l'environnement à travers des reportages et des documents inédits.\r\rPrésentation : Tanguy Dumortier.",
+     "images": [],
+     "locale": "fr",
+     "title": "2025"
+    }
+   ],
+   "season": "2025",
+   "seasonId": "107470179_74079A"
+  },
+  {
+   "episodeCount": 2,
+   "episodes": [
+    {
+     "assetId": "107596173_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "Vietnam, le pays des singes"
+      },
+      {
+       "description": "Vietnam, le pays des singes\r\rGrâce à ses nombreux parcs nationaux protégés, le Vietnam renferme de nombreux trésors en matière de biodiversité, comme l'étonnante grenouille rousse ou bien le binturong, mélange d'ours et de singe. La baie d'Halong, elle, accueille un des primates les plus rares au monde, le langur de Cat Ba.\r\rPrésentation : Tanguy Dumortier",
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107596173_74079A/posters/30bdfce24fb97d9c28e1870a1bc2cae6/30bdfce24fb97d9c28e1870a1bc2cae6.jpg"
+        }
+       ],
+       "locale": "fr",
+       "shortDescription": "Grâce à ses nombreux parcs nationaux protégés, le Vietnam renferme de nombreux trésors en matière de biodiversité, comme l'étonnante grenouille rousse ou bien le binturong, mélange d'ours et de singe. La baie d'Halong, elle, accueille un des primates les plus rares au monde, le langur de Cat Ba.",
+       "title": "Vietnam, le pays des singes"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-11-24T08:57:30Z",
+       "toDate": "2026-12-09T08:57:30Z"
+      },
+      {
+       "fromDate": "2026-11-24T09:34:00Z",
+       "toDate": "2026-12-09T09:34:00Z"
+      }
+     ],
+     "duration": 1889960,
+     "episode": "7"
+    },
+    {
+     "assetId": "107596174_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "On est des pigeons !"
+      },
+      {
+       "description": "On est des pigeons !\r\rLes pigeons sont partout. Sur les places, les toits, dans les parcs et jusque dans les stations de métro. Nous les voyons chaque jour sans vraiment les regarder. Pourtant, derrière leur apparente banalité se cachent des animaux étonnamment intelligents, agiles et parfaitement adaptés à la jungle urbaine.\r\rPrésentation : Tanguy Dumortier",
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107596174_74079A/posters/53c112fa3104289d4c9fc572998aaf4d/53c112fa3104289d4c9fc572998aaf4d.jpg"
+        }
+       ],
+       "locale": "fr",
+       "shortDescription": "Les pigeons sont partout. Sur les places, les toits, dans les parcs et jusque dans les stations de métro. Nous les voyons chaque jour sans vraiment les regarder. Pourtant, derrière leur apparente banalité se cachent des animaux étonnamment intelligents, agiles et parfaitement adaptés à la jungle urbaine.",
+       "title": "On est des pigeons !"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-11-30T16:28:34Z",
+       "toDate": "2026-12-15T16:28:34Z"
+      },
+      {
+       "fromDate": "2026-12-01T09:34:34Z",
+       "toDate": "2026-12-16T09:34:34Z"
+      }
+     ],
+     "duration": 1954400,
+     "episode": "8"
+    }
+   ],
+   "localized": [
+    {
+     "description": "Avec ses reportages animaliers exceptionnels et ses documentaires inédits, le célèbre magazine belge de la faune et de la flore continue de rendre hommage à la beauté du monde.\r\rPrésentation : Tanguy Dumortier",
+     "images": [],
+     "locale": "fr",
+     "title": "2026-2027"
+    }
+   ],
+   "season": "2026",
+   "seasonId": "107596165_74079A"
+  }
+ ],
+ "pageNumber": 1,
+ "pageSize": 100,
+ "totalCount": 3
+}

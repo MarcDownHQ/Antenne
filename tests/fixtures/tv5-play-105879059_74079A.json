@@ -1,0 +1,48 @@
+{
+ "accountId": "ANONYMOUS",
+ "assetId": "105879059_74079A",
+ "formats": [
+  {
+   "drm": {
+    "com.microsoft.playready": {
+     "licenseServerUrl": "https://exposure.api.redbee.live/v2/license/customer/TV5MONDE/businessunit/TV5MONDEplus/playready?contentId=105879059_74079A&ls_session=JWT"
+    },
+    "com.widevine.alpha": {
+     "certificateUrl": "",
+     "licenseServerUrl": "https://exposure.api.redbee.live/v2/license/customer/TV5MONDE/businessunit/TV5MONDEplus/widevine?contentId=105879059_74079A&ls_session=JWT"
+    }
+   },
+   "format": "DASH",
+   "mediaLocator": "https://vod.tv5mondeplus.com/tv5monde/tv5mondeplus/assets/105879059_74079A/materials/Foc0nyCPcb_74079A/vod-4-6541896_ARA_ENG_FRA_GER_LIN_RUM_SPA_SWA-idx.ism/.mpd"
+  },
+  {
+   "drm": {
+    "com.apple.fps": {
+     "certificateUrl": "https://exposure.api.redbee.live/v2/license/fairplay/certificate?hash=195d43767cccceeae72d58d8d39e0e47",
+     "licenseServerUrl": "https://exposure.api.redbee.live/v2/license/customer/TV5MONDE/businessunit/TV5MONDEplus/fairplay?contentId=105879059_74079A&keyId=2fd693f7-e9ec-448f-ba75-86e047c78bf5&ls_session=JWT"
+    }
+   },
+   "format": "HLS",
+   "mediaLocator": "https://vod.tv5mondeplus.com/tv5monde/tv5mondeplus/assets/105879059_74079A/materials/Foc0nyCPcb_74079A/vod-4-6541896_ARA_ENG_FRA_GER_LIN_RUM_SPA_SWA-idx.ism/.m3u8"
+  },
+  {
+   "drm": {
+    "com.microsoft.playready": {
+     "licenseServerUrl": "https://exposure.api.redbee.live/v2/license/customer/TV5MONDE/businessunit/TV5MONDEplus/playready?contentId=105879059_74079A&ls_session=JWT"
+    }
+   },
+   "format": "SMOOTHSTREAMING",
+   "mediaLocator": "https://vod.tv5mondeplus.com/tv5monde/tv5mondeplus/assets/105879059_74079A/materials/Foc0nyCPcb_74079A/vod-4-6541896_ARA_ENG_FRA_GER_LIN_RUM_SPA_SWA-idx.ism/Manifest"
+  }
+ ],
+ "playSessionId": "Tht7PqssAxUfz4Nvs3qx",
+ "playTokenExpiration": 1796811708,
+ "streamInfo": {
+  "static": true,
+  "live": false,
+  "event": false,
+  "persistent": false,
+  "ssai": false
+ },
+ "durationInMilliseconds": 4809520
+}
