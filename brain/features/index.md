@@ -6,7 +6,7 @@
 | [dailymotion.md](dailymotion.md) | Dailymotion lives: metadata, the master, the browser handshake, the encoder filter |
 | [france-tv.md](france-tv.md) | France Télévisions lives: k7, hdfauth, DRM, how long a signature lasts |
 | [arte.md](arte.md) | arte.tv replays: series and magazines as series, films and documentaries as movies, played from clear HLS |
-| [replays.md](replays.md) | France TV replays: programmes as series, broadcasts as episodes, films as movies, why no catch-up |
+| [replays.md](replays.md) | France TV replays from every france.tv page and partner: programmes as series, broadcasts as episodes, films as movies, why no catch-up |
 | [m6plus.md](m6plus.md) | M6+ lives: the TV pairing code, the box token, Widevine through DRMtoday |
 | [rmc.md](rmc.md) | RMC BFM Play lives: the TV device code, the refresh token, Widevine HLS through DRMtoday |
 | [rmc-replays.md](rmc-replays.md) | RMC BFM Play replays: eight channels' programmes as series, single videos as movies, played as the lives |

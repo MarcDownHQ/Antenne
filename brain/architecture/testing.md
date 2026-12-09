@@ -60,6 +60,10 @@ programme instead: its episodes through `provider::episodes`, then its newest br
 `guide` downloads the guide and fails when it lists no programme for a channel of `catalog::EPG_IDS` (84 channels and
 28,328 programmes on 2026-12-05, 82 since INA's went empty and TéléPaese left the catalog).
 
+`replays` loads the catalog and reports the replay listing: its series, movies and groups, the time it took and
+what it keeps (1437 series, 792 movies, 27 groups in 13 s and 32 keys, 1.86 MB in all, on 2026-12-09, arte.tv's
+included). It fails when no France TV page answered.
+
 `catchup:<channel>` (`catchup:france-2`) asks `provider::catchup_url` for the half hour that started two hours ago,
 passes the master and the playlists through `provider::filter` as the relay would, and fetches the first segment of
 the cut playlist (France 2, Arte and France 24 passed on 2026-12-05, about 235 segments each).
@@ -72,7 +76,8 @@ cargo run -p antenne-smoke --release -- --canary
 
 Checks one channel per kind of source instead: the first in the catalogue that plays without an account (LCI for
 TF1+), and skips M6+ and RMC BFM Play, where every channel needs one. It also plays the newest Journal 20h00 as
-`francetv-replay`, an ARTE Journal as `arte-replay`, half an hour of France 2 from two hours back as
+`francetv-replay`, LCP's newest Questions au gouvernement as `francetv-partner-replay`, the whole replay listing
+as `francetv-replays`, an ARTE Journal as `arte-replay`, half an hour of France 2 from two hours back as
 `catchup:france-2`, and runs the `guide` check, so a renamed guide id opens an issue. The kinds are an exhaustive
 match, so a new source does not build until it gets a name there. Errors cut each address to its host and last path
 segment, since the rest can carry a session.

@@ -7,6 +7,14 @@
 - RMC BFM Play replays: the programmes of RMC Story, RMC Découverte, RMC Life, BFMTV, BFM Business, Tech & Co, RMC
   Radio and Brut as series, with their seasons where they have them, and their single films and documentaries as
   movies. Widevine, with the same RMC BFM Play sign-in as the lives.
+- France TV replays from every france.tv page, not only France 2 to 5 and franceinfo: La 1ère and its nine
+  stations, the partners france.tv hosts (LCP, Public Sénat, TV5Monde, France 24, INA, Radio France), slash, Okoo,
+  Culturebox, France TV Sport and the category pages, each grouped by its channel or brand (about 1300 programmes
+  and 500 films and documentaries). Arte's are left to the arte.tv replays.
+
+### Fixed
+
+- France TV programmes whose episodes france.tv types as standalone videos (Okoo's Donjons et chatons) list them all.
 
 ## [0.3.0] - 2026-12-09
 

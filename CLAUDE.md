@@ -2,11 +2,11 @@
 
 A [Nightglass](https://github.com/MarcDownHQ/nightglass) plugin, built as a WebAssembly component (`wasm32-wasip2`),
 that adds French live TV channels: France Télévisions, Dailymotion lives (CNews, L'Équipe, the radios), BFM, local
-stations, the TF1+ channels (TF1, TMC, TFX, TF1 Séries Films, LCI, Novo19), which are clear, and the M6+ channels
-(M6, W9, Gulli, 6ter) and the RMC BFM Play ones (RMC Story, RMC Découverte, RMC Life), which are Widevine; France
-TV's, arte.tv's and RMC BFM Play's replays as series and movies, a programme guide from xmltvfr.fr, and catch-up on ten
-France TV lives. Start with `brain/BRAIN.md` to find how anything works; `ROADMAP.md` is the agreed backlog, `TODO.md`
-the small work and open decisions.
+stations, the TF1+ channels (TF1, TMC, TFX, TF1 Séries Films, LCI, Novo19), which are clear, and the M6+ channels (M6,
+W9, Gulli, 6ter) and the RMC BFM Play ones (RMC Story, RMC Découverte, RMC Life), which are Widevine; France TV's
+replays (every france.tv channel and partner), arte.tv's and RMC BFM Play's as series and movies, a programme guide from
+xmltvfr.fr, and catch-up on ten France TV lives. Start with `brain/BRAIN.md` to find how anything works; `ROADMAP.md` is
+the agreed backlog, `TODO.md` the small work and open decisions.
 
 ## The brain
 

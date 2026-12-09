@@ -10,21 +10,36 @@ as movies. Each plays through the same k7 descriptor and hdfauth signature as th
 
 1. The curated programmes (`replays::CURATED`): the France 2 news bulletins, Télématin, Grand Soir 3, the France 5
    talk shows and a few magazines. They are listed even when France TV does not answer.
-2. What the channel pages of France 2, 3, 4, 5 and franceinfo show: every `program` item as a series (its
-   `program_path` is the series id), every `unitaire` item as a movie (its `si_id` is the movie's id and `stream`).
-   A curated programme found there takes the page's poster and description.
+2. What every france.tv page shows (`replays::PAGES`, 32 pages): the channels France 2, 3, 4, 5 and franceinfo; La
+   1ère and its nine stations; the partners france.tv hosts (LCP, Public Sénat, TV5Monde, France 24, INA, Radio
+   France); slash, Okoo (`enfants`), Culturebox (`spectacles-et-culture`) and France TV Sport (`sport`); and the
+   category pages (Séries & fictions, Documentaires, Cinéma, Divertissement, Info, Société, Mieux). Every `program`
+   item is a series (its `program_path` is the series id), every `unitaire` item a movie (its `si_id` is the
+   movie's id and `stream`), except a `unitaire` numbered as an episode, which its programme lists. A curated
+   programme found there takes the page's poster and description.
 
-The pages are about 500 KB to 1 MB each; their trimmed listing (about 380 entries, 200 KB) is kept for 6 hours
-(`ftv:replays`, on disk), or 10 minutes when one of the pages did not answer, so a missing channel comes back soon.
-When no page answers, nothing is kept and the curated programmes are listed alone: the
-catalog never fails because of the replays.
+france.tv has no A-to-Z any more (observed 2026-12-09), so these pages are "all programmes". The category pages have
+sub-category pages (`series-et-fictions_series-policieres` and 54 more) that were left out: 13.6 MB more to read for
+about 60 more programmes and 60 more videos.
+
+**Groups.** An item is grouped by its own brand, not by the page it was found on: its `channel` (`france-2`,
+`la1ere/guadeloupe`, `france-3/grand-est`), else its `partner`, else its programme path's prefix (`tv5-monde_…`),
+looked up as the page of that brand or of its parent (`france-3_grand-est` falls back to France 3). An item whose
+brand has no page takes the page's group, `france.tv` for the category pages. Arte's programmes and films, which
+france.tv also hosts, are left out: they are arte.tv's catalogue, which [arte.md](arte.md) lists already.
+
+On 2026-12-09 this gave 1317 programmes and 520 videos (TV5Monde 183 and 122, France 2 109 and 22, Okoo 81 and 7,
+the ten La 1ère groups 339 and 88, ...). Reading the 32 pages takes about 13 s and 30 MB. Each page's trimmed listing
+is kept 6 hours on its own (`ftv:replays:<page>`, on disk): about 1.65 MB in all, none over 210 KB. A page that does
+not answer is not kept and is asked again at the next catalog load; an empty page is not kept either. When no page
+answers, the curated programmes are listed alone: the catalog never fails because of the replays.
 
 ## Episodes
 
-`episodes` asks for the programme's page and lists the `integrale` items of its `playlist_video` collections, once
-each, in France TV's order (newest first for the news; by season for fiction). Extracts (`extrait`) and the
-"to discover" suggestions are left out. A programme France TV does not know answers 200 with a null `label`, which
-is an error.
+`episodes` asks for the programme's page and lists the `integrale` and `unitaire` items of its `playlist_video`
+collections (Okoo's Donjons et chatons types all but its first episode `unitaire`), once each, in France TV's order
+(newest first for the news; by season for fiction). Extracts (`extrait`) and the "to discover" suggestions are left
+out. A programme France TV does not know answers 200 with a null `label`, which is an error.
 
 Each episode carries its `si_id` as id and `stream`, its title, its season and number for fiction (none for a dated
 broadcast, which Nightglass then labels by `aired`), the broadcast time, the duration, a 16:9 still and the end of
@@ -34,6 +49,11 @@ its availability (`end_date`: about 30 days for the news, years for some fiction
 
 `movie-url` and `episode-url` accept back only a France TV video id (hex digits and dashes): the `stream` is any
 text the host hands back, and it goes into the k7 address. The signed master is kept 300 s like a live's.
+
+What plays (smoke, 2026-12-09): the partners' videos are hosted by France TV and go through k7 the same way, clear
+HLS with `drm` false (LCP, Public Sénat, TV5Monde, France 24, INA, slash, Okoo, Culturebox, France TV Sport, La
+1ère and its stations, the Cinéma page). k7 asked for no account even for videos france.tv marks `login: true`. A
+video whose descriptor reports `drm` is still an error, as for the lives.
 
 ## Not done: catch-up on a live channel
 
@@ -46,5 +66,8 @@ playlists keep the last 4 hours, which is the window catch-up could use once the
 - [src/replays.rs](../../src/replays.rs)
 - [src/provider.rs](../../src/provider.rs)
 - [tests/fixtures/ftv-channel-france-2.json](../../tests/fixtures/ftv-channel-france-2.json)
+- [tests/fixtures/ftv-channel-tv5-monde.json](../../tests/fixtures/ftv-channel-tv5-monde.json)
+- [tests/fixtures/ftv-channel-la1ere-guadeloupe.json](../../tests/fixtures/ftv-channel-la1ere-guadeloupe.json)
+- [tests/fixtures/ftv-channel-films.json](../../tests/fixtures/ftv-channel-films.json)
 - [tests/fixtures/ftv-program-journal-20h00.json](../../tests/fixtures/ftv-program-journal-20h00.json)
 - [tests/fixtures/ftv-program-astrid-et-raphaelle.json](../../tests/fixtures/ftv-program-astrid-et-raphaelle.json)
