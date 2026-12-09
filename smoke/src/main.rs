@@ -2,9 +2,10 @@
 //! app would, then fetches its master (through `filter` when the playback asks for it), one variant and one audio
 //! rendition. With the clients the Nightglass host uses: reqwest, or wreq with a browser's handshake when asked.
 //! `replay:<series>` plays the first video of a replay series instead of a channel: a France TV programme
-//! (`replay:france-2_journal-20h00`), an arte.tv one (`replay:arte:RC-014085`) or an RMC BFM Play one
-//! (`replay:rmc:default:fip-edito-les-grandes-gueules`). Without a sign-in, an RMC BFM Play video stops at the code
-//! prompt, which counts as a pass: the listing and the prompt are what can be checked without an account.
+//! (`replay:france-2_journal-20h00`), an arte.tv one (`replay:arte:RC-014085`), an RMC BFM Play one
+//! (`replay:rmc:default:fip-edito-les-grandes-gueules`) or an M6+ one (`replay:m6:1252`). A replay that needs an
+//! account stops at the sign-in prompt and reports its videos, which counts as a pass: the listing and the prompt
+//! are what can be checked without one.
 //! `replays` loads the catalog and reports the replay listing: its programmes, videos and groups, and what it keeps.
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
 //! `catchup:<channel>` plays the half hour that started two hours ago on a France TV live instead.
@@ -240,6 +241,7 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     picks.push(("rmc-replay", Some(RMC_REPLAY)));
     picks.push(("francetv-partner-replay", Some("replay:lcp_questions-au-gouvernement")));
     picks.push(("francetv-replays", Some("replays")));
+    picks.push(("m6-replay", Some("replay:m6:1252")));
     picks.push(("guide", Some("guide")));
     picks.push(("catchup", Some("catchup:france-2")));
     picks
@@ -321,20 +323,16 @@ fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
         let playback = provider::catchup_url(client, storage, channel, now - 7200, now - 5400).map_err(|e| format!("{e:?}"))?;
         return check(client, storage, &playback);
     }
-    let playback = match id.strip_prefix("replay:") {
-        Some(programme) => {
-            let episodes = provider::episodes(client, programme).map_err(|e| format!("{e:?}"))?;
-            let newest = episodes.first().ok_or_else(|| format!("{programme} has no broadcast"))?;
-            match provider::video_url(client, storage, &newest.stream) {
-                Err(Error::ActionRequired(prompt)) if programme.starts_with("rmc:") => {
-                    return Ok(format!("{} videos, {}: {}", episodes.len(), prompt.message, prompt.code.unwrap_or_default()));
-                }
-                playback => playback,
-            }
-        }
-        None => provider::stream_url(client, storage, &Vec::new(), id),
-    };
-    playback.map_err(|e| format!("{e:?}")).and_then(|p| check(client, storage, &p))
+    if let Some(programme) = id.strip_prefix("replay:") {
+        let episodes = provider::episodes(client, programme).map_err(|e| format!("{e:?}"))?;
+        let newest = episodes.first().ok_or_else(|| format!("{programme} has no broadcast"))?;
+        return match provider::video_url(client, storage, &newest.stream) {
+            Ok(playback) => check(client, storage, &playback),
+            Err(Error::ActionRequired(prompt)) => Ok(format!("{} videos, playing needs an account: {}", episodes.len(), prompt.message)),
+            Err(e) => Err(format!("{e:?}")),
+        };
+    }
+    provider::stream_url(client, storage, &Vec::new(), id).map_err(|e| format!("{e:?}")).and_then(|p| check(client, storage, &p))
 }
 
 fn main() -> ExitCode {
@@ -395,6 +393,7 @@ mod tests {
         assert!(picks.contains(&("rmc-replay", Some(RMC_REPLAY))));
         assert!(picks.contains(&("francetv-partner-replay", Some("replay:lcp_questions-au-gouvernement"))));
         assert!(picks.contains(&("francetv-replays", Some("replays"))));
+        assert!(picks.contains(&("m6-replay", Some("replay:m6:1252"))));
         assert!(picks.contains(&("guide", Some("guide"))));
         assert!(picks.contains(&("catchup", Some("catchup:france-2"))));
     }
