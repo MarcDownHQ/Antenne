@@ -155,7 +155,7 @@ pub fn license(http: &impl Http, storage: &impl Storage, _config: &Config, reque
     } else if context["service"] == novo19::SERVICE {
         novo19::license(http, storage, request)
     } else if context["service"] == tv5monde::SERVICE {
-        tv5monde::license(http, storage, request)
+        tv5monde::license(http, storage, request, now())
     } else {
         m6plus::license(http, storage, request, now())
     }
