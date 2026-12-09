@@ -156,8 +156,10 @@ fn rail_items(http: &impl Http, rail: &Value) -> (Vec<Value>, bool) {
     let mut items: Vec<Value> = Vec::new();
     for number in 1..=MAX_PAGES {
         let url = format!("{BFF}{endpoint}&page_size={PAGE_SIZE}&page_number={number}&model={}", rmc::MODEL);
-        let Ok(page) = http.json(&request(&url)) else {
-            return (if items.is_empty() { given } else { items }, false);
+        let page = match http.json(&request(&url)) {
+            Ok(page) => page,
+            Err(Error::Http(404)) if number > 1 => break,
+            Err(_) => return (if items.is_empty() { given } else { items }, false),
         };
         total = page["total_items"].as_u64().and_then(|t| usize::try_from(t).ok()).unwrap_or(total);
         let more = page["items"].as_array().map(Vec::as_slice).unwrap_or_default();
@@ -366,6 +368,18 @@ mod tests {
         assert_eq!(episodes[0].season, None);
         assert_eq!((episodes[2].season, episodes[2].number), (Some(1), Some(86)));
         assert_eq!(http.urls().len(), 2);
+    }
+
+    #[test]
+    fn a_page_past_the_end_ends_the_rail() {
+        let rail = json!({"items": [{"id": "a"}], "total_items": 5, "endpoint": "/composant/contenu/x?source=cms"});
+        let first = format!("{BFF}/composant/contenu/x?source=cms&page_size={PAGE_SIZE}&page_number=1&model={}", rmc::MODEL);
+        let http = FakeHttp::new().on(&first, 200, r#"{"items": [{"id": "a"}, {"id": "b"}], "total_items": 5}"#).on(
+            &first.replace("page_number=1", "page_number=2"),
+            404,
+            "",
+        );
+        assert_eq!(rail_items(&http, &rail), (vec![json!({"id": "a"}), json!({"id": "b"})], true));
     }
 
     #[test]
