@@ -1,0 +1,88 @@
+{
+ "item": {
+  "label": "Cinéma"
+ },
+ "collections": [
+  {
+   "type": "playlist_video",
+   "label": "Films",
+   "items": [
+    {
+     "type": "unitaire",
+     "title": "Le Daim",
+     "si_id": "dc0f5033-4134-4698-8804-7db8b699afb6",
+     "description": "<p>Georges, la quarantaine, quitte du jour au lendemain sa femme et son travail pour s'offrir le blouson de ses rêves, une veste en daim à franges. Le vendeur lui cède avec un caméscope numérique. Très fier du nouveau style que lui confère son achat, Georges prend une chambre d'hôtel dans une statio",
+     "duration": 4411,
+     "end_date": 1806530399,
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/kEXDxDQMFcGyj7ANNh-uNb9yHcg/400x533/filters:quality(85)/2/u/8/phpyi38u2.jpg",
+        "w:800": "https://medias.france.tv/n9YYl3Hakz05wvgySqFKyfS5XH0/800x1066/filters:quality(85)/2/u/8/phpyi38u2.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "unitaire",
+     "title": "Dans la brume",
+     "si_id": "3875d86f-aeca-40bb-9124-ff1293a76c76",
+     "description": "Le jour où une étrange brume mortelle submerge Paris, des survivants trouvent refuge dans les derniers étages des immeubles et sur les toits de la capitale. Sans informations, sans électricité, sans eau ni nourriture, une petite famille tente de survivre à cette catastrophe... Mais les heures passen",
+     "duration": 5117,
+     "end_date": 1806530399,
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/FWZ2WJBG7Os7Kl5maKW5lp69bzc/400x533/filters:quality(85)/9/b/2/ed9b057a86724258ba19802cf89562b9.jpg",
+        "w:800": "https://medias.france.tv/tHrTmDvOL4qkl03eKmikKXLAWDc/800x1066/filters:quality(85)/9/b/2/ed9b057a86724258ba19802cf89562b9.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "unitaire",
+     "title": "Slumdog Millionaire",
+     "si_id": "94521f51-2580-44c0-ba7b-69f26c164c19",
+     "description": "Mumbai, ex-Bombay, années 2000. Porteur de thé dans un centre d’appels, et depuis peu, star nationale, en passe de remporter la cagnotte de la version indienne de Qui veut gagner des millions ?, Jamal Malik, 20 ans, subit un interrogatoire musclé dans un commissariat. Comment ce slumdog (\"chien de b",
+     "duration": 6805,
+     "end_date": 1798776000,
+     "partner": {
+      "partner_path": "arte"
+     },
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/CO1kiDcnWd1EECZXq_MIA7XC_As/400x533/filters:quality(85)/0/6/f/e8639cf9ac774639853814f711c05f60.jpg",
+        "w:800": "https://medias.france.tv/kR5oUHOXrag4sDr7GRg51_eSN8Q/800x1066/filters:quality(85)/0/6/f/e8639cf9ac774639853814f711c05f60.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "playlist_program",
+   "label": "Séries",
+   "items": [
+    {
+     "type": "program",
+     "label": "Westend Girl",
+     "program_path": "arte_westend-girl",
+     "description": "Ronja a grandi dans le confort d'une famille aisée de Düsseldorf. Alors qu'elle débute des études de médecine, elle donne une grande fête pour ses 18 ans avec son petit ami, Louis. Le lendemain matin, des policiers font irruption dans son studio et retournent ses affaires sans ménagement. Convoquée ",
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/rI2VF2tEtBa9NfnM1TZmXFRY1jI/400x533/filters:quality(85)/7/c/9/eb2f2e6d26c94fd185ef9005b1e7a9c7.jpg",
+        "w:800": "https://medias.france.tv/-SsYthcJ9xprwJPRBg0wmrfgfY0/800x1066/filters:quality(85)/7/c/9/eb2f2e6d26c94fd185ef9005b1e7a9c7.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

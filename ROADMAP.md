@@ -54,6 +54,8 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 
 - [x] France TV replays as series, episodes and movies: curated programmes plus the channel pages' listing, kept 6
       hours; each broadcast resolved through k7 and hdfauth at play time.
+- [x] The rest of france.tv's replays: La 1ère's stations, the partners (LCP, Public Sénat, TV5Monde, France 24,
+      INA, Radio France), slash, Okoo, Culturebox, France TV Sport and the category pages, each page kept 6 hours.
 - [x] arte.tv replays: its app pages' series, magazines and programmes, kept 6 hours; seasons numbered in their
       order; each video's clear HLS master from the player config.
 - [x] RMC BFM Play replays: each channel's "Tous les programmes", kept 6 hours; programmes as series, single videos

@@ -9,10 +9,12 @@ public channels and the France 3 editions come from France Télévisions, TF1, T
 Novo19 from TF1+, CNews, L'Équipe, T18 and the radios with a
 video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W9, Gulli and 6ter from M6+, RMC Story, RMC
 Découverte and RMC Life from RMC BFM Play, CStar from canalplus.com, plus Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since most are signed
-and short-lived. France TV's replays come too: its programmes as series, each broadcast as an episode, its films and
-documentaries as movies. So do arte.tv's: its series and magazines as series, its films and documentaries as
-movies, every language version in one stream. And RMC BFM Play's: the programmes of its eight channels as series, its
-single films and documentaries as movies, played with the same sign-in as its lives.
+and short-lived. France TV's replays come too, from every france.tv channel and partner (La 1ère's stations, LCP,
+Public Sénat, TV5Monde, France 24, INA, Okoo, Culturebox, France TV Sport...): its programmes as series, each
+broadcast as an episode, its films and documentaries as movies. So do arte.tv's: its series and magazines as series,
+its films and documentaries as movies, every language version in one stream. And RMC BFM Play's: the programmes of
+its eight channels as series, its single films and documentaries as movies, played with the same sign-in as its
+lives.
 
 **Status: 0.3.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
 whose Dailymotion live was off air, and Nouvelle-Calédonie La 1ère, refused from mainland France that evening after
@@ -85,7 +87,9 @@ These five are clear but need a free TF1+ account; LCI plays without one.
 International, Radio, Regional, Overseas, Local), with the national TNT numbers and logos. `stream-url` resolves the
 channel when it is played:
 
-- **France Télévisions**: the k7 descriptor names the live's HLS master, hdfauth signs it.
+- **France Télévisions**: the k7 descriptor names the live's HLS master, hdfauth signs it. The replays are listed
+  from every france.tv page (channels, La 1ère stations, partners, Okoo, Culturebox, Sport, categories) and played
+  the same way.
 - **Dailymotion**: the player metadata gives a signed master, played whole (its audio is in separate renditions)
   through the Nightglass relay with a browser handshake. The relay's filter cuts the master down to one encoder,
   since many masters list a primary and a backup side by side on unrelated timelines.

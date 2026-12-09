@@ -27,3 +27,7 @@ The RMC BFM Play replay answers (`rmc-replay-*.json`) were captured on 2026-12-0
 Story's page (three rails, one tile each) and two pages of its "Tous les programmes" (five tiles then two, the total
 set to seven), SOS Garage's programme page (three replays), The Big Bang Theory's page (two episodes per rail) and
 Affaire Suivante's (two replays, an empty Cold Case rail and that rail's own page, two tiles each, totals set to two).
+
+The France TV pages of TV5Monde, Guadeloupe La 1ère and Cinéma (`ftv-channel-tv5-monde.json`,
+`ftv-channel-la1ere-guadeloupe.json`, `ftv-channel-films.json`) were captured on 2026-12-09 and trimmed the same way;
+the Cinéma page has an Arte programme from the Séries & fictions page added.

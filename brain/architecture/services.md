@@ -97,6 +97,26 @@ one-off events with neither `channel` nor `partner`. No channel numbers.
 - A replay's `si_id` goes through k7 and hdfauth exactly like a live: `is_live: false`, `format` `hls`, `drm`
   false for a news broadcast, a fiction episode and a standalone film, `video.url` on `cloudreplay.ftven.fr`,
   signed with the same two tokens. `os=android` gives DASH instead.
+- (observed 2026-12-09) `channels/<page>` answers for far more than the channels: La 1ère's stations
+  (`la1ere_guadeloupe`, the `region_path` of the `region` items of `channels/la1ere`), the partners (`lcp`,
+  `public-senat`, `tv5-monde`, `france-24`, `ina`, `radio-france`, `arte`), `slash`, `sport`, `enfants` (Okoo) and
+  `spectacles-et-culture` (Culturebox: `www.france.tv/okoo/` and `/culturebox/` 301 to these), and the categories
+  (`series-et-fictions`, `documentaires`, `films`, `jeux-et-divertissements`, `info`, `societe`, `mieux`), 0.2 to 2.7
+  MB each. An unknown page answers 200 with an empty `item` and no collection (`okoo`, `culturebox`, `tv5monde`).
+  `categories/<category>` is the same page plus `sous_categorie` items (`url_complete`
+  `series-et-fictions_series-policieres`), each a page of its own under `channels/`. Collections hold at most 20 to
+  25 items; no page, query or `www.france.tv` address lists all programmes A to Z (`programmes-a-z`,
+  `toutes-les-emissions` and the like answer 404; `toutes-les-videos` is a paged list of recent videos).
+- (observed 2026-12-09) A `program` item names its brand in `channel` (a string: `france-2`, `la1ere/guadeloupe`,
+  `france-3/grand-est`) or, for a partner, `partner` (`{"partner_path": "tv5-monde"}`); its `program_path` starts
+  with the same brand (`tv5-monde_en-haute-mer`, `la1ere_guadeloupe_guadeloupe-soir-19h30`) or with a category
+  (`documentaires_documentaires-sport_…`). A `unitaire` names it in `channel.channel_path` or
+  `partner.partner_path`, or not at all. Some `unitaire` items are episodes (with `season` and `episode`), and
+  some programmes type their episodes `unitaire` inside `playlist_video`.
+- (observed 2026-12-09) The partners' videos are on France TV's own CDN (`cloudingest.ftven.fr/<partner>/…`) and
+  play through k7 and hdfauth like the rest, `drm` false: Arte, TV5Monde, INA, LCP, Public Sénat, France 24 and
+  Radio France. Videos marked `login: true` played without an account. Arte's programmes on france.tv are arte's
+  own catalogue (six titles picked from it were all found by arte.tv's search).
 
 **Live window** (observed 2026-12-05): a France 2 live variant lists 1875 segments of 7.68 s, the last 4 hours, with
 one `PROGRAM-DATE-TIME` at its head. Asking for a time range with `vbegin`/`vend`, `t` or `start`/`end` (Unix

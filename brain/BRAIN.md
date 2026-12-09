@@ -35,6 +35,7 @@ license.
 | What does `filter` change, and what does it leave alone? | [features/dailymotion.md](features/dailymotion.md) |
 | How is a France TV live signed, and for how long does it play? | [features/france-tv.md](features/france-tv.md) |
 | Which France TV replays are listed, and how are they played? | [features/replays.md](features/replays.md) |
+| Why are france.tv's Arte programmes missing, and which group does a replay land in? | [features/replays.md](features/replays.md) |
 | Which arte.tv replays are listed, and how are seasons numbered? | [features/arte.md](features/arte.md) |
 | Which RMC BFM Play replays are listed, and what does playing one need? | [features/rmc-replays.md](features/rmc-replays.md) |
 | Which channels have catch-up, and how is a programme cut out of the live? | [features/france-tv.md](features/france-tv.md) |

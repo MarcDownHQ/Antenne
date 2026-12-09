@@ -23,7 +23,7 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | `francetv` | Country, k7, hdfauth, the kept signature |
 | `arte` | The arte.tv replay listing, a series' videos by season, a video's HLS master |
 | `rmcreplay` | The RMC BFM Play replay listing, a programme's videos, a video played through `rmc` |
-| `replays` | The France TV replay listing (curated and fetched), a programme's broadcasts, the video ids accepted back |
+| `replays` | The France TV replay listing (curated, then every france.tv page), a programme's broadcasts, the video ids accepted back |
 | `catchup` | The channels with catch-up, the window mark, cutting a live playlist to a programme |
 | `bfm` | The BFM live pages |
 | `sites` | Kick, Equidia, EasyBroadcast, `HDR_VISIO`, Ultimedia, TV Monaco |
@@ -59,7 +59,7 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 | `dm:master:<video>` | The master `stream-url` checked | 120 s, memory | `filter` prefers it when the relay's copy has a shorter ladder |
 | `dm:ladder:<video>` | Tallest variant seen, in lines | 1 day (1 h when the ladder fell short), on disk | When to stop asking for a fuller ladder |
 | `ftv:live:<si_id>` | The signed France TV master, live or replay | 300 s, memory | Zapping back skips k7 and hdfauth |
-| `ftv:replays` | The trimmed replay listing of the channel pages | 6 h, on disk | The pages weigh up to 1 MB each |
+| `ftv:replays:<page>` | The trimmed replay listing of one france.tv page | 6 h, on disk | 32 pages of up to 2.7 MB each |
 | `arte:listing` | The trimmed arte.tv listing of six pages | 6 h (10 min when partial), on disk | Six pages of up to 550 KB |
 | `rmc:listing` | The trimmed RMC BFM Play listing of eight channels | 6 h (10 min when partial), on disk | 19 requests, about 370 KB kept |
 | `ftv:country` | The country France TV sees | 6 h, memory | k7 wants it on every call |

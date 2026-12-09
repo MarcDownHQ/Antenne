@@ -1,0 +1,68 @@
+{
+ "item": {
+  "label": "Guadeloupe"
+ },
+ "collections": [
+  {
+   "type": "playlist_program",
+   "label": "Émissions",
+   "items": [
+    {
+     "type": "program",
+     "label": "Guadeloupe soir",
+     "program_path": "la1ere_guadeloupe_guadeloupe-soir-19h30",
+     "description": "",
+     "channel": "la1ere/guadeloupe",
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/wnqqfUj9Zh6mo7ziaBoplzSGi2Q/400x533/filters:quality(85)/v/j/g/php0ebgjv.jpg",
+        "w:800": "https://medias.france.tv/K4TQVRYl-lJU91AQ-tK_GJ8-Pgo/800x1066/filters:quality(85)/v/j/g/php0ebgjv.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "program",
+     "label": "13H en Guadeloupe",
+     "program_path": "la1ere_guadeloupe_le-13h-en-guadeloupe",
+     "description": "",
+     "channel": "la1ere/guadeloupe",
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/zhwHMqtigdSS7JWXCkH50c2_pBY/400x533/filters:quality(85)/g/u/x/phpllcxug.png",
+        "w:800": "https://medias.france.tv/MgBIfw1RfGIFXYbjkGoA-p4PObs/800x1066/filters:quality(85)/g/u/x/phpllcxug.png"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "playlist_video",
+   "label": "Documentaires",
+   "items": [
+    {
+     "type": "unitaire",
+     "title": "Le grand départ de la Route du Rhum 2026",
+     "si_id": "9621745b-9315-4b22-9251-41a15ec64525",
+     "description": "<p>Vivez le grand départ de la Route du Rhum 2026 en direct de Saint-Malo.</p><p>C'est à 13h02 ce dimanche 1er novembre, que le coup d'envoi de la 13ᵉ édition de la Route du Rhum est donné. Les 115 bateaux engagés, repartis en six classes, passent la ligne de départ direction la Guadeloupe ! </p>",
+     "duration": 7809,
+     "end_date": 1825077335,
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/J0Ikr47bqyepugeBPzaBZ2LybBg/400x533/filters:quality(85)/7/u/m/phpezkmu7.png",
+        "w:800": "https://medias.france.tv/IQEvalrBlSFVNvpHZcg_emX-VpI/800x1066/filters:quality(85)/7/u/m/phpezkmu7.png"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
