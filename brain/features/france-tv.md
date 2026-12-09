@@ -40,10 +40,14 @@ hours ago. Otherwise it resolves the live as usual and returns its signed master
 
 1. `filter` on the master makes every playlist it names (variants, audio, subtitles) absolute and marked, since the
    relay resolves relative ones against an address whose query it keeps only for the master.
-2. `filter` on a marked media playlist keeps the segments overlapping the window, renumbers the media sequence,
-   dates the first kept segment, and, once the programme has ended, closes it as a VOD (`PLAYLIST-TYPE:VOD`,
-   `ENDLIST`). A programme still on gets `EXT-X-START:TIME-OFFSET=0` and stays open, growing as the relay asks again.
+2. `filter` on a marked media playlist keeps the segments overlapping the window, renumbers the media sequence, dates
+   the first kept segment, and, once the programme has ended and the playlist reaches its end, closes it as a VOD
+   (`PLAYLIST-TYPE:VOD`, `ENDLIST`). A programme still on gets `EXT-X-START:TIME-OFFSET=0` and stays open, growing as
+   the relay asks again.
 3. Segments and anything unmarked pass through untouched.
+
+The subtitle playlists (WebVTT) carry the same `PROGRAM-DATE-TIME` head and 7.68 s grid as the video and audio
+(observed 2026-12-09), so they are cut to the same window.
 
 The cut is as good as the guide's times: a programme starting late in the guide's eyes starts late here too.
 
