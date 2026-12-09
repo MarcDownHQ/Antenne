@@ -486,7 +486,6 @@ pub const EPG_IDS: &[(&str, &str)] = &[
     ("figaro-tv-idf", "ViaGrandParis.fr"),
     ("20-minutes-tv-idf", "IDF1.fr"),
     ("tebeo", "Tebeo.fr"),
-    ("telepaese", "TelePaese.fr"),
     ("tvr", "TVRennes35Bretagne.fr"),
 ];
 
