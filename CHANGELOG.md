@@ -14,6 +14,9 @@
 - M6+ replays: the programmes of the M6, W9, 6ter and Gulli pages as series (seasons and episodes from their titles)
   and their films and TV films as movies, grouped by channel, without the paid videos. Browsing needs no account;
   playing asks for the M6+ pairing code of the lives, then plays Widevine DASH.
+- Novo19 replays, from Novo19's own platform: its series and magazines as series, every season in order, and its
+  films and documentaries as movies, no account. Some play as clear HLS; the others are Widevine DASH and need
+  Nightglass's CDM.
 
 ### Fixed
 
