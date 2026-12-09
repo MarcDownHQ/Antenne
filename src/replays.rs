@@ -47,6 +47,8 @@ const PAGES: &[(&str, &str)] = &[
 const LISTED_ELSEWHERE: &[&str] = &["arte"];
 const LISTING_KEY: &str = "ftv:replays:";
 const LISTING_FOR: u32 = 6 * 3600;
+const FAILED_FOR: u32 = 10 * 60;
+const MAX_FAILURES: usize = 3;
 
 /// Listed even when France TV's channel pages don't answer: `(path, name, channel)`.
 pub const CURATED: &[(&str, &str, &str)] = &[
@@ -63,7 +65,9 @@ pub const CURATED: &[(&str, &str, &str)] = &[
 ];
 
 /// The programmes and standalone videos to list: the curated programmes first, then what every page shows. Each
-/// page's trimmed listing is kept six hours on its own; a page that does not answer is asked again next time.
+/// page's trimmed listing is kept six hours on its own; an empty page, or one that does not answer, is kept empty
+/// ten minutes, and after three pages in a row that do not answer the pages not kept are left out until the next
+/// call.
 pub fn listing(http: &impl Http, storage: &impl Storage) -> (Vec<Series>, Vec<Movie>) {
     let mut series: Vec<Series> = CURATED
         .iter()
@@ -76,8 +80,15 @@ pub fn listing(http: &impl Http, storage: &impl Storage) -> (Vec<Series>, Vec<Mo
         })
         .collect();
     let mut movies: Vec<Movie> = Vec::new();
+    let mut failures = 0;
     for (page, group) in PAGES {
-        for item in &page_listing(http, storage, page, group) {
+        let (items, failed) = page_listing(http, storage, page, group, failures < MAX_FAILURES);
+        match failed {
+            Some(true) => failures += 1,
+            Some(false) => failures = 0,
+            None => {}
+        }
+        for item in &items {
             let text = |name: &str| item[name].as_str().map(str::to_string);
             let (Some(id), Some(name)) = (text("id"), text("name")) else { continue };
             if item["kind"] == "movie" {
@@ -104,21 +115,23 @@ pub fn listing(http: &impl Http, storage: &impl Storage) -> (Vec<Series>, Vec<Mo
     (series, movies)
 }
 
-/// One page's trimmed listing, kept or fetched; empty when the page does not answer.
-fn page_listing(http: &impl Http, storage: &impl Storage, page: &str, group: &str) -> Vec<Value> {
+/// One page's trimmed listing, kept or, when `ask`, fetched; whether the page failed when it was asked.
+fn page_listing(http: &impl Http, storage: &impl Storage, page: &str, group: &str, ask: bool) -> (Vec<Value>, Option<bool>) {
     let key = format!("{LISTING_KEY}{page}");
     if let Some(kept) = storage.get(&key).and_then(|kept| serde_json::from_str::<Vec<Value>>(&kept).ok()) {
-        return kept;
+        return (kept, None);
     }
-    let Ok(fetched) = fetch(http, page, group) else { return Vec::new() };
-    if !fetched.is_empty() {
-        let _ = storage.set(&key, &Value::Array(fetched.clone()).to_string(), Some(LISTING_FOR), true);
+    if !ask {
+        return (Vec::new(), None);
     }
-    fetched
+    let fetched = fetch(http, page, group);
+    let ttl = if fetched.as_ref().is_ok_and(|f| !f.is_empty()) { LISTING_FOR } else { FAILED_FOR };
+    let items = fetched.as_ref().cloned().unwrap_or_default();
+    let _ = storage.set(&key, &Value::Array(items.clone()).to_string(), Some(ttl), true);
+    (items, Some(fetched.is_err()))
 }
 
-/// The programmes and standalone videos a page shows, trimmed to what the catalog needs. A video numbered as an
-/// episode is left out: its programme lists it.
+/// The programmes and standalone videos a page shows, trimmed to what the catalog needs.
 fn fetch(http: &impl Http, page: &str, group: &str) -> Result<Vec<Value>, Error> {
     let answer = http.json(&request(&format!("{API}channels/{page}?platform=apps")))?;
     let mut found = Vec::new();
@@ -132,7 +145,7 @@ fn fetch(http: &impl Http, page: &str, group: &str) -> Result<Vec<Value>, Error>
                 let Some(group) = group_of(channel.unwrap_or(path), group) else { continue };
                 found.push(json!({"kind": "series", "id": path, "name": name, "group": group, "poster": poster, "plot": plot}));
             }
-            Some("unitaire") if item["episode"].is_null() => {
+            Some("unitaire") => {
                 let (Some(si_id), Some(name)) = (item["si_id"].as_str(), item["title"].as_str()) else { continue };
                 let Some(group) = group_of(channel.or_else(|| item["partner"]["partner_path"].as_str()).unwrap_or(""), group) else {
                     continue;
@@ -253,6 +266,7 @@ mod tests {
             .on(&page("la1ere_guadeloupe"), 200, &fixture("ftv-channel-la1ere-guadeloupe.json"))
             .on(&page("tv5-monde"), 200, &fixture("ftv-channel-tv5-monde.json"))
             .on(&page("films"), 200, &fixture("ftv-channel-films.json"))
+            .on(&format!("{API}channels/*"), 200, r#"{"collections":[]}"#)
     }
 
     fn kept(storage: &FakeStorage, page: &str) -> Option<(Option<u32>, bool)> {
@@ -276,7 +290,7 @@ mod tests {
         assert!(harceleurs.plot.as_deref().unwrap().starts_with("Camille est professeure"));
         assert_eq!(movies.len(), 1 + 1 + 2 + 2);
         assert_eq!(kept(&storage, "france-2"), Some((Some(LISTING_FOR), true)));
-        assert_eq!(kept(&storage, "france-3"), None);
+        assert_eq!(kept(&storage, "france-3"), Some((Some(FAILED_FOR), true)));
     }
 
     #[test]
@@ -299,7 +313,7 @@ mod tests {
     }
 
     #[test]
-    fn an_episode_is_not_a_movie_and_a_brand_comes_from_the_channel_first() {
+    fn a_numbered_video_is_a_movie_and_a_brand_comes_from_the_channel_first() {
         let answer = json!({"collections": [{"items": [
             {"type": "unitaire", "si_id": "e1", "title": "S1 E2", "episode": 2},
             {"type": "unitaire", "si_id": "u1", "title": "Concert", "channel": {"channel_path": "france-4"}},
@@ -315,6 +329,7 @@ mod tests {
         assert_eq!(
             summary,
             [
+                ("e1", "France TV Sport"),
                 ("u1", "France 4"),
                 ("u2", "France TV Sport"),
                 ("jeux-et-divertissements_fort-boyard", "France 2"),
@@ -348,12 +363,24 @@ mod tests {
     }
 
     #[test]
-    fn without_any_page_only_the_curated_programmes_and_nothing_kept() {
+    fn without_any_page_only_the_curated_programmes_and_three_failures_stop_the_asking() {
         let storage = FakeStorage::new();
-        let empty = FakeHttp::new().on(&page("france-2"), 200, r#"{"item":{},"collections":[]}"#);
+        let empty = FakeHttp::new().on(&page(PAGES[0].0), 200, r#"{"item":{},"collections":[]}"#);
         let (series, movies) = listing(&empty, &storage);
         assert_eq!((series.len(), movies.len()), (CURATED.len(), 0));
-        assert!(PAGES.iter().all(|(p, _)| kept(&storage, p).is_none()));
+        assert_eq!(empty.urls().len(), 1 + MAX_FAILURES);
+        assert!(PAGES[..=MAX_FAILURES].iter().all(|(p, _)| kept(&storage, p) == Some((Some(FAILED_FOR), true))));
+        assert!(PAGES[MAX_FAILURES + 1..].iter().all(|(p, _)| kept(&storage, p).is_none()));
+        let next = listing(&FakeHttp::new(), &storage);
+        assert_eq!(next.0.len(), CURATED.len());
+    }
+
+    #[test]
+    fn a_page_answering_after_failures_starts_the_count_again() {
+        let storage = FakeStorage::new();
+        let http = FakeHttp::new().on(&page(PAGES[2].0), 200, &fixture("ftv-channel-france-2.json"));
+        listing(&http, &storage);
+        assert_eq!(http.urls().len(), 2 * MAX_FAILURES);
     }
 
     #[test]
