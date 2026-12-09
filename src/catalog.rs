@@ -437,7 +437,6 @@ pub const EPG_IDS: &[(&str, &str)] = &[
     ("equidia", "Equidia.fr"),
     ("francetv-docs", "FranceTVDocs.fr"),
     ("francetv-series", "FranceTVSeries.fr"),
-    ("ina", "INA70s.fr"),
     ("mieux", "Mieux.fr"),
     ("kto", "KTO.fr"),
     ("gong", "Gong.fr"),
