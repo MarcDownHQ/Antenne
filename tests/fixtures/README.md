@@ -14,7 +14,9 @@ TF1 signed in as a TV; they keep `delivery` and a few `media` fields, the delive
 
 The arte.tv answers (`arte-*.json`) were captured on 2026-12-09 and trimmed to the fields Antenne reads: the
 Séries page with items from the Émissions, Cinéma and Info pages added, Twin Peaks' collection (two episodes a
-season) and its season 2 page 2, ARTE Journal's collection and a programme's player config.
+season) and its season 2 page 2, Beforeigners' second season (numbered across the series), the collections of
+ARTE Journal (clip subcollections) and Blow up (a magazine with video subcollections), and a programme's player
+config.
 
 The France TV replay pages (`ftv-channel-france-2.json`, `ftv-program-*.json`) were captured on 2026-12-05 from
 `api-mobile.yatta.francetv.fr`; they keep a few collections and items each, and of every item only the fields Antenne

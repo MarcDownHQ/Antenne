@@ -22,12 +22,15 @@ Ids carry an `arte:` prefix (`arte:RC-028047`, `arte:132608-000-A`), which is ho
 
 ## Episodes
 
-`arte::episodes` reads the collection (`emac/v4/fr/app/collections/<RC>`). Its `collection_subcollection_*` zones are
-the seasons, numbered in their order: the `episodeInfo.season` arte.tv gives is not reliable (Affamés' second season
-says 1, observed 2026-12-09). Episode numbers are `episodeInfo.episode`. The `collection_videos_*` zone holds the
-videos outside any season (a magazine's editions), listed without a season. Only `SHOW` items count, so a magazine's
-clip subcollections bring nothing. A zone with more pages follows `pagination.links.next`, only on arte.tv's API and
-ten pages at most.
+`arte::episodes` reads the collection (`emac/v4/fr/app/collections/<RC>`); the kind in its `collection_content_*`
+zone decides how. A `TV_SERIES` lists its `collection_subcollection_*` zones as seasons, numbered in their order, then
+its `collection_videos_*` zone without a season. Episodes are numbered by position in their season: arte.tv's
+`episodeInfo` is not reliable (Affamés' second season says season 1; Beforeigners' second season numbers its
+episodes 1, 8, 9... across the series, both observed 2026-12-09). A `MAGAZINE` has topic groups rather than seasons
+(Blow up's "Top 5", "C'est quoi ?"), so it lists its `collection_videos_*` zone then its subcollections, all without
+season or number, each video once. Only `SHOW` items count, so clip subcollections bring nothing. A zone whose first
+page has a video follows `pagination.links.next`, only on arte.tv's API and ten pages at most; a zone of clips
+(Court-circuit's 200 "Rencontres") is not paged.
 
 ## Playing
 

@@ -336,8 +336,10 @@ Observed 2026-12-09, from France, with no account and a browser User-Agent.
 - **Collections**: `.../app/collections/<RC>` gives the zones `collection_content_<RC>`, `collection_videos_<RC>` and
   one `collection_subcollection_<RC>_<sub>` per season, with their items inline and `pagination` (`pages`,
   `totalCount`, `links.next`, an absolute address on the same API, 20 items a page). `episodeInfo` has `season`,
-  `episode`, `totalEpisodes`; its `season` can be wrong. A magazine's subcollections hold `BONUS` clips, its editions
-  sit in `collection_videos`. An unknown collection answers 404.
+  `episode`, `totalEpisodes`; its `season` can be wrong and its `episode` can count across the series (Beforeigners'
+  season 2: 1, 8, 9...). The content zone's `kind.code` is `TV_SERIES` or `MAGAZINE`; a series' videos zone is empty.
+  A magazine's subcollections are topic groups: `BONUS` clips (ARTE Journal), `SHOW` editions (Blow up, which also
+  lists most of them in `collection_videos`) or `MANUAL_CLIP` (Court-circuit). An unknown collection answers 404.
 - **Player config**: `https://api.arte.tv/api/player/v2/config/fr/<programId>` gives `data.attributes` with
   `metadata`, `rights` (`begin`, `end`), `restriction.geoblocking` (`DE_FR`, `EUR_DE_FR`, `ALL`...), `error` (null
   when playable) and `streams`: one `API_HLS_NG_MA` stream, an unsigned
