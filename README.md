@@ -22,7 +22,7 @@ channel's programmes as series, their films and TV films as movies, played as Wi
 the time, TF1's news need no account, the others the same TF1+ sign-in as the lives. And the replays LCP, Public Sénat,
 L'Équipe, CNews and T18 put on Dailymotion, each channel's programmes as series.
 
-**Status: 0.4.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes, whose
+**Status: 0.4.1.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes, whose
 Dailymotion live was off air, along with a replay from every source that plays one without an account (France TV and its
 partners, arte.tv, Novo19, TV5Monde Plus, TF1+ on LCI, LCP, CNews and T18 on Dailymotion), the guide and catch-up on
 France 2; the RMC BFM Play and M6+ replays were listed and stopped at their sign-in prompt, as expected without an
