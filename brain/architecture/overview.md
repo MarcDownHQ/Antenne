@@ -16,7 +16,7 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | --- | --- |
 | `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Movie`, `Series`, `Episode`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
 | `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent, random bytes, hex and v4 UUIDs |
-| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv and RMC BFM Play replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
+| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play and M6+ replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
 | `catalog` | The compiled-in channel table, its `Source` for each channel, the guide address and the guide id of each channel it covers |
 | `dailymotion` | Metadata, master checks, retries, the ladder memory |
 | `hls` | Master parsing: the one-encoder filter, the tallest variant |
@@ -28,6 +28,7 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | `bfm` | The BFM live pages |
 | `sites` | Kick, Equidia, EasyBroadcast, `HDR_VISIO`, Ultimedia, TV Monaco |
 | `m6plus` | The M6+ pairing, its signed calls and box token, the lives, DRMtoday's license token and licenses |
+| `m6replay` | The M6+ replay listing of the channel pages, a programme's free videos, a video's Widevine DASH manifest |
 | `rmc` | The RMC BFM Play TV code sign-in, its refresh and access tokens, the lives and their play token, licenses |
 | `canalplus` | canalplus.com's anonymous Pass token, its live channel list and stream routes, licenses |
 | `tf1plus` | The TF1+ TV code sign-in, its rotating refresh token and access token, the mediainfo lookup of the clear lives |
@@ -62,6 +63,7 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 | `ftv:replays:<page>` | The trimmed replay listing of one france.tv page | 6 h, on disk | 32 pages of up to 2.7 MB each |
 | `arte:listing` | The trimmed arte.tv listing of six pages | 6 h (10 min when partial), on disk | Six pages of up to 550 KB |
 | `rmc:listing` | The trimmed RMC BFM Play listing of eight channels | 6 h (10 min when partial), on disk | 19 requests, about 370 KB kept |
+| `m6:listing` | The trimmed M6+ replay listing of the four channel pages | 6 h (10 min when partial), on disk | Twelve layout pages, about 3 MB |
 | `ftv:country` | The country France TV sees | 6 h, memory | k7 wants it on every call |
 | `bfm:<path>` | The master named by a BFM page | 1 day, on disk | The masters are static; the pages are heavy |
 | `m6:device` | The device id Antenne registers with M6+ | No expiry, on disk | The pairing belongs to it |
@@ -81,6 +83,7 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 - [src/wasm.rs](../../src/wasm.rs)
 - [src/model.rs](../../src/model.rs)
 - [src/arte.rs](../../src/arte.rs)
+- [src/m6replay.rs](../../src/m6replay.rs)
 - [src/replays.rs](../../src/replays.rs)
 - [src/rmcreplay.rs](../../src/rmcreplay.rs)
 - [src/host.rs](../../src/host.rs)

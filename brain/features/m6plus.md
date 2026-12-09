@@ -40,8 +40,9 @@ the body's fields sorted and URL-encoded, and the minute (see [services.md](../a
 `m6plus::license` posts the CDM's message as is to DRMtoday with the token from the context. DRMtoday answers JSON
 whose `license` is the license in base64; Antenne returns the decoded bytes (a non-JSON answer passes as is). A
 refused message gets one more try with a fresh token, for a playback that outlived its token. A refusal is told with
-the HTTP status and DRMtoday's `x-dt-resp-code`. The service certificate needs nothing special: the CDM's
-certificate request goes the same way.
+the HTTP status and DRMtoday's `x-dt-resp-code`. A replay's context names its `video` instead of a `channel`, and
+a fresh token is asked for that video ([m6replay.md](m6replay.md)). The service certificate needs nothing special:
+the CDM's certificate request goes the same way.
 
 ## What plays
 

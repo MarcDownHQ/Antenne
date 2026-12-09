@@ -208,6 +208,45 @@ license. A service certificate request (`08 04`) is answered the same way. A mal
 a 400 HTML page with `x-dt-resp-code: 10001`. With Google's Linux CDM 4.10.3112.0 (`secLevel` 3,
 `PLATFORM_UNVERIFIED` in `x-dt-client-info`) the license made the live's key usable, and it decrypted 1080p.
 
+**Replays**, observed 2026-12-09, from France, without an account:
+
+- Anonymous box token: the signed `getJwt` above with `x-auth-box-id` and `x-auth-box-type` but no
+  `X-Auth-gigya-uid` answers a 30-minute JWT (`auth_method` `timestamp`, the device, the viewer's geo). The web
+  platform `m6group_web` signs its own `getJwt` differently; the TV salt does not reproduce it.
+- Layouts: `GET https://layout.6cloud.fr/front/v1/m6web/smarttv/main/token-web-32/service/<service>/layout?blockPage=<n>&nbPages=<k>`
+  with `Authorization: Bearer <box token>` and `X-Customer-Name: m6web` (498 without the token, 400 without
+  `blockPage`). Services `m6replay`, `w9replay`, `6terreplay`, `gulli` (`gullireplay` and an unknown one fall back to
+  the M6+ home, `6play`); `program/<id>/layout` the same way. `blockPage` pages the rows (about 10 a page, four
+  pages for M6, `pagination.nextPage` null on the last), `nbPages` the tiles of each row. A page weighs 100 to
+  270 KB. Rows (`blocks[].content.items[].itemContent`) carry `title` (empty on the ranking tiles, whose name is
+  in `extraTitle`), `extraDetails` (`Série | Drame`, `Film | Comédie`, `Téléfilm | Romance`,
+  `Jeunesse | Film jeunesse`), `image.id`, `pictos` with a `service-icon` (`m6replay`, `w9replay`, `6terreplay`,
+  `gulli`, `6play`), and `action.target`: `layout` with `value_layout` `{type: program|video|folder, id}`, or for an
+  anonymous viewer `lock` with `reason` `requireConsent` around the video's target. A program page has a row per
+  season (`Saison 1`...) with `S1 E1 - <title>` tiles. Channel pages also promote the other channels' programmes.
+- Images: `https://images-fio.6play.fr/v2/images/<id>/raw` serves the original (a 145 KB JPEG); resized variants
+  need the site's `hash` (403 otherwise).
+- Middleware, no token: `GET https://hbbtv.middleware.6play.fr/6play/v2/platforms/smarttv/services/6play/programs/<id>`
+  (title, `service_display.code`, `count.vi`, `contains_freemium`, `freemium_products`);
+  `programs/<id>/videos?csa=6&limit=<n>&offset=<n>` (`csa` and `offset` required, `limit` capped at 100, `csa=1`
+  hides the videos rated above all ages), an array of videos: `id` `clip_<n>`, `type` `vi` (full) or `vc`, `title`
+  (`S1 E1 - Le réveil (1/2)` for a series), `description`, `duration`, `publication_date` (`2026-10-02 00:00:00`),
+  `display_image.external_key`, `freemium_products`, `purchasable`, in no useful order for a series. An unknown
+  programme gives `[]`. The `programs?...` listing answers 403, with or without a token.
+- Video: `videos/clip_<n>?with=clips` adds `clips[0].assets[]`: `usp_dashcenc_h264` `sd` (`upTo720p`) and `hd`
+  (`upTo1080p`), legacy TV variants, `usp_smoothpr_h264` (PlayReady Smooth) and SDH subtitles (WebVTT, TTML);
+  `full_physical_path` is `https://lbcdn.6cloud.fr/resource/m6web/...mpd?expiration=<+10 h>&...&token=<JWT>`, a 302
+  to a `*.cdn.bedrock.tech` edge, no header needed. 404 for an unknown video. The manifest is static DASH from
+  Unified Streaming, `cenc`, one `default_KID`, Widevine and PlayReady with `cenc:pssh`, 2 to 3 s segments.
+- Paid videos: none of the 153 programmes of the channel pages' first two row pages had a video with
+  `freemium_products` or `purchasable` (every programme `contains_freemium: true`, `freemium_products: []`); the
+  pages list "M6+ MAX OTT" among the services, but no tile carried a pack picto or another lock reason.
+- License token: `GET .../users/<account>/videos/clip_<n>/upfront-token` (same host and headers as the live's)
+  gives `{"token"}` whose `crt` names the `assetId` `clip_<n>` and the lives' policy. **It is granted to the
+  anonymous box token and an account id that does not exist, for any `clip_<digits>`** (`videos/<digits>` alone is a
+  404); whether DRMtoday then licenses a real key for it was not tried, having no CDM here. DRMtoday answers that
+  token with 400 `10001` for a malformed message and a license for a certificate request.
+
 ## RMC BFM Play
 
 Observed on 2026-11-30 with the owner's free RMC BFM Play account, from the service's public TV and web endpoints.

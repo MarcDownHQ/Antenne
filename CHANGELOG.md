@@ -11,6 +11,9 @@
   stations, the partners france.tv hosts (LCP, Public Sénat, TV5Monde, France 24, INA, Radio France), slash, Okoo,
   Culturebox, France TV Sport and the category pages, each grouped by its channel or brand (about 1300 programmes
   and 500 films and documentaries). Arte's are left to the arte.tv replays.
+- M6+ replays: the programmes of the M6, W9, 6ter and Gulli pages as series (seasons and episodes from their titles)
+  and their films and TV films as movies, grouped by channel, without the paid videos. Browsing needs no account;
+  playing asks for the M6+ pairing code of the lives, then plays Widevine DASH.
 
 ### Fixed
 
