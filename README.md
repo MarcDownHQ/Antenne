@@ -2,7 +2,7 @@
 
 # Antenne
 
-French live TV and France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus and Dailymotion replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
+French live TV and France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus, TF1+ and Dailymotion replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
 Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 107 French live channels. The national
 public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and Novo19
@@ -17,8 +17,10 @@ of its eight channels as series, its single films and documentaries as movies, p
 lives. And M6+'s: the programmes of M6, W9, 6ter and Gulli as series and their films as movies, played through the same
 M6+ pairing as the lives. And Novo19's, from its own platform: its series and magazines as series, its films and
 documentaries as movies, some clear, most Widevine. And TV5Monde Plus's free catalogue: its programmes as series, its
-films and documentaries as movies, in Widevine. And the replays LCP, Public Sénat, L'Équipe, CNews and T18 put on
-Dailymotion, each channel's programmes as series.
+films and documentaries as movies, in Widevine. And TF1+'s, for TF1, TMC, TFX, TF1 Séries Films, LCI and Novo19: each
+channel's programmes as series, their films and TV films as movies, played as Widevine DASH; the news replays need no
+account, the others the same TF1+ sign-in as the lives. And the replays LCP, Public Sénat, L'Équipe, CNews and T18 put
+on Dailymotion, each channel's programmes as series.
 
 **Status: 0.3.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
 whose Dailymotion live was off air, and Nouvelle-Calédonie La 1ère, refused from mainland France that evening after
@@ -122,6 +124,9 @@ channel when it is played:
   private); a video plays through the relay with the Chrome handshake, like a live.
 - **TV5Monde Plus**: Red Bee's content API lists what is published for France; an anonymous session plays each
   video as Widevine DASH, and the license requests go to the address its play answer gives.
+- **TF1+ replays**: each channel's tf1.fr programmes page lists its programmes, a programme's replay page its free
+  replays; mediainfo hands out a Widevine DASH manifest and a signed license address, to which Antenne relays the
+  CDM's messages.
 - **The rest**: Kick, the Equidia racing API, EasyBroadcast, `HDR_VISIO` and Ultimedia players, TV Monaco's API,
   and a few fixed addresses.
 

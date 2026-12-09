@@ -7,10 +7,10 @@ with a date, in [architecture/services.md](architecture/services.md).
 
 Antenne is a Nightglass provider plugin. Nightglass loads `antenne.wasm`, asks it for its channel list, and calls it
 again each time a channel is played; Antenne then asks the channel's service for a fresh live address. It also lists
-France TV's, arte.tv's, RMC BFM Play's, M6+'s, Novo19's and TV5Monde Plus's replays, and those LCP, Public Sénat,
-L'Équipe, CNews and T18 put on Dailymotion, as series and movies, resolved the same way when one is played. For the four
-M6+ channels, the three RMC BFM Play ones, CStar, Novo19's protected replays and TV5Monde Plus's videos, which are
-Widevine, Nightglass also calls it for each license.
+France TV's, arte.tv's, RMC BFM Play's, M6+'s, Novo19's, TV5Monde Plus's and TF1+'s replays, and those LCP, Public
+Sénat, L'Équipe, CNews and T18 put on Dailymotion, as series and movies, resolved the same way when one is played. For
+the four M6+ channels, the three RMC BFM Play ones, CStar, Novo19's protected replays, TV5Monde Plus's videos and the
+TF1+ replays, which are Widevine, Nightglass also calls it for each license.
 
 ## Topics
 
@@ -43,6 +43,7 @@ Widevine, Nightglass also calls it for each license.
 | Which Novo19 replays are listed, and which are Widevine? | [features/novo19.md](features/novo19.md) |
 | Where do the LCP, Public Sénat, L'Équipe, CNews and T18 replays come from? | [features/dmsites.md](features/dmsites.md) |
 | Which TV5Monde Plus replays are listed, how do they play, and why is France 24 not a source? | [features/tv5monde.md](features/tv5monde.md) |
+| Which TF1+ replays are listed, which need an account, and how is their license asked for? | [features/tf1-replay.md](features/tf1-replay.md) |
 | Which channels have catch-up, and how is a programme cut out of the live? | [features/france-tv.md](features/france-tv.md) |
 | What happens with DRM? | [features/m6plus.md](features/m6plus.md), [features/rmc.md](features/rmc.md), [features/canalplus.md](features/canalplus.md), [features/novo19.md](features/novo19.md), [decisions.md](decisions.md), [features/france-tv.md](features/france-tv.md), [features/dailymotion.md](features/dailymotion.md) |
 | How does M6+ sign in, and what happens when the viewer removes the device? | [features/m6plus.md](features/m6plus.md) |

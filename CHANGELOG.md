@@ -24,6 +24,9 @@
   seasons and episodes (documentaries, fiction, kids, 64' and the partner channels' journals), its films and
   documentaries as movies. Widevine DASH with an anonymous session, no account. Some France TV programmes it lists
   are blocked in France and say so. France 24's own site plays everything from YouTube and is not a source.
+- TF1+ replays: the programmes tf1.fr lists for TF1, TMC, TFX, TF1 Séries Films, LCI and Novo19 as series, their
+  free replays newest first, and their films and TV films as movies. Widevine DASH; the news replays (TF1's 20h,
+  LCI) play without an account, the others ask for the TF1+ sign-in the lives use.
 
 ### Fixed
 

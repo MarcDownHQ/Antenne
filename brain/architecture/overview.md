@@ -16,7 +16,7 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | --- | --- |
 | `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Movie`, `Series`, `Episode`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
 | `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent, random bytes, hex and v4 UUIDs |
-| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus and Dailymotion replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
+| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus, TF1+ and Dailymotion replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
 | `catalog` | The compiled-in channel table, its `Source` for each channel, the guide address and the guide id of each channel it covers |
 | `dailymotion` | Metadata, master checks, retries, the ladder memory, a video on demand's master |
 | `hls` | Master parsing: the one-encoder filter, the tallest variant |
@@ -35,8 +35,9 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | `rmc` | The RMC BFM Play TV code sign-in, its refresh and access tokens, the lives and their play token, licenses |
 | `canalplus` | canalplus.com's anonymous Pass token, its live channel list and stream routes, licenses |
 | `tf1plus` | The TF1+ TV code sign-in, its rotating refresh token and access token, the mediainfo lookup of the clear lives |
+| `tf1replay` | The TF1+ replay listing from tf1.fr's pages, a programme's free replays, their Widevine DASH and its license |
 | `drmtoday` | Posting a CDM message to DRMtoday and unwrapping its answer, for M6+ and RMC BFM Play |
-| `html` | Reading an attribute or a JSON block out of a page |
+| `html` | Reading an attribute or a JSON block out of a page, a Next.js page's flight rows |
 | `testing` | `FakeHttp` (answers by URL, in turn), `FakeStorage`, fixtures (tests only) |
 
 ## A play, end to end
@@ -48,7 +49,7 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
    Dailymotion a relay with a Chrome handshake and the filter on (off for a Dailymotion replay).
 3. Through a relay, every answer of the stream comes back through `filter`, which only rewrites Dailymotion masters
    and the playlists of a France TV catch-up.
-4. A playback with `drm` (the M6+, RMC BFM Play and canalplus.com channels) is always relayed: Nightglass's CDM asks for its keys through the
+4. A playback with `drm` (the M6+, RMC BFM Play and canalplus.com channels, the TF1+ replays) is always relayed: Nightglass's CDM asks for its keys through the
    `license` export, which Antenne sends to the license server, and the relay serves the player a clear stream.
 
 ## What is kept between calls
@@ -72,6 +73,7 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 | `dmsites:listing` | The trimmed listing of the five channels' programmes | 6 h (10 min when partial), on disk | About 20 requests to rebuild |
 | `tv5:listing` | The trimmed TV5Monde Plus listing for France | 6 h (10 min when partial), on disk | 14 pages, 10.8 MB |
 | `tv5:session` | TV5Monde Plus's anonymous Red Bee session token | 7 days (valid 30), on disk | One call |
+| `tf1:listing` | The trimmed TF1+ replay listing of six channel pages | 6 h (10 min when partial), on disk | Six pages of up to 2.7 MB |
 | `ftv:country` | The country France TV sees | 6 h, memory | k7 wants it on every call |
 | `bfm:<path>` | The master named by a BFM page | 1 day, on disk | The masters are static; the pages are heavy |
 | `m6:device` | The device id Antenne registers with M6+ | No expiry, on disk | The pairing belongs to it |
@@ -95,6 +97,7 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 - [src/novo19.rs](../../src/novo19.rs)
 - [src/dmsites.rs](../../src/dmsites.rs)
 - [src/tv5monde.rs](../../src/tv5monde.rs)
+- [src/tf1replay.rs](../../src/tf1replay.rs)
 - [src/replays.rs](../../src/replays.rs)
 - [src/rmcreplay.rs](../../src/rmcreplay.rs)
 - [src/host.rs](../../src/host.rs)

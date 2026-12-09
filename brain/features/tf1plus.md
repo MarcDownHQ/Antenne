@@ -4,7 +4,8 @@ TF1, TMC, TFX, TF1 Séries Films, Novo19 and LCI (TNT 1, 10, 11, 20, 19 and 15).
 HLS, so they are ordinary channels, not `protected`: no CDM, no relay, no `license`. LCI needs no account; the five
 others need a free TF1+ one. Each entry carries its mediainfo live id (`L_TF1`, `L_TMC`, `L_TFX`,
 `L_TF1-SERIES-FILMS`, `L_NOVO19`, `L_LCI`). Novo19 also has a Widevine live at Red Bee Media; TF1+'s clear one is
-used instead.
+used instead. The replays share the sign-in and the mediainfo call (`tf1plus::delivery`), in DASH with Widevine:
+see [tf1-replay.md](tf1-replay.md).
 
 ## Signing in: a TV device code
 
