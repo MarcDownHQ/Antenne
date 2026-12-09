@@ -67,7 +67,8 @@ an account's lives and backups; `live_onair=1` only those on air (for CNews it r
 - `user/<name>/videos?fields=…&sort=recent&limit=100&page=<n>` with `longer_than=<minutes>`, `tags=<tag>` or
   `search=<words>` as filters; answers `list` and `has_more` (`total` is capped at 1000). Fields used: `id`, `title`,
   `description`, `duration`, `created_time`, `thumbnail_480_url`, `tags`. `search` matches loosely: other
-  programmes come back among the results.
+  programmes come back among the results, and it misses most of a programme's broadcasts (14 of the 75 `100% Sénat`
+  ones in the account's three newest pages, 2026-12-09).
 - `user/<name>/playlists?fields=id,name,description,thumbnail_480_url,updated_time,videos_total&sort=recent`: sorted
   by creation, not by `updated_time`; `thumbnail_480_url` can be null. `playlist/<id>/videos` lists newest first.
 - The accounts: LCP `LCP` (188 playlists, those of current programmes updated within days), Public Sénat
@@ -77,7 +78,9 @@ an account's lives and backups; `live_onair=1` only those on air (for CNews it r
   `<programme> (Émission du dd/mm/yyyy)` or `<guest> : <programme> (Émission du …)` and tags it with one slug
   (`la_matinale`, `edition_nuit`); L'Équipe ends a title `- replay` or `- extrait` and tags the programme or sport
   (`LÉquipe du Soir`, `Biathlon`, apostrophes dropped) among generic tags (`Live`, `Événements`, `Chaîne`,
-  `Replays de compétition`, `Tous sports`). Public Sénat's clips carry no programme prefix.
+  `Replays de compétition`, `Tous sports`). Public Sénat's clips carry no programme prefix; it spells a programme
+  differently from week to week (`Mediterraneo`, `MEDITERRANEO 2025/2026`) and can upload a documentary twice under
+  one title (`France - Cambodge, si loin, si proche`, `xbw8g2m` and `xbwb15y`, 3050 s), all 2026-12-09.
 
 ## t18.fr
 
