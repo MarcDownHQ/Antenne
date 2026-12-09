@@ -14,7 +14,7 @@ const CONNECT: &str = "https://connect.rmcbfm.com";
 const PAGE: &str = "https://bff.rmcplus.fr/v1/page";
 pub const CLIENT: &str = "6vkrdqltsl3uknu1d7ahra1lta";
 /// The page answers HLS for the Android TV app; `web` is a 404.
-const MODEL: &str = "androidtv-ott";
+pub(crate) const MODEL: &str = "androidtv-ott";
 const LICENSE_HOST: &str = "https://lic.drmtoday.com/";
 pub const SERVICE: &str = "rmc";
 /// What the service says when it gives no polling interval or code lifetime.
