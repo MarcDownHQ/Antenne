@@ -289,21 +289,21 @@ fn redact(error: &str) -> String {
 fn replays(client: &Client) -> Result<String, String> {
     let storage = Memory::default();
     let started = std::time::Instant::now();
-    let catalog = provider::load_catalog(client, &storage, &Vec::new()).map_err(|e| format!("{e:?}"))?;
+    let (series, movies) = antenne::replays::listing(client, &storage);
     let seconds = started.elapsed().as_secs_f32();
-    if catalog.series.len() <= antenne::replays::CURATED.len() {
+    if series.len() <= antenne::replays::CURATED.len() {
         return Err("no replay page answered".into());
     }
     let groups: std::collections::BTreeSet<_> =
-        catalog.series.iter().filter_map(|s| s.group.as_deref()).chain(catalog.movies.iter().filter_map(|m| m.group.as_deref())).collect();
+        series.iter().filter_map(|s| s.group.as_deref()).chain(movies.iter().filter_map(|m| m.group.as_deref())).collect();
     let kept = storage.0.borrow();
     let (largest, bytes) =
         kept.iter().fold(("", 0), |(k, n), (key, value)| if value.len() > n { (key.as_str(), value.len()) } else { (k, n) });
     let total: usize = kept.values().map(String::len).sum();
     Ok(format!(
         "{} series, {} movies, {} groups in {seconds:.1} s; {} keys kept, {total} bytes, the largest {largest} ({bytes})",
-        catalog.series.len(),
-        catalog.movies.len(),
+        series.len(),
+        movies.len(),
         groups.len(),
         kept.len()
     ))
