@@ -63,7 +63,7 @@ pub fn forget_token(storage: &impl Storage) {
 pub fn resolve(http: &impl Http, storage: &impl Storage, code: &str, now: u64) -> Result<Playback, Error> {
     let session = session(http, storage, now)?;
     let url = manifest(http, code)?;
-    let token = license_token(http, storage, &session, code, now)?;
+    let token = license_token(http, storage, &session, &live(code), now)?;
     let context = serde_json::json!({ "channel": code, "token": token }).to_string();
     let drm = Drm { manifest: Manifest::Dash, certificate: None, pssh: None, context };
     Ok(Playback { drm: Some(drm), ..Playback::direct(url) })
@@ -78,7 +78,7 @@ pub fn license(http: &impl Http, storage: &impl Storage, request: &LicenseReques
     let mut response = drmtoday::post(http, LICENSE, token, &request.challenge)?;
     if !response.ok() {
         let session = session(http, storage, now)?;
-        response = drmtoday::post(http, LICENSE, &license_token(http, storage, &session, code, now)?, &request.challenge)?;
+        response = drmtoday::post(http, LICENSE, &license_token(http, storage, &session, &live(code), now)?, &request.challenge)?;
     }
     drmtoday::unwrap("M6+", &response)
 }
@@ -95,10 +95,14 @@ fn manifest(http: &impl Http, code: &str) -> Result<String, Error> {
         .ok_or_else(|| Error::BadResponse(format!("M6+ lists no live for {code}")))
 }
 
-/// `DRMtoday`'s token for this channel's licenses. A refused box token is renewed once.
-fn license_token(http: &impl Http, storage: &impl Storage, session: &Session, code: &str, now: u64) -> Result<String, Error> {
+fn live(code: &str) -> String {
+    format!("live/dashcenc_{code}")
+}
+
+/// `DRMtoday`'s token for the licenses of `content`, a live or a video. A refused box token is renewed once.
+pub(crate) fn license_token(http: &impl Http, storage: &impl Storage, session: &Session, content: &str, now: u64) -> Result<String, Error> {
     let ask = |session: &Session| {
-        let url = format!("{UPFRONT}/{}/live/dashcenc_{code}/upfront-token", session.account);
+        let url = format!("{UPFRONT}/{}/{content}/upfront-token", session.account);
         http.send(&Request::get(url).header("Authorization", &format!("Bearer {}", session.token)).header("X-Customer-Name", CUSTOMER))
     };
     let mut response = ask(session)?;
@@ -110,7 +114,7 @@ fn license_token(http: &impl Http, storage: &impl Storage, session: &Session, co
         return Err(Error::Http(response.status));
     }
     let answer: Value = serde_json::from_slice(&response.body).unwrap_or_default();
-    answer["token"].as_str().map(Into::into).ok_or_else(|| Error::BadResponse(format!("M6+ gave no license token for {code}")))
+    answer["token"].as_str().map(Into::into).ok_or_else(|| Error::BadResponse(format!("M6+ gave no license token for {content}")))
 }
 
 fn device(storage: &impl Storage) -> Result<String, Error> {
