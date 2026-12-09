@@ -56,11 +56,12 @@ sign-in (LCI passed on 2026-12-01). `replay:<programme_path>` (`replay:france-2_
 programme instead: its episodes through `provider::episodes`, then its newest broadcast through `provider::video_url`
 (Journal 20h00, Astrid et Raphaëlle and C dans l'air passed on 2026-12-05). An arte.tv series takes its `arte:` id
 (`replay:arte:RC-014085`) and plays its first video (ARTE Journal, Twin Peaks and Eldorado passed on 2026-12-09).
-A TF1+ programme takes its `tf1:<channel>/<programme>` id (`replay:tf1:tf1/jt-20h`); a replay that asks for the
-TF1+ sign-in reports how many replays it listed and the prompt instead of failing (TF1's 20h and LCI Live read as
-DASH, Quotidien, Demain nous appartient, Appels d'urgence and FBI : Portés disparus listed and asked for the sign-in
-on 2026-12-09). `video:<stream>` resolves a movie or an episode by its stream (`video:tf1:tf1/love-actually-949`).
-A DASH manifest's Widevine scheme is matched in any case: TF1's writes it in capitals.
+A TF1+ programme takes its `tf1:<channel>/<programme>` id (`replay:tf1:lci/20h-rochebin`); a replay that asks for the
+TF1+ sign-in reports how many replays it listed and the prompt instead of failing, except for a `--canary` pick outside
+`SIGN_IN_PICKS` (TF1's 20h, LCI's 20h and LCI Live read as DASH, Quotidien, Demain nous appartient, Appels d'urgence and
+FBI : Portés disparus listed and asked for the sign-in on 2026-12-09). `video:<stream>` resolves a movie or an episode
+by its stream (`video:tf1:tf1/love-actually-949`). A DASH manifest's Widevine scheme is matched in any case: TF1's
+writes it in capitals.
 
 `dm-listing` runs `dmsites::listing` on an empty storage and fails unless every group (LCP, Public Sénat, L'Équipe,
 CNews, T18) lists a programme (LCP 24, Public Sénat 21, L'Équipe 17, CNews 30, T18 25 on 2026-12-09).
@@ -85,12 +86,14 @@ Checks one channel per kind of source instead: the first in the catalogue that p
 and skips M6+ and RMC BFM Play, where every channel needs one. It also plays the newest Journal 20h00 as
 `francetv-replay`, LCP's newest Questions au gouvernement as `francetv-partner-replay`, the whole replay listing as
 `francetv-replays`, an ARTE Journal as `arte-replay`, lists Les Grandes Gueules' RMC BFM Play videos as `rmc-replay` and
-Patron incognito's M6+ videos as `m6-replay` (both stop at the sign-in prompt), the M6+ channel pages as `m6-listing`, a
-Novo19 video as `novo19-replay`, the newest La Matinale of CNews as `dailymotion-replay`, a Chez Calvi of T18 as
-`t18-replay`, a TV5Monde Plus video as `tv5monde-replay`, TF1's newest 20h as `tf1-replay`, half an hour of France 2
-from two hours back as `catchup:france-2`, and runs the `dm-listing` check as `dailymotion-listing` and the `guide`
-check, so a renamed guide id opens an issue. The kinds are an exhaustive match, so a new source does not build until it
-gets a name there. Errors cut each address to its host and last path segment, since the rest can carry a session.
+Patron incognito's M6+ videos as `m6-replay` (both stop at the sign-in prompt, the only picks that may), the M6+ channel
+pages as `m6-listing`, a Novo19 video as `novo19-replay`, the newest La Matinale of CNews as `dailymotion-replay`, a
+Chez Calvi of T18 as `t18-replay`, a TV5Monde Plus video as `tv5monde-replay`, LCI's newest 20h as `tf1-replay`, half an
+hour of France 2 from two hours back as `catchup:france-2`, and runs the `dm-listing` check as `dailymotion-listing` and
+the `guide` check, so a renamed guide id opens an issue. The kinds are an exhaustive match, so a new source does not
+build until it gets a name there. Any other pick that meets a sign-in prompt fails: TF1's own 20h asked for one on
+2026-12-09, which is why the TF1+ replay pick is LCI's. Errors cut each address to its host and last path segment, since
+the rest can carry a session.
 
 `.github/workflows/canary.yml` runs it every morning (05:17 UTC) and on demand on the self-hosted runner
 `zemmourz0zz`, which is in France, where GitHub's hosted runners are not: the geo-blocked lives would fail there. Each failing

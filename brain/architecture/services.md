@@ -460,13 +460,17 @@ issued keeps working until it expires (seen: still 200 at mediainfo right after)
   `sourcesWithScales` list on `photos.tf1.fr`). A `Video` has `id` (uuid), `type` (`REPLAY`, `EXTRACT`, `BONUS`),
   `authEnabled`, `date`, `season`, `episode`, `program.slug`, `offers[].type` (`FREE`, `SVOD`, `TVOD`, `ONE_TIME`),
   `playingInfos.duration`, `remainingDays`, `decoration` (`label`, `description`, `image`). A replay page holds at most
-  100 videos a slider, its seasons in no date order; a film's page holds its single replay. A channel's page shows
+  100 videos a slider, its seasons in no date order; a film's page holds its single replay. A replay page sometimes
+  answers 404 once, then 200 (seen 2026-12-09). A channel's page shows
   about 40 to 100 of its own programmes among others'; `/programmes-tv` alone is a 97-programme selection, and the
   category pages (`/programmes-tv/films`, `telefilms`, `info`...) weigh 6 to 13 MB. The GraphQL the site calls
   (`/graphql/web?id=sha256:...`) only fetched the user's rights while the programmes page scrolled.
 - **Playback**: mediainfo as for the lives, with `format=dash&pver=5029000` (without `pver` the manifest answers 404;
-  `format=hls` is FairPlay). Without a token, the news replays (TF1's 20h, LCI's programmes) and trailers answer 200;
-  the others, `authEnabled` on tf1.fr, answer 403 "Permission insuffisante". A 200 has `drm` `"widevine"`,
+  `format=hls` is FairPlay). Without a token, LCI's programmes and trailers answer 200 and
+  TF1's news mostly does; the others, `authEnabled` on tf1.fr, answer 403 "Permission insuffisante". On 2026-12-09 the
+  newest 20h answered that 403 without a token once, then all seven listed 20h replays answered 200 hours later, as
+  did the 13h and Sept à huit; the newest free replay of 34 of 35 LCI programmes answered 200 (La grande immersion
+  403), Quotidien's 403. A 200 has `drm` `"widevine"`,
   `stream-id` `<uuid>_dash_drm_nomax`, `url` a DASH manifest on `vod-das.cdn-0.diff.tf1.fr/<JWT>/...ism/<id>.mpd`
   (Unified Streaming, Widevine and PlayReady PSSH in it, the scheme UUID in capitals), and `drms[]`: `widevine`
   `https://dgmw.prod.p.tf1.fr/acquire?e=<expiry>&id=<media id>&pla=86400&rn=1&si=<signature>&...&video_id=<uuid>`

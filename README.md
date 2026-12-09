@@ -18,9 +18,9 @@ lives. And M6+'s: the programmes of M6, W9, 6ter and Gulli as series and their f
 M6+ pairing as the lives. And Novo19's, from its own platform: its series and magazines as series, its films and
 documentaries as movies, some clear, most Widevine. And TV5Monde Plus's free catalogue: its programmes as series, its
 films and documentaries as movies, in Widevine. And TF1+'s, for TF1, TMC, TFX, TF1 Séries Films, LCI and Novo19: each
-channel's programmes as series, their films and TV films as movies, played as Widevine DASH; the news replays need no
-account, the others the same TF1+ sign-in as the lives. And the replays LCP, Public Sénat, L'Équipe, CNews and T18 put
-on Dailymotion, each channel's programmes as series.
+channel's programmes as series, their films and TV films as movies, played as Widevine DASH; LCI's replays and, most of
+the time, TF1's news need no account, the others the same TF1+ sign-in as the lives. And the replays LCP, Public Sénat,
+L'Équipe, CNews and T18 put on Dailymotion, each channel's programmes as series.
 
 **Status: 0.3.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
 whose Dailymotion live was off air, and Nouvelle-Calédonie La 1ère, refused from mainland France that evening after
