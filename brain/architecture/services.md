@@ -463,7 +463,7 @@ Chromium (no Widevine in it, so its player stops before asking for a stream).
   `formats`: `DASH`, `HLS`, `SMOOTHSTREAMING`, each a `mediaLocator` on
   `5eb46ec-az-westeurope-fsly.cdn.redbee.live/ouestfrance/novoplus/assets/<asset>/materials/<id>/vod-idx.ism/`
   (Unified Streaming, unsigned) and a `drm` map. A protected video's DASH has `com.widevine.alpha` (license URL, empty
-  `certificateUrl`) and `com.microsoft.playready`; its HLS has FairPlay and PlayReady only. A clear video has no `drm`
+  `certificateUrl`) and `com.microsoft.playready`; its HLS lists FairPlay, PlayReady and Widevine. A clear video has no `drm`
   on any format: fMP4 HLS, five variants up to 1080p 25 fps, one AAC 128k rendition. Also `playToken` (an hour),
   `ads.adMarkers` (a VMAP tag, client-side ads, not stitched), `productId` `anonymous_product_565BFFb`. Without a
   header 400; a bad session 401 `INVALID_SESSION_TOKEN`; an unknown asset 404 `UNKNOWN_ASSET`. All 172 movies of the

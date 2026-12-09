@@ -48,8 +48,10 @@ asks once more with a new one.
   carries a play token (`ls_session`) valid an hour.
 
 `novo19::license` posts the CDM's message as is (`application/octet-stream`) to that URL, only if it is Red Bee's
-Widevine license URL for this business unit, and returns the answer's body. A 400 or 401 (a refused play token) gets a
-fresh entitlement and one more try. Any other refusal is an error carrying Red Bee's `message`.
+Widevine license URL for this business unit, and returns the answer's body. A 400, 401 or 403 (a refused play token: the
+token lives an hour) gets a fresh entitlement and one more try, unless the message says the challenge itself could not
+be read (`SIGNED_MESSAGE_PARSE_ERROR`); a video that comes back clear is an error asking to play it again. Any other
+refusal is an error carrying Red Bee's `message`.
 
 ## What plays
 
@@ -60,7 +62,7 @@ fresh entitlement and one more try. Any other refusal is an error carrying Red B
 - **The license server** answers a bogus challenge with 403 `SIGNED_MESSAGE_PARSE_ERROR`, a service certificate request
   with 200 (702 bytes), a forged play token with 400 "Invalid play token".
 - **Not verified**: a Widevine video actually playing, which needs Nightglass with a CDM; what the license server says
-  to an expired play token (assumed a 400 or 401 like a forged one); access from outside France.
+  to an expired play token (a forged one gets 400; 401 and 403 are retried too); access from outside France.
 
 ## Sources
 
