@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-09
+
 ### Added
 
 - A Nightglass source of 93 French live channels, no settings, added from its preset: France Télévisions
