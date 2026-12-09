@@ -314,6 +314,14 @@ segments.
 `SmartTV`) and disconnects one. After that, its refresh token answers 401 as above; an access token it already
 issued keeps working until it expires (seen: still 200 at mediainfo right after).
 
+**Live windows** (observed 2026-12-05 on every France TV live of the catalog): France 2, 3, 4, 5 and franceinfo
+(`simulcast-b`), LCP, Arte, TV5Monde, Mieux and France 24 (`simulcast-frmedias`) list 1875 segments of 7.68 s, the
+last 4 hours, one `PROGRAM-DATE-TIME` at the head, no discontinuity. France TV Sport (`live-sport-p`) and INA
+(`live-ssai-p`) keep 4 hours with ad splices (`EXT-X-DISCONTINUITY`). The 25 France 3 editions
+(`simulcast-fr3regions-p`) and the france.tv channels (`live-thema`, `live-series`, `live-lmdm`) keep about a minute.
+Asking for a time range with `vbegin`/`vend`, `t` or `start`/`end` (Unix seconds or ISO times) changed nothing, and
+an unknown query parameter on the master or a variant is ignored.
+
 ## xmltvfr.fr
 
 Observed 2026-12-05. `https://xmltvfr.fr/xmltv.php` lists three guides, each as `.xml`, `.xml.gz`, `.zip` and `.xz`:

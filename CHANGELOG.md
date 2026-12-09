@@ -8,6 +8,8 @@
   franceinfo pages as series, each broadcast an episode with its date, duration and expiry; their standalone films
   and documentaries as movies. Resolved at play time like the lives.
 - A programme guide for 82 channels, from xmltvfr.fr's nightly XMLTV of the channels receivable in France.
+- Catch-up on France 2, 3, 4, 5, franceinfo, LCP, Arte, TV5Monde, Mieux and France 24: "Replay" and "Watch from the
+  start" on their programmes of the last 4 hours.
 
 ## [0.1.0] - 2026-12-09
 

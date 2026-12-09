@@ -54,6 +54,8 @@ pub struct Channel {
     pub logo: Option<String>,
     pub epg_id: Option<String>,
     pub stream: String,
+    /// Seconds of past programmes `catchup-url` can play.
+    pub catchup_window: Option<u32>,
     pub protected: bool,
 }
 

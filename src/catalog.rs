@@ -508,6 +508,7 @@ pub fn load() -> Catalog {
             logo: e.logo.map(Into::into),
             epg_id: epg_id(e.id).map(Into::into),
             stream: link(e.id),
+            catchup_window: crate::catchup::CHANNELS.contains(&e.id).then_some(crate::catchup::WINDOW),
             protected: e.source.protected(),
         })
         .collect();

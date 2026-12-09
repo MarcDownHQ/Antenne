@@ -25,9 +25,38 @@ The signed master carries two tokens: one in its path, valid 6 hours, and the `h
 master itself is refused once the query has expired, but the variants and segments it names keep playing on the path
 token. So a playback lasts hours, while a signed master is only reused for 5 minutes, half its 10.
 
+## Catch-up
+
+Ten lives keep the last 4 hours in their playlists, with one `PROGRAM-DATE-TIME` at the head, 7.68 s segments and no
+splice: France 2, 3, 4 and 5, franceinfo, LCP, Arte, TV5Monde, Mieux and France 24 (`catchup::CHANNELS`, observed on
+2026-12-05). Their catalog entries carry `catchup-window: 14400`, so Nightglass offers "Replay" and "Watch from the
+start" on their past programmes in the guide. The France 3 editions and the france.tv channels keep about a minute;
+France TV Sport and INA keep 4 hours but splice in ads (`EXT-X-DISCONTINUITY`), which would shift the clock, so they
+are left out. France TV honours no time-range parameter.
+
+`catchup-url` refuses a channel not in the list, a programme not started yet, and one that started more than 4
+hours ago. Otherwise it resolves the live as usual and returns its signed master with
+`antenne_window=<start>-<end>` appended (the service ignores it), through a relay with the filter on:
+
+1. `filter` on the master makes every playlist it names (variants, audio, subtitles) absolute and marked, since the
+   relay resolves relative ones against an address whose query it keeps only for the master.
+2. `filter` on a marked media playlist keeps the segments overlapping the window, renumbers the media sequence, dates
+   the first kept segment, and, once the programme has ended and the playlist reaches its end, closes it as a VOD
+   (`PLAYLIST-TYPE:VOD`, `ENDLIST`). A programme still on gets `EXT-X-START:TIME-OFFSET=0` and stays open, growing as
+   the relay asks again.
+3. Segments and anything unmarked pass through untouched.
+
+The subtitle playlists (WebVTT) carry the same `PROGRAM-DATE-TIME` head and 7.68 s grid as the video and audio
+(observed 2026-12-09), so they are cut to the same window.
+
+The cut is as good as the guide's times: a programme starting late in the guide's eyes starts late here too.
+
 ## Sources
 
 - [src/francetv.rs](../../src/francetv.rs)
+- [src/catchup.rs](../../src/catchup.rs)
+- [tests/fixtures/ftv-live-master-france-2.m3u8](../../tests/fixtures/ftv-live-master-france-2.m3u8)
+- [tests/fixtures/ftv-live-variant-france-2.m3u8](../../tests/fixtures/ftv-live-variant-france-2.m3u8)
 - [tests/fixtures/ftv-k7-france-2.json](../../tests/fixtures/ftv-k7-france-2.json)
 - [tests/fixtures/ftv-k7-geo-refused.json](../../tests/fixtures/ftv-k7-geo-refused.json)
 - [tests/fixtures/ftv-hdfauth.json](../../tests/fixtures/ftv-hdfauth.json)

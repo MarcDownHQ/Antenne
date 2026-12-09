@@ -3,8 +3,9 @@
 //! rendition. With the clients the Nightglass host uses: reqwest, or wreq with a browser's handshake when asked.
 //! `replay:<programme>` plays the newest broadcast of a France TV programme instead of a channel.
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
-//! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, one replay and
-//! the guide.
+//! `catchup:<channel>` plays the half hour that started two hours ago on a France TV live instead.
+//! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, one replay,
+//! one catch-up and the guide.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -142,10 +143,22 @@ fn check(client: &Client, storage: &Memory, playback: &Playback) -> Result<Strin
     let mut report = format!("{variants} variants, {} audio renditions, codecs list audio: {muxed}", audio.len());
     let playlist = |uri: &str, what: &str| -> Result<usize, String> {
         let url = base.join(uri).map_err(|e| e.to_string())?;
-        let (r, _) = get(url.as_str())?;
-        let t = String::from_utf8_lossy(&r.body).into_owned();
-        if !r.ok() || !t.starts_with("#EXTM3U") {
-            return Err(format!("{what} playlist answered {}", r.status));
+        let (r, at) = get(url.as_str())?;
+        let status = r.status;
+        let mut body = r.body;
+        if playback.relay.as_ref().is_some_and(|r| r.filter) {
+            body = provider::filter(storage, &Vec::new(), &at, Media { content_type: None, body }).body;
+        }
+        let t = String::from_utf8_lossy(&body).into_owned();
+        if !(200..300).contains(&status) || !t.starts_with("#EXTM3U") {
+            return Err(format!("{what} playlist answered {status}"));
+        }
+        if t.contains("#EXT-X-ENDLIST") {
+            let first = uris(&t).first().map(|u| url.join(u)).transpose().map_err(|e| e.to_string())?;
+            let answered = first.map(|u| get(u.as_str())).transpose()?.map_or(0, |(segment, _)| segment.status);
+            if !(200..300).contains(&answered) {
+                return Err(format!("{what}'s first segment answered {answered}"));
+            }
         }
         Ok(uris(&t).len())
     };
@@ -218,6 +231,7 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     }
     picks.push(("francetv-replay", Some("replay:france-2_journal-20h00")));
     picks.push(("guide", Some("guide")));
+    picks.push(("catchup", Some("catchup:france-2")));
     picks
 }
 
@@ -264,6 +278,11 @@ fn redact(error: &str) -> String {
 fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
     if id == "guide" {
         return guide(client);
+    }
+    if let Some(channel) = id.strip_prefix("catchup:") {
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs().cast_signed());
+        let playback = provider::catchup_url(client, storage, channel, now - 7200, now - 5400).map_err(|e| format!("{e:?}"))?;
+        return check(client, storage, &playback);
     }
     let playback = match id.strip_prefix("replay:") {
         Some(programme) => provider::episodes(client, programme).and_then(|episodes| {
@@ -330,5 +349,6 @@ mod tests {
         assert!(picks.contains(&("m6plus", None)));
         assert!(picks.contains(&("francetv-replay", Some("replay:france-2_journal-20h00"))));
         assert!(picks.contains(&("guide", Some("guide"))));
+        assert!(picks.contains(&("catchup", Some("catchup:france-2"))));
     }
 }
