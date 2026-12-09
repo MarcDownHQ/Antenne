@@ -1,0 +1,382 @@
+{
+  "code": "RC-027966",
+  "type": "collection",
+  "zones": [
+    {
+      "id": "120e5e3e-3258-4549-9bf1-dd75f898587c_RC-027966",
+      "code": "collection_content_RC-027966",
+      "title": "Beforeigners",
+      "slug": null,
+      "description": null,
+      "displayOptions": {
+        "template": "single-collectionContent",
+        "theme": null,
+        "showZoneTitle": true,
+        "showItemTitle": true,
+        "icon": null
+      },
+      "link": null,
+      "authenticatedContent": null,
+      "groupedZonesName": null,
+      "content": {
+        "data": [
+          {
+            "deeplink": "arte://collection/RC-027966",
+            "id": "RC-027966",
+            "kind": {
+              "code": "TV_SERIES",
+              "isCollection": true,
+              "label": null
+            },
+            "mainImage": {
+              "caption": "Beforeigners",
+              "url": "https://api-cdn.arte.tv/img/v2/image/JGCaCCn39SzCfC7VkkbFXW/__SIZE__"
+            },
+            "graphicalTitle": {
+              "caption": null,
+              "url": "https://api-cdn.arte.tv/img/v2/image/JGCaCCn39SzCfC7VkkbFXW/__SIZE__?imageType=graphical_title"
+            },
+            "shortDescription": "Dans un futur proche, des réfugiés qui ont franchi les frontières du temps affluent dans le monde entier. À Oslo, en enquêtant sur le meurtre d’une de ces \"passétrangères\", un policier dépressif et une jeune recrue, ex-guerrière viking, vont découvrir une vaste conspiration. Entre Nordic Noir et satire SF, l'intégrale d'une ingénieuse dystopie à suspense.",
+            "stickers": [
+              {
+                "code": "COLLECTION",
+                "label": "COLLECTION"
+              }
+            ],
+            "subtitle": null,
+            "title": "Beforeigners",
+            "trackingPixel": "https://www.arte.tv/ct/?em=RC-027966&language=fr&teaserid=RC-027966&teasertitle=Beforeigners",
+            "type": "collection",
+            "abVersion": "A",
+            "description": "Dans un futur proche, des réfugiés qui ont franchi les frontières du temps affluent dans le monde entier. À Oslo, en enquêtant sur le meurtre d’une de ces \"passétrangères\", un policier dépressif et une jeune recrue, ex-guerrière viking, vont découvrir une vaste conspiration. Entre Nordic Noir et satire SF, l'intégrale d'une ingénieuse dystopie à suspense.",
+            "video": null,
+            "partners": null,
+            "trailer": {
+              "id": "RC-027966",
+              "config": "https://api.arte.tv/api/player/v2/trailer/fr/RC-027966"
+            },
+            "url": "https://www.arte.tv/fr/videos/RC-027966/beforeigners/",
+            "livestreamRights": true,
+            "availability": {
+              "end": "2027-10-29T21:59:00Z",
+              "label": "Disponible du 20/11/2026 au 29/10/2027",
+              "start": "2026-11-20T04:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-11-20T04:00:00Z",
+              "hasVideoStreams": null,
+              "remainingDays": 325
+            },
+            "offlineAvailability": false,
+            "player": {
+              "id": "RC-027966",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/RC-027966",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/RC-027966",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            }
+          }
+        ],
+        "pagination": null
+      }
+    },
+    {
+      "id": "325f0f18-9e6a-4450-b8a7-c1a94abac4ed_RC-027966",
+      "code": "collection_videos_RC-027966",
+      "title": "Toutes les vidéos",
+      "slug": null,
+      "description": null,
+      "displayOptions": {
+        "template": "horizontal-landscapeBig",
+        "theme": null,
+        "showZoneTitle": true,
+        "showItemTitle": true,
+        "icon": null
+      },
+      "link": null,
+      "authenticatedContent": null,
+      "groupedZonesName": null,
+      "content": {
+        "data": [],
+        "pagination": null
+      }
+    },
+    {
+      "id": "0f9b29d9-7435-4954-b8ca-adb51c04860b_RC-027966_RC-027968",
+      "code": "collection_subcollection_RC-027966_RC-027968",
+      "title": "Beforeigners - Saison 2",
+      "slug": "beforeigners-saison-2",
+      "description": "Alfhildr et Lars sont confrontés à une hypothèse glaçante : Jack l'Éventreur aurait-il transmigré à Oslo ?",
+      "displayOptions": {
+        "template": "horizontal-landscape",
+        "theme": null,
+        "showZoneTitle": true,
+        "showItemTitle": true,
+        "icon": null
+      },
+      "link": null,
+      "authenticatedContent": null,
+      "groupedZonesName": null,
+      "content": {
+        "data": [
+          {
+            "deeplink": "arte://program/129848-007-A",
+            "id": "129848-007-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": "\"Beforeigners\", série de Jean Lien, saison 2, épisode 1",
+              "url": "https://api-cdn.arte.tv/img/v2/image/n9WLP5MEru7W2uDsTeaZH9/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "À Oslo, dans un futur proche, affluent des réfugiés qui ont franchi les frontières du temps. Derrière le meurtre d’une jeune femme, l'enquête d'un policier dépressif et d'une ex-guerrière viking va révéler un vaste complot. Ce premier épisode de la saison 2 confronte Alfhildr et Lars à une hypothèse glaçante : Jack l'Éventreur aurait-il transmigré à Oslo ?",
+            "stickers": [
+              {
+                "code": "FULL_VIDEO",
+                "label": "Voir le programme"
+              },
+              {
+                "code": "PLAYABLE",
+                "label": "PLAYABLE"
+              }
+            ],
+            "subtitle": null,
+            "title": "Beforeigners - Saison 2 (1/6)",
+            "trackingPixel": "https://www.arte.tv/ct/?em=129848-007-A&language=fr&teaserid=129848-007-A_fr&teasertitle=Beforeigners%20-%20Saison%202%20%281%2F6%29",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 12,
+            "audioVersions": [],
+            "availability": {
+              "end": "2027-10-29T21:59:00Z",
+              "label": "Disponible du 20/11/2026 au 29/10/2027",
+              "start": "2026-11-20T04:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-11-20T04:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 325
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 2834,
+            "durationLabel": "48 min",
+            "geoblocking": {
+              "code": "EUR_DE_FR",
+              "exclusion": [],
+              "inclusion": [
+                "AD",
+                "IT",
+                "PL",
+                "ES"
+              ]
+            },
+            "genre": {
+              "id": 3,
+              "deeplink": "arte://emac/SER",
+              "label": "Séries et fictions",
+              "genreName": "Séries et fictions",
+              "itemLabel": "Série",
+              "url": "https://www.arte.tv/fr/videos/series-et-fictions/"
+            },
+            "programId": "129848-007-A",
+            "teaserText": "Alfhildr et Lars sont confrontés à une hypothèse glaçante : Jack l'Éventreur aurait-il transmigré à Oslo ?",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/129848-007-A/beforeigners-saison-2-1-6/",
+            "player": {
+              "id": "129848-007-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/129848-007-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/129848-007-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": {
+              "season": 2,
+              "episode": 1,
+              "absoluteEpisode": 7,
+              "totalEpisodes": 6
+            }
+          },
+          {
+            "deeplink": "arte://program/129848-008-A",
+            "id": "129848-008-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": "\"Beforeigners\", série de Jean Lien, saison 2, épisode 2",
+              "url": "https://api-cdn.arte.tv/img/v2/image/yS7iD6VPn4vKEhQU2cahKR/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "À Oslo, dans un futur proche, affluent des réfugiés qui ont franchi les frontières du temps. Derrière le meurtre d’une jeune femme, l'enquête d'un policier dépressif et d'une ex-guerrière viking va révéler un vaste complot. Deuxième épisode : après la réception d'une lettre macabre, Lars découvre que de soi-disant envoyés de Scotland Yard ont menti sur leur identité.",
+            "stickers": [
+              {
+                "code": "FULL_VIDEO",
+                "label": "Voir le programme"
+              },
+              {
+                "code": "PLAYABLE",
+                "label": "PLAYABLE"
+              }
+            ],
+            "subtitle": null,
+            "title": "Beforeigners - Saison 2 (2/6)",
+            "trackingPixel": "https://www.arte.tv/ct/?em=129848-008-A&language=fr&teaserid=129848-008-A_fr&teasertitle=Beforeigners%20-%20Saison%202%20%282%2F6%29",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 12,
+            "audioVersions": [],
+            "availability": {
+              "end": "2027-10-29T21:59:00Z",
+              "label": "Disponible du 20/11/2026 au 29/10/2027",
+              "start": "2026-11-20T04:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-11-20T04:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 325
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 2672,
+            "durationLabel": "45 min",
+            "geoblocking": {
+              "code": "EUR_DE_FR",
+              "exclusion": [],
+              "inclusion": [
+                "AD",
+                "IT",
+                "PL",
+                "ES"
+              ]
+            },
+            "genre": {
+              "id": 3,
+              "deeplink": "arte://emac/SER",
+              "label": "Séries et fictions",
+              "genreName": "Séries et fictions",
+              "itemLabel": "Série",
+              "url": "https://www.arte.tv/fr/videos/series-et-fictions/"
+            },
+            "programId": "129848-008-A",
+            "teaserText": "Après la réception d'une lettre macabre, Lars découvre que la police d'Oslo a été bernée par des usurpateurs.",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/129848-008-A/beforeigners-saison-2-2-6/",
+            "player": {
+              "id": "129848-008-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/129848-008-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/129848-008-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": {
+              "season": null,
+              "episode": 8,
+              "absoluteEpisode": 14,
+              "totalEpisodes": 6
+            }
+          },
+          {
+            "deeplink": "arte://program/129848-009-A",
+            "id": "129848-009-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": "\"Beforeigners\", série de Jean Lien, saison 2, épisode 3",
+              "url": "https://api-cdn.arte.tv/img/v2/image/SytjTVreQZGe4Leb2uszwk/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "À Oslo, dans un futur proche, affluent des réfugiés qui ont franchi les frontières du temps. Derrière le meurtre d’une jeune femme, l'enquête d'un policier dépressif et d'une ex-guerrière viking va révéler un vaste complot. Troisième épisode : la chasse aux usurpateurs conduit Alfhildr et Lars à Londres, où ils en apprennent davantage sur les réseaux néo-luddites.",
+            "stickers": [
+              {
+                "code": "FULL_VIDEO",
+                "label": "Voir le programme"
+              },
+              {
+                "code": "PLAYABLE",
+                "label": "PLAYABLE"
+              }
+            ],
+            "subtitle": null,
+            "title": "Beforeigners - Saison 2 (3/6)",
+            "trackingPixel": "https://www.arte.tv/ct/?em=129848-009-A&language=fr&teaserid=129848-009-A_fr&teasertitle=Beforeigners%20-%20Saison%202%20%283%2F6%29",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 12,
+            "audioVersions": [],
+            "availability": {
+              "end": "2027-10-29T21:59:00Z",
+              "label": "Disponible du 20/11/2026 au 29/10/2027",
+              "start": "2026-11-20T04:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-11-20T04:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 325
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 2734,
+            "durationLabel": "46 min",
+            "geoblocking": {
+              "code": "EUR_DE_FR",
+              "exclusion": [],
+              "inclusion": [
+                "AD",
+                "IT",
+                "PL",
+                "ES"
+              ]
+            },
+            "genre": {
+              "id": 3,
+              "deeplink": "arte://emac/SER",
+              "label": "Séries et fictions",
+              "genreName": "Séries et fictions",
+              "itemLabel": "Série",
+              "url": "https://www.arte.tv/fr/videos/series-et-fictions/"
+            },
+            "programId": "129848-009-A",
+            "teaserText": "L'enquête conduit Alfhildr et Lars à Londres, où ils en apprennent davantage sur les réseaux néo-luddites.",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/129848-009-A/beforeigners-saison-2-3-6/",
+            "player": {
+              "id": "129848-009-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/129848-009-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/129848-009-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": {
+              "season": null,
+              "episode": 9,
+              "absoluteEpisode": 15,
+              "totalEpisodes": 6
+            }
+          }
+        ],
+        "pagination": {
+          "links": {
+            "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-027966&page=1&pageId=collection&subCollectionId=RC-027968&type=collection",
+            "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-027966&page=1&pageId=collection&subCollectionId=RC-027968&type=collection",
+            "next": null
+          },
+          "page": 1,
+          "pages": 1,
+          "totalCount": 6,
+          "maxPages": 10
+        }
+      }
+    }
+  ]
+}

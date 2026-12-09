@@ -88,20 +88,28 @@ fn fetch(http: &impl Http) -> (Vec<Value>, bool) {
     (found, complete)
 }
 
-/// The videos of a series or magazine: each season in its order, then the videos outside any season. Clips and
-/// trailers are left out.
+/// The videos of a series or magazine. A series lists its seasons in their order, each numbered by position, then
+/// the videos outside any season; a magazine lists its videos then those of its subcollections, without season.
+/// Clips and trailers are left out.
 pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     let id =
         series.strip_prefix(PREFIX).filter(|id| is_id(id)).ok_or_else(|| Error::BadResponse(format!("not an arte.tv series: {series}")))?;
     let page = http.json(&request(&format!("{EMAC}collections/{}", encode(id))))?;
     let page = if page["value"].is_object() { &page["value"] } else { &page };
     let zones: Vec<&Value> = page["zones"].as_array().into_iter().flatten().collect();
-    let seasons: Vec<&Value> =
-        zones.iter().copied().filter(|z| z["code"].as_str().is_some_and(|c| c.starts_with("collection_subcollection_"))).collect();
-    let loose = zones.iter().copied().filter(|z| z["code"].as_str().is_some_and(|c| c.starts_with("collection_videos_")));
+    let coded = |prefix: &str| -> Vec<&Value> {
+        zones.iter().copied().filter(|z| z["code"].as_str().is_some_and(|c| c.starts_with(prefix))).collect()
+    };
+    let is_series = coded("collection_content_").first().is_some_and(|z| z["content"]["data"][0]["kind"]["code"] == "TV_SERIES");
+    let (subcollections, loose) = (coded("collection_subcollection_"), coded("collection_videos_"));
+    let ordered: Vec<(&Value, bool)> = if is_series {
+        subcollections.into_iter().map(|z| (z, true)).chain(loose.into_iter().map(|z| (z, false))).collect()
+    } else {
+        loose.into_iter().chain(subcollections).map(|z| (z, false)).collect()
+    };
     let mut episodes: Vec<Episode> = Vec::new();
     let mut numbered = 0;
-    for (zone, in_season) in seasons.into_iter().map(|z| (z, true)).chain(loose.map(|z| (z, false))) {
+    for (zone, in_season) in ordered {
         let season = in_season.then_some(numbered + 1);
         let before = episodes.len();
         for item in zone_items(http, zone) {
@@ -109,11 +117,12 @@ pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
             if item["kind"]["code"] != "SHOW" || episodes.iter().any(|e| e.stream == format!("{PREFIX}{id}")) {
                 continue;
             }
+            let position = i64::try_from(episodes.len() - before + 1).ok();
             episodes.push(Episode {
                 id: id.into(),
                 title: title(&item),
                 season,
-                number: season.and(item["episodeInfo"]["episode"].as_i64()),
+                number: season.and(position),
                 stream: format!("{PREFIX}{id}"),
                 plot: item["shortDescription"].as_str().map(str::to_string),
                 aired: date(&item["availability"]["start"]),
@@ -132,9 +141,13 @@ pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     Ok(episodes)
 }
 
-/// The items of a zone, following its next pages on arte.tv's own API, ten pages at most.
+/// The items of a zone, following its next pages on arte.tv's own API, ten pages at most, when its first page has a
+/// video.
 fn zone_items(http: &impl Http, zone: &Value) -> Vec<Value> {
     let mut items: Vec<Value> = zone["content"]["data"].as_array().cloned().unwrap_or_default();
+    if !items.iter().any(|i| i["kind"]["code"] == "SHOW") {
+        return items;
+    }
     let mut next = zone["content"]["pagination"]["links"]["next"].as_str().map(str::to_string);
     for _ in 1..MAX_PAGES {
         let Some(url) = next.take().filter(|u| u.starts_with(EMAC)) else { break };
@@ -259,7 +272,7 @@ mod tests {
         let seasons: Vec<(Option<i64>, Option<i64>, &str)> = episodes.iter().map(|e| (e.season, e.number, e.id.as_str())).collect();
         assert_eq!(seasons.len(), 8);
         assert_eq!(seasons[0], (Some(1), Some(1), "044639-001-A"));
-        assert_eq!(seasons[4], (Some(2), Some(21), "044639-029-A"));
+        assert_eq!(seasons[4], (Some(2), Some(3), "044639-029-A"));
         assert_eq!(seasons[6], (Some(3), Some(1), "126177-001-A"));
         assert_eq!(episodes[0].stream, "arte:044639-001-A");
         assert!(episodes[0].thumbnail.is_some() && episodes[0].duration.is_some() && episodes[0].aired.is_some());
@@ -272,6 +285,32 @@ mod tests {
         let ids: Vec<(&str, Option<i64>)> = episodes.iter().map(|e| (e.id.as_str(), e.season)).collect();
         assert_eq!(ids, [("129042-244-A", None), ("129042-245-A", None)]);
         assert!(episodes[0].title.starts_with("ARTE Journal - 07/12/2026 - "));
+        assert_eq!(http.urls(), [format!("{EMAC}collections/RC-014085")]);
+    }
+
+    #[test]
+    fn a_magazine_lists_its_subcollections_after_its_videos_without_season() {
+        let http = FakeHttp::new().on(&format!("{EMAC}collections/RC-014095"), 200, &fixture("arte-collection-RC-014095.json"));
+        let episodes = episodes(&http, "arte:RC-014095").unwrap();
+        let ids: Vec<(&str, Option<i64>, Option<i64>)> = episodes.iter().map(|e| (e.id.as_str(), e.season, e.number)).collect();
+        assert_eq!(
+            ids,
+            [
+                ("130432-075-A", None, None),
+                ("130432-076-A", None, None),
+                ("130432-064-A", None, None),
+                ("130432-067-A", None, None),
+                ("130432-070-A", None, None)
+            ]
+        );
+    }
+
+    #[test]
+    fn a_season_numbers_its_episodes_by_position() {
+        let http = FakeHttp::new().on(&format!("{EMAC}collections/RC-027966"), 200, &fixture("arte-collection-RC-027966.json"));
+        let numbers: Vec<(Option<i64>, Option<i64>)> =
+            episodes(&http, "arte:RC-027966").unwrap().iter().map(|e| (e.season, e.number)).collect();
+        assert_eq!(numbers, [(Some(1), Some(1)), (Some(1), Some(2)), (Some(1), Some(3))]);
     }
 
     #[test]
