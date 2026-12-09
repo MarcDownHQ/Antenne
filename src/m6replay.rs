@@ -78,11 +78,11 @@ fn fetch(http: &impl Http, storage: &impl Storage, now: u64) -> (Vec<Value>, boo
                 let (Some("program"), Some(id)) = (target["type"].as_str(), target["id"].as_str()) else { continue };
                 let name = item["title"].as_str().map(str::trim).unwrap_or_default();
                 let Some(group) = channel(item) else { continue };
-                if name.is_empty() || found.iter().any(|f| f["id"] == id) {
+                if name.is_empty() || program_id(&format!("{PREFIX}{id}")).is_none() || found.iter().any(|f| f["id"] == id) {
                     continue;
                 }
                 let details = item["extraDetails"].as_str().unwrap_or_default();
-                let movie = details.split(" | ").any(|d| d.starts_with("Film") || d == "Téléfilm");
+                let movie = details.split(" | ").any(|d| d.starts_with("Film") || d == "Téléfilm") && !in_parts(http, id);
                 found.push(json!({
                     "kind": if movie { "movie" } else { "series" }, "id": id, "name": name, "group": group,
                     "poster": item["image"]["id"].as_str().map(image),
@@ -94,6 +94,13 @@ fn fetch(http: &impl Http, storage: &impl Storage, now: u64) -> (Vec<Value>, boo
         }
     }
     (found, complete)
+}
+
+/// Whether a film comes as several free videos (`Partie 1`, `Partie 2`), which makes it a series.
+fn in_parts(http: &impl Http, program: &str) -> bool {
+    let url = format!("{MIDDLEWARE}programs/{program}/videos?csa=6&limit=2&offset=0");
+    http.json(&middleware(&url))
+        .is_ok_and(|v| v.as_array().is_some_and(|a| a.iter().filter(|v| v["type"] == "vi" && is_free(v)).count() > 1))
 }
 
 fn channel(item: &Value) -> Option<&'static str> {
@@ -178,11 +185,11 @@ pub fn resolve(http: &impl Http, storage: &impl Storage, stream: &str, now: u64)
             .ok_or_else(|| Error::BadResponse(format!("M6+ has no free video of {stream}")))?,
         (None, None) => return Err(Error::BadResponse(format!("not an M6+ video: {stream}"))),
     };
-    let session = m6plus::session(http, storage, now)?;
     let answer = http.json(&middleware(&format!("{MIDDLEWARE}videos/{}?csa=6&with=clips", encode(&video))))?;
     if !is_free(&answer) {
         return Err(Error::BadResponse(format!("{} needs an M6+ subscription", answer["title"].as_str().unwrap_or(&video))));
     }
+    let session = m6plus::session(http, storage, now)?;
     let assets: Vec<&Value> = answer["clips"]
         .as_array()
         .into_iter()
@@ -274,13 +281,23 @@ mod tests {
     }
 
     #[test]
+    fn a_film_in_parts_is_a_series() {
+        let parts =
+            r#"[{"id": "clip_13205425", "type": "vi", "title": "Partie 2"}, {"id": "clip_13205424", "type": "vi", "title": "Partie 1"}]"#;
+        let http = m6_pages_only().on(&format!("{MIDDLEWARE}programs/28630/videos?csa=6&limit=2&offset=0"), 200, parts);
+        let (series, movies) = listing(&http, &FakeStorage::new().with(DEVICE, "d1"), NOW);
+        assert!(series.iter().any(|s| s.id == "m6:28630"));
+        assert!(!movies.iter().any(|m| m.id == "m6:28630"));
+    }
+
+    #[test]
     fn a_complete_listing_is_kept_six_hours_and_needs_no_call_after() {
         let storage = FakeStorage::new().with(DEVICE, "d1");
         let last = fixture("m6-layout-m6replay-4.json");
         let http = PAGES.iter().fold(FakeHttp::new().on(JWT, 200, r#"{"token":"anon"}"#), |http, p| http.on(&layout(p, 1), 200, &last));
         let (series, movies) = listing(&http, &storage, NOW);
         assert_eq!((series.len(), movies.len()), (0, 3));
-        assert_eq!(http.urls().len(), 1 + PAGES.len());
+        assert_eq!(http.urls().len(), 1 + PAGES.len() + 3);
         assert_eq!(storage.value(LISTING_KEY).unwrap().1, Some(LISTING_FOR));
         assert_eq!(listing(&FakeHttp::new(), &storage, NOW).1.len(), 3);
     }
@@ -369,7 +386,7 @@ mod tests {
 
     #[test]
     fn an_unpaired_play_asks_for_the_pairing_code_of_the_lives() {
-        let http = FakeHttp::new().on(START, 200, r#"{"token":"ABCDE"}"#);
+        let http = FakeHttp::new().on(START, 200, r#"{"token":"ABCDE"}"#).on(CLIP, 200, r#"{"title": "Patron", "clips": []}"#);
         let storage = FakeStorage::new().with(DEVICE, "d1");
         let Err(Error::ActionRequired(prompt)) = resolve(&http, &storage, "m6:clip_13198583", NOW) else { panic!("a prompt") };
         assert_eq!((prompt.url.as_deref(), prompt.code.as_deref()), (Some(m6plus::PAIRING_URL), Some("ABCDE")));
