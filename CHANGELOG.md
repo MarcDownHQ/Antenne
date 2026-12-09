@@ -20,6 +20,10 @@
 - Replays of LCP, Public Sénat, L'Équipe, CNews and T18, one group per channel: each channel's programmes as series
   (L'Équipe's by sport too) with their recent broadcasts, and T18's films as movies, from the channels' Dailymotion
   accounts and t18.fr. Clear HLS up to 1080p with French subtitles, no account.
+- TV5Monde Plus replays, TV5Monde's free catalogue as published for France: its programmes as series with their
+  seasons and episodes (documentaries, fiction, kids, 64' and the partner channels' journals), its films and
+  documentaries as movies. Widevine DASH with an anonymous session, no account. Some France TV programmes it lists
+  are blocked in France and say so. France 24's own site plays everything from YouTube and is not a source.
 
 ### Fixed
 

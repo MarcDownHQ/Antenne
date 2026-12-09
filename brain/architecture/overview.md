@@ -16,7 +16,7 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | --- | --- |
 | `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Movie`, `Series`, `Episode`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
 | `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent, random bytes, hex and v4 UUIDs |
-| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play, M6+, Novo19 and Dailymotion replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
+| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus and Dailymotion replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
 | `catalog` | The compiled-in channel table, its `Source` for each channel, the guide address and the guide id of each channel it covers |
 | `dailymotion` | Metadata, master checks, retries, the ladder memory, a video on demand's master |
 | `hls` | Master parsing: the one-encoder filter, the tallest variant |
@@ -25,6 +25,7 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | `dmsites` | The replays of LCP, Public Sénat, L'Équipe, CNews (Dailymotion accounts) and T18 (t18.fr's pages), a programme's videos, a T18 page's private video |
 | `novo19` | The Novo19 replay listing, a series' videos by season, a video's clear HLS or Widevine DASH, its license relay |
 | `rmcreplay` | The RMC BFM Play replay listing, a programme's videos, a video played through `rmc` |
+| `tv5monde` | The TV5Monde Plus replay listing, a programme's episodes by season, a video's Widevine DASH and its license relay |
 | `replays` | The France TV replay listing (curated, then every france.tv page), a programme's broadcasts, the video ids accepted back |
 | `catchup` | The channels with catch-up, the window mark, cutting a live playlist to a programme |
 | `bfm` | The BFM live pages |
@@ -69,6 +70,8 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 | `novo19:listing` | The trimmed Novo19 listing of its catalogue rails | 6 h (10 min when partial), on disk | Twelve requests |
 | `novo19:session` | Red Bee Media's anonymous session token | 1 day, on disk | Every video needs one; it lasts 30 days |
 | `dmsites:listing` | The trimmed listing of the five channels' programmes | 6 h (10 min when partial), on disk | About 20 requests to rebuild |
+| `tv5:listing` | The trimmed TV5Monde Plus listing for France | 6 h (10 min when partial), on disk | 14 pages, 10.8 MB |
+| `tv5:session` | TV5Monde Plus's anonymous Red Bee session token | 7 days (valid 30), on disk | One call |
 | `ftv:country` | The country France TV sees | 6 h, memory | k7 wants it on every call |
 | `bfm:<path>` | The master named by a BFM page | 1 day, on disk | The masters are static; the pages are heavy |
 | `m6:device` | The device id Antenne registers with M6+ | No expiry, on disk | The pairing belongs to it |
@@ -91,6 +94,7 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 - [src/m6replay.rs](../../src/m6replay.rs)
 - [src/novo19.rs](../../src/novo19.rs)
 - [src/dmsites.rs](../../src/dmsites.rs)
+- [src/tv5monde.rs](../../src/tv5monde.rs)
 - [src/replays.rs](../../src/replays.rs)
 - [src/rmcreplay.rs](../../src/rmcreplay.rs)
 - [src/host.rs](../../src/host.rs)

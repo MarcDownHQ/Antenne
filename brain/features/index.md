@@ -8,6 +8,7 @@
 | [arte.md](arte.md) | arte.tv replays: series and magazines as series, films and documentaries as movies, played from clear HLS |
 | [dmsites.md](dmsites.md) | Dailymotion replays of LCP, Public Sénat, L'Équipe, CNews and T18: programmes from the accounts and t18.fr, videos relayed |
 | [novo19.md](novo19.md) | Novo19 replays: its own catalogue on Red Bee Media, clear HLS or Widevine DASH, no account |
+| [tv5monde.md](tv5monde.md) | TV5Monde Plus replays: Red Bee's catalogue for France, seasons sharing a number, Widevine DASH, why not France 24 |
 | [replays.md](replays.md) | France TV replays from every france.tv page and partner: programmes as series, broadcasts as episodes, films as movies |
 | [m6plus.md](m6plus.md) | M6+ lives: the TV pairing code, the box token, Widevine through DRMtoday |
 | [m6replay.md](m6replay.md) | M6+ replays: the channel pages' programmes by channel, the middleware's free videos, Widevine through the pairing |

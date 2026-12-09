@@ -522,6 +522,55 @@ Chromium (no Widevine in it, so its player stops before asking for a stream).
   manifest names Widevine's system id in upper case and carries its PSSH.
 - **Live**: the site's `/player/novo19` is Red Bee's Widevine live, the one TF1+ makes unnecessary.
 
+## TV5Monde Plus
+
+Observed 2026-12-09, from France, with no account. TV5Monde Plus runs on Red Bee (customer `TV5MONDE`, business
+unit `TV5MONDEplus`), as its web player's own script shows.
+
+- **Sites**: `www.tv5monde.com` is a portal to `www.tv5mondeplus.com`; both sit behind Akamai, which answers 403 to
+  the browser UA from curl and to headless Chrome, and 200 to `curl/8`. `information.tv5monde.com` lists news clips
+  (two or three minutes) as clear MP4s (`vodinfo.tv5monde.com/videos/<xx>/<id>.mp4` in `og:video`). The API below
+  answers any User-Agent.
+- **Content**: `https://api.tv5mondeplus.com/v1/customer/TV5MONDE/businessunit/TV5MONDEplus/content/asset` takes
+  `assetType` (`MOVIE` 751, `TV_SHOW` 866, `EPISODE`, `CLIP` 167, `PODCAST` 52, `COLLECTION` 34, `TV_CHANNEL` 1),
+  `onlyPublished=true`, `pageSize` (100 works), `pageNumber`, newest `created` first, and answers `{items,
+  pageNumber, pageSize, totalCount}`. `allowedCountry=FR` keeps what is published for France (571 movies, 724 shows;
+  `CA` leaves 4). `fieldSet=ALL` is about 18 KB an item; `fieldSet=PARTIAL&includeFields=assetId,duration,
+  localized.title,localized.images.type,...` trims it (a listed sub-field is needed to get it: without
+  `localized.images.type` an image is only its `url`). An item has `assetId` (`105879059_74079A`), `type`,
+  `duration` (milliseconds), `localized` (one per locale: `ar`, `de`, `en`, `es`, `fr`... with `title`,
+  `shortDescription`, `description` using `\r` as line breaks, `images` with a `type`: `poster`, `cover`,
+  `thumbnail`, `square`, `logo`, `other`...) and `publications` (`fromDate`, `toDate`, `countries`, often empty).
+  Images scale with `?w=<width>`. Some `MOVIE` assets are three-minute portraits.
+- **Seasons**: `content/asset/<show>/season?onlyPublished=true&includeEpisodes=true` lists the seasons with their
+  episodes inline (`season`, a string; `episodes[].episode`, a string; `assetId`, `duration`, `localized`,
+  `publications`), with `episodes[]` empty and `episodeCount` 0 for a season with nothing published. Season numbers
+  repeat in daily programmes (Le journal de France 2: five `2025` and six `2026` seasons, titled `2025-2026`,
+  `2026-LUN-JEU`...). `content/asset/<show>/season/<number>/episode` answers `UNKNOWN_SEASON` for a repeated number;
+  `content/season?tvShowId=` ignores the show.
+- **Session**: `POST https://api.tv5mondeplus.com/v2/customer/TV5MONDE/businessunit/TV5MONDEplus/auth/anonymous`
+  with `{"device": {"deviceId", "name", "type": "WEB"}, "deviceId"}` answers `{sessionToken, expirationDateTime}`,
+  valid 30 days; both device ids are required. The site's own `/fr/ajax/is-connected` gives the same kind of token.
+- **Play**: `GET .../v2/.../entitlement/<asset>/play` with `Authorization: Bearer <sessionToken>` answers the
+  formats: `DASH` (Widevine and PlayReady), `HLS` (FairPlay only), `SMOOTHSTREAMING` (PlayReady). No clear format.
+  The manifest is `vod.tv5mondeplus.com/.../<material>-idx.ism/.mpd`, unsigned, with every language as an audio set,
+  the Widevine system id in upper case and a PSSH. Each license address is
+  `https://exposure.api.redbee.live/v2/license/customer/TV5MONDE/businessunit/TV5MONDEplus/widevine?contentId=<asset>&ls_session=<JWT>`,
+  the JWT valid an hour (`playTokenExpiration`). Refusals: 401 `INVALID_SESSION_TOKEN`, 400 without a session, 404
+  `UNKNOWN_ASSET`, 403 `GEO_BLOCKED` (France TV programmes such as Un si grand soleil, Le journal de France 2, though
+  listed for France).
+- **License**: posting the CDM's message as is (`application/octet-stream`) to the address answers the license
+  bytes; a service certificate request (`08 04`) answers the certificate, a malformed message 403
+  `Widevine license generation failed (SIGNED_MESSAGE_PARSE_ERROR)`.
+
+## France 24
+
+Observed 2026-12-09. `www.france24.com` answers 403 (Akamai) to the browser UA and to `curl/8` from curl, 200 to
+`Mozilla/5.0`. Shows (`/fr/émissions/<show>/`), their editions and the news bulletins (`/fr/replay/journal-info`)
+embed YouTube only: each page's `<script data-media-video-id>` JSON has `sources[].url` a `youtube.com/watch?v=`
+address (or a YouTube playlist for the bulletins), and the embed player (`embed.france24.com`) is YouTube too. The
+RSS feeds carry images only. No other video address was found.
+
 ## xmltvfr.fr
 
 Observed 2026-12-05. `https://xmltvfr.fr/xmltv.php` lists three guides, each as `.xml`, `.xml.gz`, `.zip` and `.xz`:
