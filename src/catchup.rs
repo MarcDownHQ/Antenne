@@ -109,7 +109,7 @@ fn cut(playlist: &str, start: i64, end: i64, now: i64) -> Option<String> {
     let (from, to) = (start as f64, end as f64);
     let first = segments.iter().position(|s| s.start + s.duration > from)?;
     let kept: Vec<&Segment> = segments[first..].iter().take_while(|s| s.start < to).collect();
-    let ended = end <= now;
+    let ended = end <= now && segments.last().is_some_and(|s| s.start + s.duration >= to);
     let mut out = String::with_capacity(playlist.len());
     for line in &header {
         out.push_str(line);
@@ -246,6 +246,14 @@ mod tests {
         assert!(out.contains("#EXT-X-START:TIME-OFFSET=0,PRECISE=YES\n"));
         assert!(out.contains("#EXT-X-MEDIA-SEQUENCE:48989735\n"));
         assert_eq!(out.lines().filter(|l| !l.starts_with('#')).count(), 5);
+        assert!(!out.contains("#EXT-X-ENDLIST"));
+    }
+
+    #[test]
+    fn an_ended_programme_stays_open_until_its_end_is_published() {
+        let variant = fixture("ftv-live-variant-france-2.m3u8");
+        let out = filter(&mark(VARIANT, HEAD + 30, HEAD + 100), &variant, HEAD + 200).unwrap();
+        assert!(!out.contains("#EXT-X-PLAYLIST-TYPE:VOD"));
         assert!(!out.contains("#EXT-X-ENDLIST"));
     }
 
