@@ -400,6 +400,99 @@ pub fn link(id: &str) -> String {
     format!("https://antenne.invalid/{id}")
 }
 
+/// xmltvfr.fr's guide of the channels receivable in France, rebuilt every night, from 1 day back to about 8 ahead.
+pub const GUIDE: &str = "https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz";
+
+/// The guide's channel id for each channel it covers.
+pub const EPG_IDS: &[(&str, &str)] = &[
+    ("tf1", "TF1.fr"),
+    ("france-2", "France2.fr"),
+    ("france-3", "France3.fr"),
+    ("france-4", "France4.fr"),
+    ("france-5", "France5.fr"),
+    ("m6", "M6.fr"),
+    ("arte", "Arte.fr"),
+    ("lcp", "LaChaineParlementaire.fr"),
+    ("w9", "W9.fr"),
+    ("tmc", "TMC.fr"),
+    ("tfx", "NT1.fr"),
+    ("gulli", "Gulli.fr"),
+    ("cstar", "CStar.fr"),
+    ("t18", "T18.fr"),
+    ("novo19", "NOVO19.fr"),
+    ("tf1-series-films", "TF1SeriesFilms.fr"),
+    ("6ter", "6ter.fr"),
+    ("rmc-story", "Numero23.fr"),
+    ("rmc-decouverte", "RMCDecouverte.fr"),
+    ("rmc-life", "Cherie25.fr"),
+    ("bfmtv", "BFMTV.fr"),
+    ("cnews", "CNews.fr"),
+    ("lci", "LCI.fr"),
+    ("franceinfo", "FranceInfo.fr"),
+    ("bfm-business", "BFMBusiness.fr"),
+    ("bfm2", "BFM2.fr"),
+    ("france-24", "France24.fr"),
+    ("lequipe", "LEquipe21.fr"),
+    ("sport-en-france", "SportEnFrance.fr"),
+    ("equidia", "Equidia.fr"),
+    ("francetv-docs", "FranceTVDocs.fr"),
+    ("francetv-series", "FranceTVSeries.fr"),
+    ("mieux", "Mieux.fr"),
+    ("kto", "KTO.fr"),
+    ("gong", "Gong.fr"),
+    ("tv5monde", "TV5Monde.fr"),
+    ("europe-1", "Europe1TV.fr"),
+    ("france-3-alpes", "France3Alpes.fr"),
+    ("france-3-auvergne", "France3Auvergne.fr"),
+    ("france-3-rhone-alpes", "France3RhoneAlpes.fr"),
+    ("france-3-bourgogne", "France3Bourgogne.fr"),
+    ("france-3-franche-comte", "France3FrancheComte.fr"),
+    ("france-3-bretagne", "France3Bretagne.fr"),
+    ("france-3-centre-val-de-loire", "France3Centre.fr"),
+    ("france-3-corse-via-stella", "France3CorseViaStella.fr"),
+    ("france-3-alsace", "France3Alsace.fr"),
+    ("france-3-champagne-ardenne", "France3ChampagneArdenne.fr"),
+    ("france-3-lorraine", "France3Lorraine.fr"),
+    ("france-3-nord-pas-de-calais", "France3NordPasDeCalais.fr"),
+    ("france-3-picardie", "France3Picardie.fr"),
+    ("france-3-basse-normandie", "France3BasseNormandie.fr"),
+    ("france-3-haute-normandie", "France3HauteNormandie.fr"),
+    ("france-3-aquitaine", "France3Aquitaine.fr"),
+    ("france-3-limousin", "France3Limousin.fr"),
+    ("france-3-noa", "France3NouvelleAquitaine.fr"),
+    ("france-3-poitou-charentes", "France3PoitouCharentes.fr"),
+    ("france-3-languedoc-roussillon", "France3Languedoc.fr"),
+    ("france-3-midi-pyrenees", "France3MidiPyrenees.fr"),
+    ("france-3-paris-ile-de-france", "France3ParisIdF.fr"),
+    ("france-3-pays-de-la-loire", "France3PaysDeLaLoire.fr"),
+    ("france-3-cote-d-azur", "France3CotedAzur.fr"),
+    ("france-3-provence-alpes", "France3ProvenceAlpes.fr"),
+    ("bfm-alsace", "Alsace20.fr"),
+    ("bfm-dici-haute-provence", "DiciTvProvence.fr"),
+    ("bfm-dici-alpes-du-sud", "DiciTvAlpes.fr"),
+    ("bfm-grand-lille", "BFMGrandLille.fr"),
+    ("bfm-grand-littoral", "BFMGrandLittoral.fr"),
+    ("bfm-lyon", "TeleLyonMetropole.fr"),
+    ("bfm-marseille-provence", "ProvenceAzur.fr"),
+    ("bfm-nice-cote-d-azur", "AzurTV.fr"),
+    ("bfm-normandie", "LaChaineNormande.fr"),
+    ("bfm-toulon-var", "VarAzur.fr"),
+    ("antenne-reunion", "AntenneReunion.fr"),
+    ("matele", "viaMaTele.fr"),
+    ("viavosges", "VosgesTV.fr"),
+    ("8-mont-blanc", "8MontBlanc.fr"),
+    ("telenantes", "Telenantes.fr"),
+    ("bip-tv", "BipTV.fr"),
+    ("figaro-tv-idf", "ViaGrandParis.fr"),
+    ("20-minutes-tv-idf", "IDF1.fr"),
+    ("tebeo", "Tebeo.fr"),
+    ("tvr", "TVRennes35Bretagne.fr"),
+];
+
+pub fn epg_id(id: &str) -> Option<&'static str> {
+    EPG_IDS.iter().find(|(channel, _)| *channel == id).map(|(_, epg)| *epg)
+}
+
 pub fn find(id: &str) -> Option<&'static Entry> {
     CHANNELS.iter().find(|e| e.id == id)
 }
@@ -413,17 +506,34 @@ pub fn load() -> Catalog {
             number: e.number,
             group: Some(e.group.into()),
             logo: e.logo.map(Into::into),
+            epg_id: epg_id(e.id).map(Into::into),
             stream: link(e.id),
             protected: e.source.protected(),
         })
         .collect();
-    Catalog { channels, movies: Vec::new(), series: Vec::new() }
+    Catalog { channels, movies: Vec::new(), series: Vec::new(), epg_url: Some(GUIDE.into()) }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::collections::HashSet;
+
+    #[test]
+    fn guide_ids_name_known_channels_once() {
+        let mut seen = HashSet::new();
+        for (channel, epg) in EPG_IDS {
+            assert!(find(channel).is_some(), "{channel} is not a channel");
+            assert!(seen.insert(*channel), "{channel} twice");
+            assert_eq!(epg.rsplit_once('.').map(|(_, country)| country), Some("fr"), "{epg}");
+        }
+        let catalog = load();
+        assert_eq!(catalog.epg_url.as_deref(), Some(GUIDE));
+        let by = |id: &str| catalog.channels.iter().find(|c| c.id == id).unwrap().epg_id.clone();
+        assert_eq!(by("france-2").as_deref(), Some("France2.fr"));
+        assert_eq!(by("france-3-noa").as_deref(), Some("France3NouvelleAquitaine.fr"));
+        assert_eq!(by("france-inter"), None);
+    }
 
     #[test]
     fn ids_are_unique_and_plain() {

@@ -25,9 +25,9 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 
 ## M2 - What is on
 
-- [ ] Programme guide as `catalog.programmes` (the contract allows it). The services only expose "now" for
-      France TV (`generic/directs`, one call for every national live) and a full XMLTV for TV Monaco. Decide first
-      whether "now and next" is worth a catalog call that can fail.
+- [x] Programme guide: xmltvfr.fr's France XMLTV as the catalog's `epg-url`, an `epg-id` for 82 channels. Decided:
+      a published guide the app reads itself rather than `catalog.programmes` built from the services, which only
+      expose "now" (see decisions).
 - [ ] France TV one-off event lives from `generic/directs` (items with neither `channel` nor `partner`), listed
       while they are on. Needs the catalog to make one network call, best effort.
 

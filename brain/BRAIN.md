@@ -28,6 +28,7 @@ M6+ channels, the three RMC BFM Play ones and CStar, which are Widevine, Nightgl
 | What does a service answer, and when was that observed? | [architecture/services.md](architecture/services.md) |
 | Which channels are in, which are out, and why? | [features/catalog.md](features/catalog.md) |
 | Where do the TNT numbers and logos come from? | [features/catalog.md](features/catalog.md) |
+| Where does the programme guide come from, and which channels have none? | [features/catalog.md](features/catalog.md), [decisions.md](decisions.md) |
 | Why does a Dailymotion live go through the relay with a browser handshake? | [features/dailymotion.md](features/dailymotion.md) |
 | Why would a Dailymotion live play without sound, or out of sync? | [features/dailymotion.md](features/dailymotion.md) |
 | What does `filter` change, and what does it leave alone? | [features/dailymotion.md](features/dailymotion.md) |

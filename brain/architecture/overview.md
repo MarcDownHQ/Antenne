@@ -17,7 +17,7 @@ else is plain Rust over those traits, so it builds and is tested on the host.
 | `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Movie`, `Series`, `Episode`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
 | `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent, random bytes, hex and v4 UUIDs |
 | `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV replays), `filter`, `license`, the catch-up error, the clock |
-| `catalog` | The compiled-in channel table and its `Source` for each channel |
+| `catalog` | The compiled-in channel table, its `Source` for each channel, the guide address and the guide id of each channel it covers |
 | `dailymotion` | Metadata, master checks, retries, the ladder memory |
 | `hls` | Master parsing: the one-encoder filter, the tallest variant |
 | `francetv` | Country, k7, hdfauth, the kept signature |

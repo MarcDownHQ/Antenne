@@ -7,6 +7,7 @@
 - France TV replays: the news bulletins, magazines, talk shows and the programmes of the France 2, 3, 4, 5 and
   franceinfo pages as series, each broadcast an episode with its date, duration and expiry; their standalone films
   and documentaries as movies. Resolved at play time like the lives.
+- A programme guide for 82 channels, from xmltvfr.fr's nightly XMLTV of the channels receivable in France.
 
 ## [0.1.0] - 2026-12-09
 
