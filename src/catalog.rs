@@ -347,7 +347,6 @@ pub const CHANNELS: &[Entry] = &[
     bfm_local("bfm-normandie", "BFM Normandie", "normandie/en-direct/"),
     bfm_local("bfm-toulon-var", "BFM Toulon Var", "var/en-direct/"),
     // Overseas
-    ch("reunion-la-1ere", "Réunion La 1ère", "Overseas", telerama!(245), ftv("5e959b18-89d2-458b-8db7-1f1fba23b98f")),
     ch("nouvelle-caledonie-la-1ere", "Nouvelle-Calédonie La 1ère", "Overseas", telerama!(240), ftv("d718bf92-092d-486f-9497-cd8aadeabcee")),
     ch(
         "antenne-reunion",
@@ -385,7 +384,6 @@ pub const CHANNELS: &[Entry] = &[
         Source::Digiteka { iframe: "https://www.ultimedia.com/deliver/generic/iframe/mdtk/01521514/zone/1/showtitle/1/src/qvrlxxf" },
     ),
     ch("tebeo", "Tébéo", "Local", None, fixed("https://tebeo.streamakaci.tv/tebeo/tebeo-multi/playlist.m3u8")),
-    ch("telepaese", "TéléPaese", "Local", None, fixed("https://srv.webtvmanager.fr:3970/live/viatelepaeselive.m3u8")),
     ch(
         "tg-plus",
         "TG+",
