@@ -15,7 +15,8 @@ as movies. Each plays through the same k7 descriptor and hdfauth signature as th
    A curated programme found there takes the page's poster and description.
 
 The pages are about 500 KB to 1 MB each; their trimmed listing (about 380 entries, 200 KB) is kept for 6 hours
-(`ftv:replays`, on disk). When no page answers, nothing is kept and the curated programmes are listed alone: the
+(`ftv:replays`, on disk), or 10 minutes when one of the pages did not answer, so a missing channel comes back soon.
+When no page answers, nothing is kept and the curated programmes are listed alone: the
 catalog never fails because of the replays.
 
 ## Episodes
