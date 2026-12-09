@@ -2,11 +2,6 @@
 
 ## [Unreleased]
 
-### Changed
-
-- Built against the Nightglass plugin contract 0.6.0, from the `nightglass-plugin` crate: Antenne needs the first
-  Nightglass release after 0.6.0.
-
 ### Added
 
 - France TV replays: the news bulletins, magazines, talk shows and the programmes of the France 2, 3, 4, 5 and
@@ -15,6 +10,11 @@
 - A programme guide for 82 channels, from xmltvfr.fr's nightly XMLTV of the channels receivable in France.
 - Catch-up on France 2, 3, 4, 5, franceinfo, LCP, Arte, TV5Monde, Mieux and France 24: "Replay" and "Watch from the
   start" on their programmes of the last 4 hours.
+
+### Changed
+
+- Built against the Nightglass plugin contract 0.6.0, from the `nightglass-plugin` crate: Antenne needs Nightglass
+  0.7.0 or later; an older Nightglass does not load it.
 
 ## [0.1.0] - 2026-12-09
 

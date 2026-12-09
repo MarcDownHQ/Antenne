@@ -15,7 +15,7 @@ documentaries as movies.
 **Status: 0.1.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
 whose Dailymotion live was off air. A Dailymotion master is refused about once in twenty fetches; the Nightglass relay asks it
 again since [PR #44](https://github.com/MarcDownHQ/nightglass/pull/44) (see [TODO.md](TODO.md)). Antenne speaks the
-plugin contract 0.5.0, so it needs Nightglass 0.6.0 or later; an older Nightglass does not load it. The M6+ channels
+plugin contract 0.6.0, so it needs Nightglass 0.7.0 or later; an older Nightglass does not load it. The M6+ channels
 played at 1080p on 2026-11-26 once two Nightglass decryption bugs were worked around outside Antenne, both fixed
 since in Nightglass 0.6.0; the RMC BFM Play channels played at 1080p through Nightglass
 [PR #48](https://github.com/MarcDownHQ/nightglass/pull/48) on 2026-11-30, with a short A-V drift at the stream's
@@ -28,8 +28,9 @@ France 2, 3, 4, 5, franceinfo, LCP, Arte, TV5Monde, Mieux and France 24 (see [RO
 
 ## Install
 
-Download `antenne.wasm` from the latest
-[GitHub release](https://github.com/MarcDownHQ/Antenne/releases) into Nightglass's plugin folder:
+Antenne needs Nightglass 0.7.0 or later (Antenne 0.1.0 is the last that loads in Nightglass 0.6.0). Download
+`antenne.wasm` from the latest [GitHub release](https://github.com/MarcDownHQ/Antenne/releases) into Nightglass's
+plugin folder:
 
 - Windows: `%APPDATA%\com.marcdownhq.nightglass\plugins`
 - macOS: `~/Library/Application Support/com.marcdownhq.nightglass/plugins`
