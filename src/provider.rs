@@ -5,7 +5,7 @@ use crate::host::{Http, Storage};
 use crate::model::{Catalog, Config, Episode, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo, Relay};
 use crate::{
     arte, bfm, canalplus, catchup, dailymotion, dmsites, francetv, hls, m6plus, m6replay, novo19, replays, rmc, rmcreplay, sites, tf1plus,
-    tv5monde,
+    tf1replay, tv5monde,
 };
 
 pub const ID: &str = "antenne";
@@ -20,8 +20,8 @@ pub fn describe() -> ProviderInfo {
     }
 }
 
-/// The compiled-in channels, then the France TV, arte.tv, RMC BFM Play, M6+, Novo19, Dailymotion and TV5Monde Plus replays their
-/// listings give.
+/// The compiled-in channels, then the France TV, arte.tv, RMC BFM Play, M6+, Novo19, Dailymotion, TV5Monde Plus and
+/// TF1+ replays their listings give.
 pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) -> Result<Catalog, Error> {
     let (mut series, mut movies) = replays::listing(http, storage);
     let (arte_series, arte_movies) = arte::listing(http, storage);
@@ -42,6 +42,9 @@ pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) 
     let (tv5_series, tv5_movies) = tv5monde::listing(http, storage);
     series.extend(tv5_series);
     movies.extend(tv5_movies);
+    let (tf1plus_series, tf1plus_movies) = tf1replay::listing(http, storage);
+    series.extend(tf1plus_series);
+    movies.extend(tf1plus_movies);
     Ok(Catalog { movies, series, ..catalog::load() })
 }
 
@@ -95,8 +98,8 @@ fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i6
     Ok(Playback { url: catchup::mark(&live.url, start, end), relay: Some(Relay { browser: None, filter: true }), ..live })
 }
 
-/// The broadcasts of a France TV or TV5Monde Plus programme, or the videos of an arte.tv, RMC BFM Play, M6+, Novo19 or
-/// Dailymotion one, listed as a series.
+/// The broadcasts of a France TV or TV5Monde Plus programme, the replays of a TF1+ one, or the videos of an arte.tv,
+/// RMC BFM Play, M6+, Novo19 or Dailymotion one, listed as a series.
 pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     if arte::owns(series) {
         return arte::episodes(http, series);
@@ -115,6 +118,9 @@ pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     }
     if tv5monde::owns(series) {
         return tv5monde::episodes(http, series);
+    }
+    if tf1replay::owns(series) {
+        return tf1replay::episodes(http, series);
     }
     replays::episodes(http, series)
 }
@@ -139,6 +145,9 @@ pub fn video_url(http: &impl Http, storage: &impl Storage, video: &str) -> Resul
     if tv5monde::owns(video) {
         return tv5monde::resolve(http, storage, video);
     }
+    if tf1replay::owns(video) {
+        return tf1replay::resolve(http, storage, video);
+    }
     if !replays::is_video(video) {
         return Err(Error::BadResponse(format!("not a France TV video: {video}")));
     }
@@ -156,6 +165,8 @@ pub fn license(http: &impl Http, storage: &impl Storage, _config: &Config, reque
         novo19::license(http, storage, request)
     } else if context["service"] == tv5monde::SERVICE {
         tv5monde::license(http, storage, request, now())
+    } else if context["service"] == tf1replay::SERVICE {
+        tf1replay::license(http, request)
     } else {
         m6plus::license(http, storage, request, now())
     }
@@ -318,6 +329,28 @@ mod tests {
         let request =
             LicenseRequest { kind: crate::model::LicenseKind::Request, challenge: vec![8, 4], url: playback.url, context: drm.context };
         assert_eq!(license(&http, &storage, &Vec::new(), &request).unwrap(), b"LICENSE");
+    }
+
+    #[test]
+    fn tf1_plus_replays_join_the_catalog_resolve_by_their_prefix_and_get_their_license() {
+        use crate::tf1plus::tests::signed_in;
+        let mediainfo =
+            "https://mediainfo.tf1.fr/mediainfocombo/aa693203-9f33-4b24-b2ba-9f2afd1fad87?context=MYTF1&format=dash&pver=5029000";
+        let http = FakeHttp::new()
+            .on("https://www.tf1.fr/tmc/programmes-tv", 200, &fixture("tf1-programmes-tv-tmc.html"))
+            .on("https://www.tf1.fr/tf1/demain-nous-appartient/videos/replay", 200, &fixture("tf1-replay-demain-nous-appartient.html"))
+            .on(mediainfo, 200, &fixture("tf1-mediainfo-replay.json"))
+            .on("https://dgmw.prod.p.tf1.fr/acquire?*", 200, "\u{8}\u{5}");
+        let catalog = load_catalog(&http, &FakeStorage::new(), &Vec::new()).unwrap();
+        assert_eq!(catalog.series.len(), replays::CURATED.len() + 2);
+        assert!(catalog.movies.iter().all(|m| m.stream.starts_with("tf1:tmc/")));
+        let episodes = episodes(&http, "tf1:tf1/demain-nous-appartient").unwrap();
+        let playback = video_url(&http, &signed_in(), &episodes[0].stream).unwrap();
+        let drm = playback.drm.unwrap();
+        assert_eq!(drm.manifest, crate::model::Manifest::Dash);
+        let request =
+            LicenseRequest { kind: crate::model::LicenseKind::Request, challenge: vec![8, 4], url: playback.url, context: drm.context };
+        assert_eq!(license(&http, &signed_in(), &Vec::new(), &request), Ok(vec![8, 5]));
     }
 
     #[test]

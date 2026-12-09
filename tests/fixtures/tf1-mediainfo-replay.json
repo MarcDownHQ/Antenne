@@ -1,0 +1,32 @@
+{
+ "media": {
+  "id": "14603739",
+  "type": "video",
+  "title": "Love actually - Bande-annonce",
+  "channel": "tf1",
+  "duration": 38,
+  "programSlug": "love-actually-949"
+ },
+ "delivery": {
+  "code": 200,
+  "country": "FR",
+  "format": "dash",
+  "drm": "widevine",
+  "level": "Short",
+  "stream-id": "66e2f61e-1794-41a5-9523-4a305bdd2584_dash_drm_nomax",
+  "url": "https://vod-das.cdn-0.diff.tf1.fr/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.redacted.signature/2/USP-0x0/37/39/14603739/ssm/af76b9e460ef58d083d68115a3be59b5c8e7fed06a0adfcf152a4c6020d6e9cb.ism/14603739.mpd",
+  "drm-server": "https://dgmw.prod.p.tf1.fr/acquire?e=1796822276&id=14603739&pla=86400&rn=1&si=0000000000000000000000000000000000000000000000000000000000000000&ssc=&ti=&tl=0&ts=&video_id=66e2f61e-1794-41a5-9523-4a305bdd2584",
+  "drms": [
+   {
+    "name": "widevine",
+    "url": "https://dgmw.prod.p.tf1.fr/acquire?e=1796822276&id=14603739&pla=86400&rn=1&si=0000000000000000000000000000000000000000000000000000000000000000&ssc=&ti=&tl=0&ts=&video_id=66e2f61e-1794-41a5-9523-4a305bdd2584",
+    "playbackDuration": 86400
+   },
+   {
+    "name": "playready",
+    "url": "https://dgmp.prod.p.tf1.fr/acquire?e=1796822276&id=14603739&pla=86400&rn=1&si=0000000000000000000000000000000000000000000000000000000000000000&ssc=&ti=&tl=0&ts=&video_id=66e2f61e-1794-41a5-9523-4a305bdd2584",
+    "playbackDuration": 86400
+   }
+  ]
+ }
+}

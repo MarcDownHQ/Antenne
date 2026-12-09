@@ -22,20 +22,9 @@ pub const REFRESH: &str = "tf1:refresh";
 pub const CODE: &str = "tf1:code";
 pub const TOKEN: &str = "tf1:token";
 
-/// The live with this mediainfo id. It is asked for with the account's token once signed in, and without one before:
-/// a live that then needs an account (all but LCI) asks the viewer to sign in.
+/// The live with this mediainfo id; one that needs an account (all but LCI) asks the viewer to sign in.
 pub fn resolve(http: &impl Http, storage: &impl Storage, live: &str) -> Result<Playback, Error> {
-    let signed_in = storage.get(TOKEN).is_some() || storage.get(REFRESH).is_some();
-    let token = if signed_in { Some(session(http, storage)?) } else { None };
-    let mut delivery = lookup(http, live, token.as_deref())?;
-    if !playable(&delivery) {
-        storage.delete(TOKEN);
-        delivery = lookup(http, live, Some(&session(http, storage)?))?;
-    }
-    if !playable(&delivery) {
-        let reason = delivery["error"].as_str().unwrap_or("no stream");
-        return Err(Error::BadResponse(format!("TF1+ refused {live}: {reason}")));
-    }
+    let delivery = delivery(http, storage, live, "format=hls")?;
     let fallback = &delivery["fallback"];
     let url = [fallback, &delivery]
         .into_iter()
@@ -57,12 +46,29 @@ pub fn session(http: &impl Http, storage: &impl Storage) -> Result<String, Error
     }
 }
 
+/// What mediainfo delivers for `id` in the format `query` names. It is asked for with the account's token once signed
+/// in, and without one before: a refusal then asks the viewer to sign in.
+pub fn delivery(http: &impl Http, storage: &impl Storage, id: &str, query: &str) -> Result<Value, Error> {
+    let signed_in = storage.get(TOKEN).is_some() || storage.get(REFRESH).is_some();
+    let token = if signed_in { Some(session(http, storage)?) } else { None };
+    let mut delivery = lookup(http, id, query, token.as_deref())?;
+    if !playable(&delivery) {
+        storage.delete(TOKEN);
+        delivery = lookup(http, id, query, Some(&session(http, storage)?))?;
+    }
+    if !playable(&delivery) {
+        let reason = delivery["error"].as_str().unwrap_or("no stream");
+        return Err(Error::BadResponse(format!("TF1+ refused {id}: {reason}")));
+    }
+    Ok(delivery)
+}
+
 fn playable(delivery: &Value) -> bool {
     delivery["code"].as_u64() == Some(200)
 }
 
-fn lookup(http: &impl Http, live: &str, token: Option<&str>) -> Result<Value, Error> {
-    let mut request = Request::get(format!("{MEDIAINFO}/{}?context=MYTF1&format=hls", encode(live)));
+fn lookup(http: &impl Http, id: &str, query: &str, token: Option<&str>) -> Result<Value, Error> {
+    let mut request = Request::get(format!("{MEDIAINFO}/{}?context=MYTF1&{query}", encode(id)));
     if let Some(token) = token {
         request = request.header("Authorization", &format!("Bearer {token}"));
     }

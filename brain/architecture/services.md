@@ -448,6 +448,43 @@ segments.
 `SmartTV`) and disconnects one. After that, its refresh token answers 401 as above; an access token it already
 issued keeps working until it expires (seen: still 200 at mediainfo right after).
 
+**Replays** (observed 2026-12-09, without an account, curl and a headless Chromium):
+
+- **Pages**: `https://www.tf1.fr/<channel>/programmes-tv` (`tf1`, `tmc`, `tfx`, `tf1-series-films`, `lci`, `novo19`;
+  1.5 to 2.7 MB) and `https://www.tf1.fr/<channel>/<programme>/videos/replay` (about 1 to 3.6 MB) are server-rendered
+  Next.js: the data is in `self.__next_f.push([1,"..."])` scripts, JSON strings that joined make the flight rows
+  (`<hex id>:<JSON>` up to a line end, or `<hex id>:T<hex byte length>,<text>` with no line end). Objects carry
+  `__typename`. A `Program` has `id`, `slug`, `name`, `mainChannel.slug` (`tf1-plus` for TF1+'s own catalogue, also
+  `arte`, `ina`, `lcp`...), `typologyDetails.slug` (`serie`, `emission`, `information`, `documentaire`, `film`,
+  `telefilm`, `spectacle`, `sport`), `decoration` (`description`, `portrait`, `thumbnail`, each image a
+  `sourcesWithScales` list on `photos.tf1.fr`). A `Video` has `id` (uuid), `type` (`REPLAY`, `EXTRACT`, `BONUS`),
+  `authEnabled`, `date`, `season`, `episode`, `program.slug`, `offers[].type` (`FREE`, `SVOD`, `TVOD`, `ONE_TIME`),
+  `playingInfos.duration`, `remainingDays`, `decoration` (`label`, `description`, `image`). A replay page holds at most
+  100 videos a slider, its seasons in no date order; a film's page holds its single replay. A replay page sometimes
+  answers 404 once, then 200 (seen 2026-12-09). A channel's page shows
+  about 40 to 100 of its own programmes among others'; `/programmes-tv` alone is a 97-programme selection, and the
+  category pages (`/programmes-tv/films`, `telefilms`, `info`...) weigh 6 to 13 MB. The GraphQL the site calls
+  (`/graphql/web?id=sha256:...`) only fetched the user's rights while the programmes page scrolled.
+- **Playback**: mediainfo as for the lives, with `format=dash&pver=5029000` (without `pver` the manifest answers 404;
+  `format=hls` is FairPlay). Without a token, LCI's programmes and trailers answer 200 and
+  TF1's news mostly does; the others, `authEnabled` on tf1.fr, answer 403 "Permission insuffisante". On 2026-12-09 the
+  newest 20h answered that 403 without a token once, then all seven listed 20h replays answered 200 hours later, as
+  did the 13h and Sept à huit; the newest free replay of 34 of 35 LCI programmes answered 200 (La grande immersion
+  403), Quotidien's 403. A 200 has `drm` `"widevine"`,
+  `stream-id` `<uuid>_dash_drm_nomax`, `url` a DASH manifest on `vod-das.cdn-0.diff.tf1.fr/<JWT>/...ism/<id>.mpd`
+  (Unified Streaming, Widevine and PlayReady PSSH in it, the scheme UUID in capitals), and `drms[]`: `widevine`
+  `https://dgmw.prod.p.tf1.fr/acquire?e=<expiry>&id=<media id>&pla=86400&rn=1&si=<signature>&...&video_id=<uuid>`
+  (`dgw.prod.p.tf1.fr` for the news replays), `playready` on `dgmp`/`dgp`. The JWT's claims: `cip` the caller's IPv4,
+  `exp` 4 h after `iat`, `maxb` 2800000. The manifest needs no User-Agent; a changed JWT answers 403.
+- **License**: `POST` the CDM's message as is to the `acquire` address (any or no `Content-Type`); 200
+  `application/octet-stream`, the license as is (674 bytes for the 20h, its key the manifest's `default_KID`,
+  `usable` in Chromium's CDM, expiring 24 h later). The service certificate request (`08 04`) answers 200 too. A body
+  that is not a license request answers 500 `text/plain` "acquireLicense: ParseLicenseRequest gRPC call failed...
+  SIGNED_MESSAGE_PARSE_ERROR"; a changed `si` answers 403 "checkDeliverySignature: wrong delivery signature"; `GET`
+  answers 404.
+- The tf1.fr player itself would not start in the headless Chromium ("Un bloqueur de publicité empêche la lecture"),
+  so the license exchange was observed by generating a challenge with that Chromium's CDM for the manifest's PSSH.
+
 **Live windows** (observed 2026-12-05 on every France TV live of the catalog): France 2, 3, 4, 5 and franceinfo
 (`simulcast-b`), LCP, Arte, TV5Monde, Mieux and France 24 (`simulcast-frmedias`) list 1875 segments of 7.68 s, the
 last 4 hours, one `PROGRAM-DATE-TIME` at the head, no discontinuity. France TV Sport (`live-sport-p`) and INA
@@ -609,3 +646,4 @@ had some on 2026-12-05.
 - [src/rmc.rs](../../src/rmc.rs)
 - [src/canalplus.rs](../../src/canalplus.rs)
 - [src/tf1plus.rs](../../src/tf1plus.rs)
+- [src/tf1replay.rs](../../src/tf1replay.rs)

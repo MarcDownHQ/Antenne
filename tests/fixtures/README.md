@@ -8,9 +8,17 @@ The RMC BFM Play page (`rmc-page-rmc-story.json`) was captured signed in on 2026
 The canalplus.com answers (`canalplus-*.json`) were captured anonymously on 2026-12-01; the Pass, live and route
 tokens are replaced and the channel list is cut to four channels.
 
-The TF1+ mediainfo answers (`tf1-mediainfo-*.json`) were captured on 2026-12-01, LCI and TFX without an account and
-TF1 signed in as a TV; they keep `delivery` and a few `media` fields, the delivery tokens in the addresses replaced by
-`JWT` and Broadpeak's session id by `SESSION`.
+The TF1+ mediainfo answers of the lives (`tf1-mediainfo-lci.json`, `-tf1`, `-refused`) were captured on 2026-12-01,
+LCI and TFX without an account and TF1 signed in as a TV; they keep `delivery` and a few `media` fields, the delivery
+tokens in the addresses replaced by `JWT` and Broadpeak's session id by `SESSION`.
+
+The TF1+ replay answers were captured without an account on 2026-12-09. `tf1-mediainfo-replay.json` is a trailer's
+Widevine DASH delivery (the replays' own need a sign-in, and have the same shape), the manifest token, which carries
+the client's address, replaced and the license signature zeroed. The tf1.fr pages keep their Next.js flight data only,
+cut to a few objects of the fields Antenne reads, rows split over two chunks with a text row among them:
+`tf1-programmes-tv-tmc.html` (TMC's programmes: two series, a film, a TV film and a TF1+ series),
+`tf1-replay-demain-nous-appartient.html` (three free replays, a paid preview, and a JT replay of another programme)
+and `tf1-replay-love-actually.html` (a film's single replay).
 
 The arte.tv answers (`arte-*.json`) were captured on 2026-12-09 and trimmed to the fields Antenne reads: the
 Séries page with items from the Émissions, Cinéma and Info pages added, Twin Peaks' collection (two episodes a

@@ -69,6 +69,8 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 - [x] TV5Monde Plus replays: Red Bee's catalogue as published for France, kept 6 hours; each video's Widevine DASH
       with an anonymous session, the license relayed with the play's own address. France 24 is left out: its site
       plays everything from YouTube.
+- [x] TF1+ replays: each channel's tf1.fr programmes page, kept 6 hours; a programme's free replays newest first;
+      Widevine DASH from mediainfo with the lives' sign-in, the license relayed to its signed address.
 - [x] Catch-up (`catchup-url`) on the ten France TV lives that keep 4 hours, cut to the guide's programme by the
       relay's filter.
 

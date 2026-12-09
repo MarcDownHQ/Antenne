@@ -4,17 +4,19 @@
 //! `replay:<series>` plays the first video of a replay series instead of a channel: a France TV programme
 //! (`replay:france-2_journal-20h00`), an arte.tv one (`replay:arte:RC-014085`), an RMC BFM Play one
 //! (`replay:rmc:default:fip-edito-les-grandes-gueules`), an M6+ one (`replay:m6:1252`), a Novo19 one
-//! (`replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb`), a TV5Monde Plus one (`replay:tv5:107519472_74079A`)
-//! or one of a channel's replays on Dailymotion (`replay:dm:cnews:la_matinale`, `replay:dm:t18:chez-calvi-33869`). A
-//! replay that needs an account stops at the sign-in prompt and reports its videos, which counts as a pass: the listing
-//! and the prompt are what can be checked without one.
+//! (`replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb`), a TV5Monde Plus one (`replay:tv5:107519472_74079A`),
+//! a TF1+ one (`replay:tf1:lci/20h-rochebin`) or one of a channel's replays on Dailymotion (`replay:dm:cnews:la_matinale`,
+//! `replay:dm:t18:chez-calvi-33869`). A replay that needs an account stops at the sign-in prompt and reports its
+//! videos: the listing and the prompt are what can be checked without one.
+//! `video:<stream>` plays a movie or episode by its stream (`video:tf1:tf1/love-actually-949`).
 //! `replays` loads the catalog and reports the replay listing: its programmes, videos and groups, and what it keeps.
 //! `m6-listing` lists the M6+ channel pages, as the catalog does, and fails when they give no programme.
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
 //! `dm-listing` checks that the listing of the channels' replays on Dailymotion has a programme in every group.
 //! `catchup:<channel>` plays the half hour that started two hours ago on a France TV live instead.
 //! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, one replay
-//! per platform, one catch-up and the guide.
+//! per platform, one catch-up and the guide. Only the picks in `SIGN_IN_PICKS`, whose videos all need an account,
+//! pass at the sign-in prompt; it fails any other.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -227,6 +229,9 @@ fn needs_account(entry: &Entry) -> bool {
 
 const RMC_REPLAY: &str = "replay:rmc:default:fip-edito-les-grandes-gueules";
 
+/// The canary picks whose videos all need an account: they pass at the sign-in prompt, every other pick fails there.
+const SIGN_IN_PICKS: [&str; 2] = ["rmc-replay", "m6-replay"];
+
 /// One channel per kind of source, the first one that plays without an account; `None` when every channel of the kind
 /// needs one.
 fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
@@ -252,6 +257,7 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     picks.push(("t18-replay", Some("replay:dm:t18:chez-calvi-33869")));
     picks.push(("dailymotion-listing", Some("dm-listing")));
     picks.push(("tv5monde-replay", Some("replay:tv5:107519472_74079A")));
+    picks.push(("tf1-replay", Some("replay:tf1:lci/20h-rochebin")));
     picks.push(("guide", Some("guide")));
     picks.push(("catchup", Some("catchup:france-2")));
     picks
@@ -337,7 +343,7 @@ fn replays(client: &Client) -> Result<String, String> {
     ))
 }
 
-fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
+fn run(client: &Client, storage: &Memory, id: &str, free: bool) -> Result<String, String> {
     if id == "guide" {
         return guide(client);
     }
@@ -360,16 +366,29 @@ fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
         let playback = provider::catchup_url(client, storage, channel, now - 7200, now - 5400).map_err(|e| format!("{e:?}"))?;
         return check(client, storage, &playback);
     }
+    if let Some(stream) = id.strip_prefix("video:") {
+        return match provider::video_url(client, storage, stream) {
+            Err(Error::ActionRequired(prompt)) => signed_out(free, format!("playing needs an account: {}", prompt.message)),
+            playback => playback.map_err(|e| format!("{e:?}")).and_then(|p| check(client, storage, &p)),
+        };
+    }
     if let Some(programme) = id.strip_prefix("replay:") {
         let episodes = provider::episodes(client, programme).map_err(|e| format!("{e:?}"))?;
         let newest = episodes.first().ok_or_else(|| format!("{programme} has no broadcast"))?;
         return match provider::video_url(client, storage, &newest.stream) {
             Ok(playback) => check(client, storage, &playback),
-            Err(Error::ActionRequired(prompt)) => Ok(format!("{} videos, playing needs an account: {}", episodes.len(), prompt.message)),
+            Err(Error::ActionRequired(prompt)) => {
+                signed_out(free, format!("{} videos, playing needs an account: {}", episodes.len(), prompt.message))
+            }
             Err(e) => Err(format!("{e:?}")),
         };
     }
     provider::stream_url(client, storage, &Vec::new(), id).map_err(|e| format!("{e:?}")).and_then(|p| check(client, storage, &p))
+}
+
+/// A sign-in prompt's report: a failure for a pick expected to play without an account.
+fn signed_out(free: bool, report: String) -> Result<String, String> {
+    if free { Err(format!("expected to play without an account, but {report}")) } else { Ok(report) }
 }
 
 fn main() -> ExitCode {
@@ -382,7 +401,7 @@ fn main() -> ExitCode {
                 println!("skip {k}: every channel needs an account");
                 continue;
             };
-            match run(&client, &storage, id) {
+            match run(&client, &storage, id, !SIGN_IN_PICKS.contains(&k)) {
                 Ok(report) => println!("ok   {k} {id}: {report}"),
                 Err(e) => {
                     failed = true;
@@ -396,7 +415,7 @@ fn main() -> ExitCode {
         args = ["cnews", "france-2", "bfmtv"].map(String::from).to_vec();
     }
     for id in &args {
-        match run(&client, &storage, id) {
+        match run(&client, &storage, id, false) {
             Ok(report) => println!("ok   {id}: {report}"),
             Err(e) => {
                 failed = true;
@@ -420,6 +439,15 @@ mod tests {
     }
 
     #[test]
+    fn a_sign_in_prompt_fails_only_a_pick_expected_to_be_free() {
+        assert_eq!(signed_out(false, "playing needs an account".into()), Ok("playing needs an account".into()));
+        assert_eq!(
+            signed_out(true, "playing needs an account".into()),
+            Err("expected to play without an account, but playing needs an account".into())
+        );
+    }
+
+    #[test]
     fn canaries_cover_every_kind_once() {
         let picks = canaries();
         assert_eq!(picks.len(), picks.iter().map(|(k, _)| k).collect::<std::collections::HashSet<_>>().len());
@@ -437,7 +465,9 @@ mod tests {
         assert!(picks.contains(&("t18-replay", Some("replay:dm:t18:chez-calvi-33869"))));
         assert!(picks.contains(&("dailymotion-listing", Some("dm-listing"))));
         assert!(picks.contains(&("tv5monde-replay", Some("replay:tv5:107519472_74079A"))));
+        assert!(picks.contains(&("tf1-replay", Some("replay:tf1:lci/20h-rochebin"))));
         assert!(picks.contains(&("guide", Some("guide"))));
         assert!(picks.contains(&("catchup", Some("catchup:france-2"))));
+        assert!(SIGN_IN_PICKS.iter().all(|k| picks.iter().any(|(kind, pick)| kind == k && pick.is_some())));
     }
 }
