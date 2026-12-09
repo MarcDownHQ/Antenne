@@ -1,0 +1,47 @@
+[
+ {
+  "id": "1000141264",
+  "title": "Chez Calvi 28/11/26",
+  "url": "https://t18.fr/prog/chez-calvi-33869/chez-calvi-28-11-26-1000141264",
+  "imageUrl": "https://resize.t18.fr/00027477_site_t18_paysage_episode.png",
+  "genre": "culture",
+  "broadcastedAt": "2026-11-28T00:00:00+01:00",
+  "duration": "P0Y0M0DT0H59M41S",
+  "product": {
+   "id": "33869",
+   "title": "Chez Calvi",
+   "url": "https://t18.fr/prog/chez-calvi-33869",
+   "isUnitary": false
+  }
+ },
+ {
+  "id": "1000141237",
+  "title": "Chez Calvi 21/11/26",
+  "url": "https://t18.fr/prog/chez-calvi-33869/chez-calvi-21-11-26-1000141237",
+  "imageUrl": "https://resize.t18.fr/00027471_site_t18_paysage_episode.png",
+  "genre": "culture",
+  "broadcastedAt": "2026-11-21T00:00:00+01:00",
+  "duration": "P0Y0M0DT0H59M46S",
+  "product": {
+   "id": "33869",
+   "title": "Chez Calvi",
+   "url": "https://t18.fr/prog/chez-calvi-33869",
+   "isUnitary": false
+  }
+ },
+ {
+  "id": "1000141210",
+  "title": "Chez Calvi 14/11/26",
+  "url": "https://t18.fr/prog/chez-calvi-33869/chez-calvi-14-11-26-1000141210",
+  "imageUrl": "https://resize.t18.fr/00027465_site_t18_paysage_episode.png",
+  "genre": "culture",
+  "broadcastedAt": "2026-11-14T00:00:00+01:00",
+  "duration": "P0Y0M0DT1H0M1S",
+  "product": {
+   "id": "33869",
+   "title": "Chez Calvi",
+   "url": "https://t18.fr/prog/chez-calvi-33869",
+   "isUnitary": false
+  }
+ }
+]

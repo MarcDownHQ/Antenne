@@ -3,7 +3,9 @@
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
 use crate::model::{Catalog, Config, Episode, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo, Relay};
-use crate::{arte, bfm, canalplus, catchup, dailymotion, francetv, hls, m6plus, m6replay, novo19, replays, rmc, rmcreplay, sites, tf1plus};
+use crate::{
+    arte, bfm, canalplus, catchup, dailymotion, dmsites, francetv, hls, m6plus, m6replay, novo19, replays, rmc, rmcreplay, sites, tf1plus,
+};
 
 pub const ID: &str = "antenne";
 pub const NAME: &str = "Antenne";
@@ -17,7 +19,7 @@ pub fn describe() -> ProviderInfo {
     }
 }
 
-/// The compiled-in channels, then the France TV, arte.tv, RMC BFM Play, M6+ and Novo19 replays their listings give.
+/// The compiled-in channels, then the France TV, arte.tv, RMC BFM Play, M6+, Novo19 and Dailymotion replays their listings give.
 pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) -> Result<Catalog, Error> {
     let (mut series, mut movies) = replays::listing(http, storage);
     let (arte_series, arte_movies) = arte::listing(http, storage);
@@ -32,6 +34,9 @@ pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) 
     let (novo19_series, novo19_movies) = novo19::listing(http, storage);
     series.extend(novo19_series);
     movies.extend(novo19_movies);
+    let (dm_series, dm_movies) = dmsites::listing(http, storage, now_secs());
+    series.extend(dm_series);
+    movies.extend(dm_movies);
     Ok(Catalog { movies, series, ..catalog::load() })
 }
 
@@ -85,7 +90,7 @@ fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i6
     Ok(Playback { url: catchup::mark(&live.url, start, end), relay: Some(Relay { browser: None, filter: true }), ..live })
 }
 
-/// The broadcasts of a France TV programme, or the videos of an arte.tv, RMC BFM Play, M6+ or Novo19 one, listed as a series.
+/// The broadcasts of a France TV programme, or the videos of an arte.tv, RMC BFM Play, M6+, Novo19 or Dailymotion one, listed as a series.
 pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     if arte::owns(series) {
         return arte::episodes(http, series);
@@ -98,6 +103,9 @@ pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     }
     if novo19::owns(series) {
         return novo19::episodes(http, series);
+    }
+    if dmsites::owns(series) {
+        return dmsites::episodes(http, series);
     }
     replays::episodes(http, series)
 }
@@ -115,6 +123,9 @@ pub fn video_url(http: &impl Http, storage: &impl Storage, video: &str) -> Resul
     }
     if novo19::owns(video) {
         return novo19::resolve(http, storage, video);
+    }
+    if dmsites::owns(video) {
+        return dmsites::resolve(http, video);
     }
     if !replays::is_video(video) {
         return Err(Error::BadResponse(format!("not a France TV video: {video}")));
@@ -253,6 +264,23 @@ mod tests {
         assert_eq!(episodes(&http, "m6:1252").unwrap().len(), 2);
         let playback = video_url(&http, &paired().with(m6plus::TOKEN, "box"), "m6:clip_13198583").unwrap();
         assert!(playback.drm.is_some());
+    }
+
+    #[test]
+    fn dailymotion_replays_join_the_catalog_and_resolve_by_their_prefix() {
+        let vod_meta = "https://www.dailymotion.com/player/metadata/video/xc3s1pe?embedder=";
+        let meta: serde_json::Value = serde_json::from_str(&fixture("dm-metadata-vod.json")).unwrap();
+        let http = FakeHttp::new()
+            .on("https://t18.fr/api/products/14550/replays?p=1", 200, &fixture("t18-replays-33869.json"))
+            .on("https://t18.fr/api/products/14550/replays?p=2", 200, "[]")
+            .on("https://t18.fr/*", 200, &fixture("t18-cat-docs-t18.html"))
+            .on(vod_meta, 200, &fixture("dm-metadata-vod.json"))
+            .on(meta["qualities"]["auto"][0]["url"].as_str().unwrap(), 200, "#EXTM3U");
+        let catalog = load_catalog(&http, &FakeStorage::new(), &Vec::new()).unwrap();
+        assert_eq!(catalog.series.len(), replays::CURATED.len() + 2);
+        assert!(catalog.movies.iter().all(|m| m.stream.starts_with("dm:t18:")));
+        assert_eq!(episodes(&http, "dm:t18:sans-collier-14550").unwrap().len(), 3);
+        assert!(video_url(&http, &FakeStorage::new(), "dm:xc3s1pe").unwrap().url.contains("/cdn/manifest/video/xc3s1pe.m3u8"));
     }
 
     #[test]

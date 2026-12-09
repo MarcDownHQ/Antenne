@@ -6,6 +6,7 @@
 | [dailymotion.md](dailymotion.md) | Dailymotion lives: metadata, the master, the browser handshake, the encoder filter |
 | [france-tv.md](france-tv.md) | France Télévisions lives: k7, hdfauth, DRM, how long a signature lasts |
 | [arte.md](arte.md) | arte.tv replays: series and magazines as series, films and documentaries as movies, played from clear HLS |
+| [dmsites.md](dmsites.md) | Dailymotion replays of LCP, Public Sénat, L'Équipe, CNews and T18: programmes from the accounts and t18.fr, videos relayed |
 | [novo19.md](novo19.md) | Novo19 replays: its own catalogue on Red Bee Media, clear HLS or Widevine DASH, no account |
 | [replays.md](replays.md) | France TV replays from every france.tv page and partner: programmes as series, broadcasts as episodes, films as movies |
 | [m6plus.md](m6plus.md) | M6+ lives: the TV pairing code, the box token, Widevine through DRMtoday |

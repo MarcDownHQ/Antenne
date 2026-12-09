@@ -17,6 +17,9 @@
 - Novo19 replays, from Novo19's own platform: its series and magazines as series, every season in order, and its
   films and documentaries as movies, no account. Some play as clear HLS; the others are Widevine DASH and need
   Nightglass's CDM.
+- Replays of LCP, Public Sénat, L'Équipe, CNews and T18, one group per channel: each channel's programmes as series
+  (L'Équipe's by sport too) with their recent broadcasts, and T18's films as movies, from the channels' Dailymotion
+  accounts and t18.fr. Clear HLS up to 1080p with French subtitles, no account.
 
 ### Fixed
 

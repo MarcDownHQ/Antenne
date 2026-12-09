@@ -1,0 +1,14 @@
+{
+ "id": "xc3s1pe",
+ "title": "La Matinale (Émission du 09/12/2026)",
+ "duration": 9437,
+ "protected_delivery": false,
+ "qualities": {
+  "auto": [
+   {
+    "type": "application/x-mpegURL",
+    "url": "https://cdndirector.dailymotion.com/cdn/manifest/video/xc3s1pe.m3u8?sec=ZaLw5w-vguPw1vn2ItvkoFNfQylqCG-qyUvvjPlzVeGaZYHHQzWUx1dfNx1O1cEXd4U8lbpfbCV2K8LfbAv9Bg&dmTs=974757&dmV1st=A8C64C04C873E132063634A2913DB745"
+   }
+  ]
+ }
+}

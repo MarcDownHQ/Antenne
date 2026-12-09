@@ -1,0 +1,55 @@
+{
+ "page": 1,
+ "limit": 50,
+ "has_more": true,
+ "list": [
+  {
+   "id": "xc2dgbu",
+   "title": "Parlement hebdo - Le Sénat vote le non-remplacement d'un fonctionnaire sur deux",
+   "description": "Parlement Hebdo c'est le meilleur de la semaine parlementaire. Chaque vendredi, un député et un sénateur analysent les t",
+   "duration": 1561,
+   "created_time": 1796402352,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hV8Ng1h4l22xfbDq5/x480",
+   "tags": []
+  },
+  {
+   "id": "xc0i2ue",
+   "title": "Parlement hebdo - Règle d'or : quelles conséquences ?",
+   "description": "Discussions en commissions, examen en séance plénière, bataille autour des amendements, votes... À partir de reportages ",
+   "duration": 1545,
+   "created_time": 1795788202,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hJ8xc1h2P192bJVNo/x480",
+   "tags": []
+  },
+  {
+   "id": "xbyeq3i",
+   "title": "Ici l'Europe - Elections législatives anticipées en Espagne, le socialiste Pedro Sanchez en danger ?",
+   "description": "Le 29 novembre, les regards se tourneront vers l’Espagne où sont organisées des élections législatives anticipées. Après",
+   "duration": 2092,
+   "created_time": 1795273450,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/h5kcU1h0SJ14Tgeld/x480",
+   "tags": [
+    "Europe",
+    "Espagne"
+   ]
+  },
+  {
+   "id": "xby8l0e",
+   "title": "Un monde, un regard - Catherine Meurisse, dessiner le vivant",
+   "description": "Depuis 10 ans elle a troqué le dessin de presse pour la bande dessinée, depuis 10 ans la rescapée des attentats de Charl",
+   "duration": 1643,
+   "created_time": 1795190260,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/h4efU1h08SfoeBt7j/x480",
+   "tags": []
+  },
+  {
+   "id": "xbyb7kq",
+   "title": "Parlement hebdo - Le Sénat rétablit la réforme de la retraite à 64 ans",
+   "description": "Parlement Hebdo c'est le meilleur de la semaine parlementaire. Chaque vendredi, un député et un sénateur analysent les t",
+   "duration": 1557,
+   "created_time": 1795177237,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/h56aQ1h05tiap7a9V/x480",
+   "tags": []
+  }
+ ]
+}

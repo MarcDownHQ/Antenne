@@ -1,0 +1,63 @@
+{
+ "page": 1,
+ "limit": 100,
+ "has_more": false,
+ "list": [
+  {
+   "id": "xegv1a",
+   "name": "Prix de la photographie politique 2026",
+   "description": null,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hcb-M1h68MmIxrF9l/x480",
+   "updated_time": 1796735266,
+   "videos_total": 3
+  },
+  {
+   "id": "xegv0q",
+   "name": "Prix de la photographie politique 2026",
+   "description": null,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hU_v21h5mhmbg9YY6/x480",
+   "updated_time": 1796410422,
+   "videos_total": 2
+  },
+  {
+   "id": "xdpxq2",
+   "name": "Politique à table !",
+   "description": null,
+   "thumbnail_480_url": null,
+   "updated_time": 1796729909,
+   "videos_total": 13
+  },
+  {
+   "id": "x8nto6",
+   "name": "Jérôme Cahuzac",
+   "description": "Le 4 décembre 2012, Jérôme Cahuzac alors ministre du Budget de François Hollande, est accusé d'évasion fiscale par Médiapart.",
+   "thumbnail_480_url": null,
+   "updated_time": 1793631344,
+   "videos_total": 0
+  },
+  {
+   "id": "x7zmrz",
+   "name": "Questions au Gouvernement - le brief",
+   "description": null,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hdYLs1h67dKiMuFdH/x480",
+   "updated_time": 1796764359,
+   "videos_total": 108
+  },
+  {
+   "id": "x7jcf9",
+   "name": "Questions au Gouvernement",
+   "description": null,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hdEak1h6GHXaryhxu/x480",
+   "updated_time": 1796752060,
+   "videos_total": 240
+  },
+  {
+   "id": "xc6slc",
+   "name": "L'émission qui augmente votre Quotient Economique",
+   "description": null,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/b2_pG1gA48VQpyDT0/x480",
+   "updated_time": 1779098536,
+   "videos_total": 1
+  }
+ ]
+}

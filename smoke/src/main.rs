@@ -3,13 +3,15 @@
 //! rendition. With the clients the Nightglass host uses: reqwest, or wreq with a browser's handshake when asked.
 //! `replay:<series>` plays the first video of a replay series instead of a channel: a France TV programme
 //! (`replay:france-2_journal-20h00`), an arte.tv one (`replay:arte:RC-014085`), an RMC BFM Play one
-//! (`replay:rmc:default:fip-edito-les-grandes-gueules`), an M6+ one (`replay:m6:1252`) or a Novo19 one
-//! (`replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb`). A replay that needs an account stops at the sign-in
-//! prompt and reports its videos, which counts as a pass: the listing and the prompt are what can be checked without
-//! one.
+//! (`replay:rmc:default:fip-edito-les-grandes-gueules`), an M6+ one (`replay:m6:1252`), a Novo19 one
+//! (`replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb`) or one of a channel's replays on Dailymotion
+//! (`replay:dm:cnews:la_matinale`, `replay:dm:t18:chez-calvi-33869`). A replay that needs an account stops at the
+//! sign-in prompt and reports its videos, which counts as a pass: the listing and the prompt are what can be checked
+//! without one.
 //! `replays` loads the catalog and reports the replay listing: its programmes, videos and groups, and what it keeps.
 //! `m6-listing` lists the M6+ channel pages, as the catalog does, and fails when they give no programme.
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
+//! `dm-listing` checks that the listing of the channels' replays on Dailymotion has a programme in every group.
 //! `catchup:<channel>` plays the half hour that started two hours ago on a France TV live instead.
 //! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, one replay
 //! per platform, one catch-up and the guide.
@@ -22,7 +24,7 @@ use std::process::ExitCode;
 use antenne::catalog::{CHANNELS, EPG_IDS, Entry, GUIDE, Source};
 use antenne::host::{Http, Request, Response, Storage};
 use antenne::model::{Browser, Error, Manifest, Media, Playback};
-use antenne::provider;
+use antenne::{dmsites, provider};
 use reqwest::Url;
 use wreq_util::Emulation;
 
@@ -246,6 +248,9 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     picks.push(("m6-replay", Some("replay:m6:1252")));
     picks.push(("m6-listing", Some("m6-listing")));
     picks.push(("novo19-replay", Some("replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb")));
+    picks.push(("dailymotion-replay", Some("replay:dm:cnews:la_matinale")));
+    picks.push(("t18-replay", Some("replay:dm:t18:chez-calvi-33869")));
+    picks.push(("dailymotion-listing", Some("dm-listing")));
     picks.push(("guide", Some("guide")));
     picks.push(("catchup", Some("catchup:france-2")));
     picks
@@ -267,6 +272,22 @@ fn guide(client: &Client) -> Result<String, String> {
     }
     let programmes: usize = EPG_IDS.iter().map(|(_, epg)| listed(epg)).sum();
     Ok(format!("{} channels mapped, {programmes} programmes", EPG_IDS.len()))
+}
+
+/// How many programmes the Dailymotion replays list in each group; an error naming the groups left empty.
+fn dm_listing(client: &Client) -> Result<String, String> {
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs().cast_signed());
+    let (series, movies) = dmsites::listing(client, &Memory::default(), now);
+    let counts: Vec<(&str, usize)> = dmsites::groups()
+        .map(|group| {
+            let listed = series.iter().filter(|s| s.group.as_deref() == Some(group)).count()
+                + movies.iter().filter(|m| m.group.as_deref() == Some(group)).count();
+            (group, listed)
+        })
+        .collect();
+    let report = counts.iter().map(|(group, n)| format!("{group} {n}")).collect::<Vec<_>>().join(", ");
+    let empty: Vec<&str> = counts.iter().filter(|(_, n)| *n == 0).map(|(group, _)| *group).collect();
+    if empty.is_empty() { Ok(report) } else { Err(format!("no programme for {}: {report}", empty.join(", "))) }
 }
 
 /// The error with each address cut to its host and last path segment: the rest can carry a session.
@@ -329,6 +350,9 @@ fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
             return Err("the M6+ channel pages gave no programme".into());
         }
         return Ok(format!("{} series, {} movies", series.len(), movies.len()));
+    }
+    if id == "dm-listing" {
+        return dm_listing(client);
     }
     if let Some(channel) = id.strip_prefix("catchup:") {
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs().cast_signed());
@@ -408,6 +432,9 @@ mod tests {
         assert!(picks.contains(&("m6-replay", Some("replay:m6:1252"))));
         assert!(picks.contains(&("m6-listing", Some("m6-listing"))));
         assert!(picks.contains(&("novo19-replay", Some("replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb"))));
+        assert!(picks.contains(&("dailymotion-replay", Some("replay:dm:cnews:la_matinale"))));
+        assert!(picks.contains(&("t18-replay", Some("replay:dm:t18:chez-calvi-33869"))));
+        assert!(picks.contains(&("dailymotion-listing", Some("dm-listing"))));
         assert!(picks.contains(&("guide", Some("guide"))));
         assert!(picks.contains(&("catchup", Some("catchup:france-2"))));
     }

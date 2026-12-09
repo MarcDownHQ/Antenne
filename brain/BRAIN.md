@@ -7,9 +7,9 @@ with a date, in [architecture/services.md](architecture/services.md).
 
 Antenne is a Nightglass provider plugin. Nightglass loads `antenne.wasm`, asks it for its channel list, and calls it
 again each time a channel is played; Antenne then asks the channel's service for a fresh live address. It also lists
-France TV's, arte.tv's, RMC BFM Play's, M6+'s and Novo19's replays as series and movies, resolved the same way when one
-is played. For the four M6+ channels, the three RMC BFM Play ones, CStar and Novo19's protected replays, which are
-Widevine, Nightglass also calls it for each license.
+France TV's, arte.tv's, RMC BFM Play's, M6+'s and Novo19's replays, and those LCP, Public Sénat, L'Équipe, CNews and T18
+put on Dailymotion, as series and movies, resolved the same way when one is played. For the four M6+ channels, the three
+RMC BFM Play ones, CStar and Novo19's protected replays, which are Widevine, Nightglass also calls it for each license.
 
 ## Topics
 
@@ -40,6 +40,7 @@ Widevine, Nightglass also calls it for each license.
 | Which RMC BFM Play replays are listed, and what does playing one need? | [features/rmc-replays.md](features/rmc-replays.md) |
 | Which M6+ replays are listed, and what does playing one need? | [features/m6replay.md](features/m6replay.md) |
 | Which Novo19 replays are listed, and which are Widevine? | [features/novo19.md](features/novo19.md) |
+| Where do the LCP, Public Sénat, L'Équipe, CNews and T18 replays come from? | [features/dmsites.md](features/dmsites.md) |
 | Which channels have catch-up, and how is a programme cut out of the live? | [features/france-tv.md](features/france-tv.md) |
 | What happens with DRM? | [features/m6plus.md](features/m6plus.md), [features/rmc.md](features/rmc.md), [features/canalplus.md](features/canalplus.md), [features/novo19.md](features/novo19.md), [decisions.md](decisions.md), [features/france-tv.md](features/france-tv.md), [features/dailymotion.md](features/dailymotion.md) |
 | How does M6+ sign in, and what happens when the viewer removes the device? | [features/m6plus.md](features/m6plus.md) |

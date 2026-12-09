@@ -1,0 +1,84 @@
+{
+ "page": 1,
+ "limit": 100,
+ "has_more": false,
+ "list": [
+  {
+   "id": "xc3s1pe",
+   "title": "La Matinale (Émission du 09/12/2026)",
+   "description": "Tous les matins, Romain Desarbres, ses chroniqueurs et ses invités vous informent dans #LaMatinale",
+   "duration": 9437,
+   "created_time": 1796804076,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/he8gY1h6HA0S5O9Pp/x480",
+   "tags": [
+    "la_matinale"
+   ]
+  },
+  {
+   "id": "xc3pkdq",
+   "title": "Édition de la Nuit (Émission du 08/12/2026)",
+   "description": "Le résumé de toute l'actualité et des faits marquants de la journée",
+   "duration": 1260,
+   "created_time": 1796772328,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hdiPk1h6EUAWOtPTp/x480",
+   "tags": [
+    "edition_nuit"
+   ]
+  },
+  {
+   "id": "xc3jxdm",
+   "title": "Police - Justice : 24H en France (Émission du 08/12/2026)",
+   "description": "Lorsque les faits divers deviennent des faits de société, ils racontent la France d’aujourd’hui. Chaque jour, Police - J",
+   "duration": 6048,
+   "created_time": 1796738719,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hciAw1h61HaHAYxht/x480",
+   "tags": [
+    "police_justice_24h"
+   ]
+  },
+  {
+   "id": "xc3goty",
+   "title": "La Matinale (Émission du 08/12/2026)",
+   "description": "Tous les matins, Romain Desarbres, ses chroniqueurs et ses invités vous informent dans #LaMatinale",
+   "duration": 9200,
+   "created_time": 1796717439,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hc7Is1h5yuc2Ff9bc/x480",
+   "tags": [
+    "la_matinale"
+   ]
+  },
+  {
+   "id": "xc3edk2",
+   "title": "Édition de la Nuit (Émission du 07/12/2026)",
+   "description": "Le résumé de toute l'actualité et des faits marquants de la journée",
+   "duration": 1209,
+   "created_time": 1796687746,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hbiyY1h5v0mpD7sTM/x480",
+   "tags": [
+    "edition_nuit"
+   ]
+  },
+  {
+   "id": "xc37li2",
+   "title": "Police - Justice : 24H en France (Émission du 07/12/2026)",
+   "description": "Lorsque les faits divers deviennent des faits de société, ils racontent la France d’aujourd’hui. Chaque jour, Police - J",
+   "duration": 5950,
+   "created_time": 1796653367,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/haVkQ1h5iIdAAzPZj/x480",
+   "tags": [
+    "police_justice_24h"
+   ]
+  },
+  {
+   "id": "xc2uz4u",
+   "title": "Mathieu Lefèvre : Le Grand Rendez-Vous (Émission du 06/12/2026)",
+   "description": "Pierre de Vilno reçoit Mathieu Lefèvre, porte-parole du gouvernement, dans #LeGrandRDV, en partenariat avec Europe 1 et ",
+   "duration": 2860,
+   "created_time": 1796554811,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hYFzU1h5LWMn_f5Bq/x480",
+   "tags": [
+    "le_grand_rendez_vous"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "page": 1,
+ "limit": 100,
+ "has_more": false,
+ "list": [
+  {
+   "id": "xc3n7s6",
+   "title": "Présidentielle : les candidats face aux journalistes de l'Association de la Presse Présidentielle",
+   "description": "À quelques mois de la présidentielle, huit des principaux candidats à l'Élysée se succèdent face aux journalistes de l'A",
+   "duration": 11451,
+   "created_time": 1796754265,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hdHec1h67nN0_bw3v/x480",
+   "tags": []
+  },
+  {
+   "id": "xc3jjjq",
+   "title": "100% Sénat - Budget 2027 : le Sénat vote pour une revalorisation du salaire des enseignants",
+   "description": "Les 4 et 7 décembre, le Sénat poursuivait son examen du projet de loi de finances pour 2027.  Dans la partie consacrée à",
+   "duration": 5300,
+   "created_time": 1796736688,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hcdos1h60nNOlsKmP/x480",
+   "tags": [
+    "Budget",
+    "École",
+    "Agriculture",
+    "Défense"
+   ]
+  },
+  {
+   "id": "xc3dryu",
+   "title": "Budget 2027 : le Sénat sabre une part importante des crédits du Pass Culture",
+   "description": "<br /><br />",
+   "duration": 1958,
+   "created_time": 1796681231,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hbc7M1h5xNLUnUG4t/x480",
+   "tags": [
+    "Public Sénat",
+    "Sénat",
+    "Parlementaire",
+    "Politique"
+   ]
+  },
+  {
+   "id": "xc2dgbu",
+   "title": "Parlement hebdo - Le Sénat vote le non-remplacement d'un fonctionnaire sur deux",
+   "description": "Parlement Hebdo c'est le meilleur de la semaine parlementaire. Chaque vendredi, un député et un sénateur analysent les t",
+   "duration": 1561,
+   "created_time": 1796402352,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hV8Ng1h4l22xfbDq5/x480",
+   "tags": []
+  },
+  {
+   "id": "xc23te2",
+   "title": "100% Sénat - Loi intégrale : audition de la coalition féministe et enfantiste",
+   "description": "Le 2 décembre 2026, la commission des lois auditionnait la coalition féministe et enfantiste dans le cadre de l'examen d",
+   "duration": 3616,
+   "created_time": 1796367514,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hTQcA1h4d-n_6-Txc/x480",
+   "tags": [
+    "Féminisme",
+    "Enfants"
+   ]
+  },
+  {
+   "id": "xc0i2ue",
+   "title": "Parlement hebdo - Règle d'or : quelles conséquences ?",
+   "description": "Discussions en commissions, examen en séance plénière, bataille autour des amendements, votes... À partir de reportages ",
+   "duration": 1545,
+   "created_time": 1795788202,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hJ8xc1h2P192bJVNo/x480",
+   "tags": []
+  },
+  {
+   "id": "xc2gx4u",
+   "title": "A vrai dire - Argentine : les ravages du déni climatique",
+   "description": "Les journalistes Lola Collombat et Simon Rodier ont enquêté en Argentine où le président Javier Milei nie l'impact des a",
+   "duration": 1684,
+   "created_time": 1796743694,
+   "thumbnail_480_url": "https://s2.dmcdn.net/v/hVls-1h63Gh2uAxD0/x480",
+   "tags": []
+  }
+ ]
+}

@@ -95,6 +95,24 @@ pub fn encode(value: &str) -> String {
     out
 }
 
+/// What `encode` escaped; `None` when an escape is malformed or the bytes are not UTF-8.
+pub fn decode(value: &str) -> Option<String> {
+    let bytes = value.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' {
+            let hex = bytes.get(i + 1..i + 3).filter(|h| h.iter().all(u8::is_ascii_hexdigit))?;
+            out.push(u8::from_str_radix(std::str::from_utf8(hex).ok()?, 16).ok()?);
+            i += 3;
+        } else {
+            out.push(bytes[i]);
+            i += 1;
+        }
+    }
+    String::from_utf8(out).ok()
+}
+
 /// A random version 4 UUID.
 pub fn random_uuid() -> Result<String, Error> {
     Ok(uuid(random()?))
@@ -163,6 +181,10 @@ mod tests {
     fn encodes_query_values() {
         assert_eq!(encode("https://a.test/x y?b=1&c"), "https%3A%2F%2Fa.test%2Fx%20y%3Fb%3D1%26c");
         assert_eq!(encode("A-z_0.9~"), "A-z_0.9~");
+        assert_eq!(decode(&encode("100% Sénat, l'été")).as_deref(), Some("100% Sénat, l'été"));
+        for malformed in ["%", "%4", "%zz", "%C3", "%+1"] {
+            assert_eq!(decode(malformed), None, "{malformed}");
+        }
     }
 
     #[test]

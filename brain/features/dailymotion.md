@@ -40,6 +40,12 @@ segments included, comes back unchanged.
 Mixing encoders is what makes a live play out of sync or silent: their timelines are unrelated, and a player that
 switches variants (same bandwidth on both) or takes audio from the other group jumps between them.
 
+## Videos on demand
+
+`dailymotion::resolve_video` plays a replay: the same metadata, a `/cdn/manifest/video/` master fetched with the
+Chrome handshake until one answers, relayed with the filter off, since a video's master has a single encoder. See
+[dmsites.md](dmsites.md) for the channels' replays that use it.
+
 ## Known gaps
 
 - The relay fetches the master again after `stream-url` checked it, and about one fetch in twenty is refused at

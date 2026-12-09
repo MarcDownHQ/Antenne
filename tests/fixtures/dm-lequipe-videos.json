@@ -1,0 +1,89 @@
+{
+ "page": 1,
+ "limit": 100,
+ "has_more": false,
+ "list": [
+  {
+   "id": "xc3qa76",
+   "title": "L'Équipe du Soir du 8 décembre - L'Équipe du Soir - replay",
+   "description": "Retrouvez le replay de l'Équipe du Soir du 08/12/2026.",
+   "duration": 4879,
+   "created_time": 1796781170,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hdqaY1h6E71DtNSez/x480",
+   "tags": [
+    "Tous sports",
+    "Live",
+    "LÉquipe du Soir"
+   ]
+  },
+  {
+   "id": "xc2yxvy",
+   "title": "Le replay de l'après course relais hommes d'Hochfilzen - Biathlon - Coupe du monde",
+   "description": "Retrouvez le replay de l'après course du relais hommes d'Hochfilzen du 06/12/2026.",
+   "duration": 4027,
+   "created_time": 1796583533,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hYz8E1h5bla57AYNt/x480",
+   "tags": [
+    "Biathlon",
+    "Live",
+    "Événements"
+   ]
+  },
+  {
+   "id": "xc2yty6",
+   "title": "Le replay du relais hommes d'Hochfilzen - Biathlon - Coupe du monde",
+   "description": "Retrouvez le replay du relais hommes d'Hochfilzen du 06/12/2026.",
+   "duration": 4492,
+   "created_time": 1796583085,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hYxuU1h5iuuGuBTsA/x480",
+   "tags": [
+    "Biathlon",
+    "Live",
+    "Événements"
+   ]
+  },
+  {
+   "id": "xc2i0tq",
+   "title": "L'Équipe du Soir du 4 décembre - L'Équipe du Soir - replay",
+   "description": "Retrouvez le replay de l'Équipe du Soir du 04/12/2026.",
+   "duration": 3756,
+   "created_time": 1796445954,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hVyQk1h5UssnliMpM/x480",
+   "tags": [
+    "Tous sports",
+    "Live",
+    "LÉquipe du Soir",
+    "Replays démission",
+    "Chaîne"
+   ]
+  },
+  {
+   "id": "xc2hmha",
+   "title": "Droits TV Ligue 1 : La LFP repousse la décision ! - L'Équipe du Soir - extrait",
+   "description": "Retrouvez le replay du débat de l'Équipe du Soir du 04/12/2026.",
+   "duration": 1007,
+   "created_time": 1796440748,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hVtuE1h520Tje4eJb/x480",
+   "tags": [
+    "Tous sports",
+    "Live",
+    "LÉquipe du Soir",
+    "Actus",
+    "Chaîne"
+   ]
+  },
+  {
+   "id": "xc1w4mi",
+   "title": "Le Real Madrid est-il plus fort qu'on ne le pense ? - L'Équipe du Soir - extrait",
+   "description": "Retrouvez le replay du débat de l'Équipe du Soir du 02/12/2026.",
+   "duration": 1532,
+   "created_time": 1796267272,
+   "thumbnail_480_url": "https://s1.dmcdn.net/v/hS31g1h4Gl6va-1ku/x480",
+   "tags": [
+    "Tous sports",
+    "Live",
+    "LÉquipe du Soir"
+   ]
+  }
+ ]
+}
