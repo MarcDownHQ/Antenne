@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 
 use crate::catchup::parse_date;
 use crate::dailymotion;
-use crate::host::{BROWSER_UA, Http, Request, Storage, encode};
+use crate::host::{BROWSER_UA, Http, Request, Storage, decode, encode};
 use crate::html::{attribute, between};
 use crate::model::{Episode, Error, Movie, Playback, Series};
 
@@ -49,7 +49,7 @@ struct Programme {
     name: String,
     spelled: bool,
     poster: Value,
-    seen: usize,
+    broadcasts: Vec<String>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -75,8 +75,8 @@ const CHANNELS: &[Channel] = &[
     Channel { key: "t18", group: "T18", user: "t18", programmes: Programmes::Site },
 ];
 
-/// The programmes of every channel, kept six hours, or ten minutes when a page did not answer. Nothing kept when no
-/// page answers.
+/// The programmes of every channel, kept six hours, or ten minutes when a page did not answer or a channel had none.
+/// Nothing kept when no page answers.
 pub fn listing(http: &impl Http, storage: &impl Storage, now: i64) -> (Vec<Series>, Vec<Movie>) {
     let fetched = storage.get(LISTING_KEY).and_then(|kept| serde_json::from_str::<Vec<Value>>(&kept).ok()).unwrap_or_else(|| {
         let (fetched, complete) = fetch(http, now);
@@ -118,7 +118,7 @@ fn fetch(http: &impl Http, now: i64) -> (Vec<Value>, bool) {
             Programmes::Tags | Programmes::Titles => scanned(http, channel),
             Programmes::Site => t18_programmes(http, channel),
         };
-        complete &= whole;
+        complete &= whole && !items.is_empty();
         found.extend(items);
     }
     (found, complete)
@@ -167,14 +167,21 @@ fn playlists(http: &impl Http, channel: &Channel, now: i64) -> (Vec<Value>, bool
     (found, complete)
 }
 
-/// The programmes of the account's recent broadcasts, newest first, those seen at least twice.
+/// The groups the listing puts the programmes in.
+pub fn groups() -> impl Iterator<Item = &'static str> {
+    CHANNELS.iter().map(|c| c.group)
+}
+
+fn scan_url(channel: &Channel, page: usize) -> String {
+    format!("{API}user/{}/videos?fields={VIDEO_FIELDS}&longer_than={LONGER_THAN}&sort=recent&limit=100&page={page}", channel.user)
+}
+
+/// The programmes of the account's recent broadcasts, newest first, those with at least two different broadcasts.
 fn scanned(http: &impl Http, channel: &Channel) -> (Vec<Value>, bool) {
     let mut programmes: Vec<Programme> = Vec::new();
     let mut complete = true;
     for page in 1..=SCAN_PAGES {
-        let url =
-            format!("{API}user/{}/videos?fields={VIDEO_FIELDS}&longer_than={LONGER_THAN}&sort=recent&limit=100&page={page}", channel.user);
-        let Ok(answer) = http.json(&Request::get(url)) else {
+        let Ok(answer) = http.json(&Request::get(scan_url(channel, page))) else {
             complete = false;
             break;
         };
@@ -183,16 +190,31 @@ fn scanned(http: &impl Http, channel: &Channel) -> (Vec<Value>, bool) {
             if is_extract(title) {
                 continue;
             }
-            let found = if channel.programmes == Programmes::Tags { tag(video) } else { title_programme(title) };
-            let Some(key) = found else { continue };
+            let (key, spelling) = if channel.programmes == Programmes::Tags {
+                let Some(tag) = tag(video) else { continue };
+                (tag, String::new())
+            } else {
+                let Some(programme) = title_programme(title) else { continue };
+                (fold(&programme), programme)
+            };
             let index = programmes.iter().position(|p| p.key == key).unwrap_or_else(|| {
-                let name = if channel.programmes == Programmes::Tags { String::new() } else { key.clone() };
-                programmes.push(Programme { key, name, spelled: false, poster: video["thumbnail_480_url"].clone(), seen: 0 });
+                programmes.push(Programme {
+                    key,
+                    name: spelling.clone(),
+                    spelled: false,
+                    poster: video["thumbnail_480_url"].clone(),
+                    broadcasts: Vec::new(),
+                });
                 programmes.len() - 1
             });
             let programme = &mut programmes[index];
-            programme.seen += 1;
-            if channel.programmes == Programmes::Tags && !programme.spelled {
+            let broadcast = tidy(title).to_lowercase();
+            if !programme.broadcasts.contains(&broadcast) {
+                programme.broadcasts.push(broadcast);
+            }
+            if channel.programmes == Programmes::Titles && better_spelling(&spelling, &programme.name) {
+                programme.name = spelling;
+            } else if channel.programmes == Programmes::Tags && !programme.spelled {
                 if let Some(name) = spelled(&programme.key, title) {
                     (programme.name, programme.spelled) = (name, true);
                 } else if programme.name.is_empty() {
@@ -206,7 +228,7 @@ fn scanned(http: &impl Http, channel: &Channel) -> (Vec<Value>, bool) {
     }
     let found = programmes
         .into_iter()
-        .filter(|p| p.seen >= 2)
+        .filter(|p| p.broadcasts.len() >= 2)
         .take(MAX_SERIES)
         .map(|p| {
             let name = if p.name.is_empty() { pretty(&p.key) } else { p.name };
@@ -223,9 +245,40 @@ fn tag(video: &Value) -> Option<String> {
 
 /// The programme a title starts with: `Parlement hebdo - Règle d'or : quelles conséquences ?`.
 fn title_programme(title: &str) -> Option<String> {
+    title_parts(title).map(|(programme, _)| programme.to_string())
+}
+
+fn title_parts(title: &str) -> Option<(&str, &str)> {
     let (programme, rest) = title.split_once(" - ")?;
-    let programme = programme.trim();
-    (!programme.is_empty() && programme.chars().count() <= 40 && !rest.trim().is_empty()).then(|| programme.to_string())
+    let (programme, rest) = (programme.trim(), rest.trim());
+    (!programme.is_empty() && programme.chars().count() <= 40 && !rest.is_empty()).then_some((programme, rest))
+}
+
+/// The programme a title names, whatever its case and its season: `MEDITERRANEO 2025/2026` is `mediterraneo`.
+fn fold(programme: &str) -> String {
+    let mut words: Vec<&str> = programme.split_whitespace().collect();
+    loop {
+        let n = words.len();
+        if n > 1 && is_year(words[n - 1]) {
+            words.pop();
+        } else if n > 2 && words[n - 2].eq_ignore_ascii_case("saison") && words[n - 1].bytes().all(|b| b.is_ascii_digit()) {
+            words.truncate(n - 2);
+        } else {
+            break;
+        }
+    }
+    words.join(" ").to_lowercase()
+}
+
+/// `2026`, `2025/2026` or `2025-2026`.
+fn is_year(word: &str) -> bool {
+    word.split(['/', '-']).all(|y| y.len() == 4 && y.bytes().all(|b| b.is_ascii_digit()))
+}
+
+/// Mixed case over capitals, then the shorter: `Mediterraneo` over `MEDITERRANEO 2025/2026`.
+fn better_spelling(candidate: &str, current: &str) -> bool {
+    let shouting = |s: &str| !s.chars().any(char::is_lowercase);
+    (shouting(candidate), candidate.chars().count()) < (shouting(current), current.chars().count())
 }
 
 /// The part of a title that spells the tag, accents aside: `100% Politique` for `100_politique`, `Face à l'Info`
@@ -309,38 +362,25 @@ pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     let bad = || Error::BadResponse(format!("not a Dailymotion replay series: {series}"));
     let (channel, key) = series.strip_prefix(PREFIX).and_then(|rest| rest.split_once(':')).ok_or_else(bad)?;
     let channel = CHANNELS.iter().find(|c| c.key == channel).ok_or_else(bad)?;
-    if key.is_empty() {
-        return Err(bad());
-    }
+    let key = decode(key).filter(|k| !k.is_empty()).ok_or_else(bad)?;
+    let key = key.as_str();
     let episodes = match channel.programmes {
         Programmes::Site => t18_episodes(http, key)?,
         Programmes::Playlists => {
             if !is_video_id(key) {
                 return Err(bad());
             }
-            videos(http, &format!("{API}playlist/{key}/videos?fields={VIDEO_FIELDS}&limit={EPISODES}"), None)?
+            listed(&http.json(&Request::get(format!("{API}playlist/{key}/videos?fields={VIDEO_FIELDS}&limit={EPISODES}")))?, None)
         }
-        Programmes::Tags => videos(
-            http,
-            &format!(
+        Programmes::Tags => listed(
+            &http.json(&Request::get(format!(
                 "{API}user/{}/videos?fields={VIDEO_FIELDS}&tags={}&longer_than={LONGER_THAN}&sort=recent&limit={EPISODES}",
                 channel.user,
                 encode(key)
-            ),
+            )))?,
             None,
-        )?,
-        Programmes::Titles => {
-            let start = format!("{key} - ");
-            videos(
-                http,
-                &format!(
-                    "{API}user/{}/videos?fields={VIDEO_FIELDS}&search={}&longer_than={LONGER_THAN}&sort=recent&limit={EPISODES}",
-                    channel.user,
-                    encode(key)
-                ),
-                Some(&start),
-            )?
-        }
+        ),
+        Programmes::Titles => titled(http, channel, key)?,
     };
     if episodes.is_empty() {
         return Err(Error::BadResponse(format!("Dailymotion has no video of {series}")));
@@ -348,11 +388,28 @@ pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     Ok(episodes)
 }
 
-/// The videos an API address lists, without the extracts, and when `start` is given only the titles that start with it,
+/// The broadcasts of a programme named in their titles, from the pages the listing looked through.
+fn titled(http: &impl Http, channel: &Channel, programme: &str) -> Result<Vec<Episode>, Error> {
+    let mut found = Vec::new();
+    for page in 1..=SCAN_PAGES {
+        let answer = match http.json(&Request::get(scan_url(channel, page))) {
+            Ok(answer) => answer,
+            Err(e) if page == 1 => return Err(e),
+            Err(_) => break,
+        };
+        found.extend(listed(&answer, Some(programme)));
+        if found.len() >= EPISODES || answer["has_more"] != true {
+            break;
+        }
+    }
+    found.truncate(EPISODES);
+    Ok(found)
+}
+
+/// The videos of an API answer, without the extracts, and when `programme` is given only those whose title names it,
 /// cut from them.
-fn videos(http: &impl Http, url: &str, start: Option<&str>) -> Result<Vec<Episode>, Error> {
-    let answer = http.json(&Request::get(url))?;
-    Ok(answer["list"]
+fn listed(answer: &Value, programme: Option<&str>) -> Vec<Episode> {
+    answer["list"]
         .as_array()
         .into_iter()
         .flatten()
@@ -362,8 +419,8 @@ fn videos(http: &impl Http, url: &str, start: Option<&str>) -> Result<Vec<Episod
             if is_extract(title) {
                 return None;
             }
-            let title = match start {
-                Some(start) => title.strip_prefix(start)?.trim(),
+            let title = match programme {
+                Some(programme) => title_parts(title).filter(|(named, _)| fold(named) == programme)?.1,
                 None => title,
             };
             Some(Episode {
@@ -379,7 +436,7 @@ fn videos(http: &impl Http, url: &str, start: Option<&str>) -> Result<Vec<Episod
                 available_until: None,
             })
         })
-        .collect())
+        .collect()
 }
 
 /// The replays of a T18 programme, following its pages, without a Dailymotion id: its page gives it at play time.
@@ -460,7 +517,7 @@ pub fn resolve(http: &impl Http, stream: &str) -> Result<Playback, Error> {
 }
 
 fn series_id(channel: &Channel, key: &str) -> String {
-    format!("{PREFIX}{}:{key}", channel.key)
+    format!("{PREFIX}{}:{}", channel.key, encode(key))
 }
 
 /// A Dailymotion id: `xc3s1pe`, or a private one, `k4y4uQFxd6ONNHN7cAO`.
@@ -488,25 +545,27 @@ fn unescape(text: &str) -> String {
     tidy(text).replace("&#039;", "'").replace("&quot;", "\"").replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
 }
 
-/// `P0Y0M0DT0H59M41S` in seconds.
+/// `P0Y0M0DT0H59M41S` in seconds; years and months only when nought.
 fn iso_duration(text: &str) -> Option<u32> {
-    let time = text.strip_prefix('P')?.split_once('T')?.1;
-    let mut seconds = 0;
+    let (date, time) = text.strip_prefix('P')?.split_once('T').unwrap_or((text.strip_prefix('P')?, ""));
+    Some(iso_parts(date, &[('Y', 0), ('M', 0), ('D', 86_400)])? + iso_parts(time, &[('H', 3600), ('M', 60), ('S', 1)])?)
+}
+
+fn iso_parts(text: &str, units: &[(char, u32)]) -> Option<u32> {
+    let mut seconds: u32 = 0;
     let mut number = String::new();
-    for c in time.chars() {
+    for c in text.chars() {
         if c.is_ascii_digit() {
             number.push(c);
             continue;
         }
         let value: u32 = number.parse().ok()?;
         number.clear();
-        seconds += value
-            * match c {
-                'H' => 3600,
-                'M' => 60,
-                'S' => 1,
-                _ => return None,
-            };
+        let unit = units.iter().find(|(u, _)| *u == c)?.1;
+        if unit == 0 && value != 0 {
+            return None;
+        }
+        seconds = seconds.checked_add(value.checked_mul(unit)?)?;
     }
     number.is_empty().then_some(seconds)
 }
@@ -569,11 +628,11 @@ mod tests {
         );
         assert_eq!(
             names(&series, "L'Équipe"),
-            [pair("dm:lequipe:LÉquipe du Soir", "L'Équipe du Soir"), pair("dm:lequipe:Biathlon", "Biathlon")]
+            [pair("dm:lequipe:L%C3%89quipe%20du%20Soir", "L'Équipe du Soir"), pair("dm:lequipe:Biathlon", "Biathlon")]
         );
         assert_eq!(
             names(&series, "Public Sénat"),
-            [pair("dm:publicsenat:100% Sénat", "100% Sénat"), pair("dm:publicsenat:Parlement hebdo", "Parlement hebdo")]
+            [pair("dm:publicsenat:100%25%20s%C3%A9nat", "100% Sénat"), pair("dm:publicsenat:parlement%20hebdo", "Parlement hebdo")]
         );
         assert_eq!(
             names(&series, "T18"),
@@ -603,6 +662,39 @@ mod tests {
         let storage = FakeStorage::new();
         assert_eq!(listing(&unreachable, &storage, NOW).0.len(), 3);
         assert_eq!(storage.value(LISTING_KEY).unwrap().1, Some(PARTIAL_FOR));
+    }
+
+    #[test]
+    fn a_channel_with_no_programme_keeps_the_listing_ten_minutes() {
+        let storage = FakeStorage::new();
+        let (series, movies) = listing(&accounts().on("https://t18.fr/*", 200, "<html></html>"), &storage, NOW);
+        assert_eq!((series.len(), movies.len()), (11, 0));
+        assert_eq!(storage.value(LISTING_KEY).unwrap().1, Some(PARTIAL_FOR));
+    }
+
+    #[test]
+    fn a_programme_needs_two_broadcasts_whatever_their_case_and_season() {
+        let page = r#"{"has_more":false,"list":[
+            {"id":"xa1","title":"France - Cambodge, si loin, si proche","duration":3050},
+            {"id":"xa2","title":"France - Cambodge, si loin, si proche ","duration":3050},
+            {"id":"xa3","title":"MEDITERRANEO 2025/2026 - Naples"},
+            {"id":"xa4","title":"Mediterraneo - Gênes"},
+            {"id":"xa5","title":"Agenda 2050 - Un"},
+            {"id":"xa6","title":"Agenda 2050 - Deux"},
+            {"id":"xa7","title":"Droit de suite Saison 2 - A"},
+            {"id":"xa8","title":"Droit de suite - B"}]}"#;
+        let http = FakeHttp::new().on(&format!("{API}user/publicsenat/videos*"), 200, page);
+        let (series, _) = listing(&http, &FakeStorage::new(), NOW);
+        assert_eq!(
+            names(&series, "Public Sénat"),
+            [
+                pair("dm:publicsenat:mediterraneo", "Mediterraneo"),
+                pair("dm:publicsenat:agenda", "Agenda 2050"),
+                pair("dm:publicsenat:droit%20de%20suite", "Droit de suite"),
+            ]
+        );
+        let listed = episodes(&http, "dm:publicsenat:mediterraneo").unwrap();
+        assert_eq!(listed.iter().map(|e| e.title.as_str()).collect::<Vec<_>>(), ["Naples", "Gênes"]);
     }
 
     #[test]
@@ -637,7 +729,7 @@ mod tests {
     #[test]
     fn a_tag_lists_its_broadcasts_without_the_extracts() {
         let http = accounts();
-        let soir = episodes(&http, "dm:lequipe:LÉquipe du Soir").unwrap();
+        let soir = episodes(&http, "dm:lequipe:L%C3%89quipe%20du%20Soir").unwrap();
         assert!(http.urls()[0].contains("&tags=L%C3%89quipe%20du%20Soir&longer_than=15&sort=recent"));
         assert_eq!(soir.len(), 4);
         assert!(soir.iter().all(|e| !e.title.ends_with("extrait")));
@@ -648,12 +740,30 @@ mod tests {
 
     #[test]
     fn a_title_programme_lists_the_videos_that_start_with_it_cut_from_their_title() {
-        let http = FakeHttp::new().on(&format!("{API}user/publicsenat/videos*"), 200, &fixture("dm-publicsenat-search.json"));
-        let episodes = episodes(&http, "dm:publicsenat:Parlement hebdo").unwrap();
-        assert!(http.urls()[0].contains("&search=Parlement%20hebdo&"));
-        let titles: Vec<&str> = episodes.iter().map(|e| e.title.as_str()).collect();
-        assert_eq!(titles.len(), 3);
+        let videos = format!("{API}user/publicsenat/videos*");
+        let last =
+            r#"{"has_more":false,"list":[{"id":"xb1","title":"PARLEMENT HEBDO 2025/2026 - Le dernier"},{"id":"xb2","title":"Autre - x"}]}"#;
+        let http = FakeHttp::new().on(&videos, 200, &fixture("dm-publicsenat-search.json")).on(&videos, 200, last);
+        let listed = episodes(&http, "dm:publicsenat:parlement%20hebdo").unwrap();
+        let urls = http.urls();
+        assert_eq!(urls.len(), 2);
+        assert!(urls[0].contains("&longer_than=15&sort=recent&limit=100&page=1") && urls[1].ends_with("&page=2"));
+        let titles: Vec<&str> = listed.iter().map(|e| e.title.as_str()).collect();
+        assert_eq!(titles.len(), 4);
         assert_eq!(titles[1], "Règle d'or : quelles conséquences ?");
+        assert_eq!(titles[3], "Le dernier");
+        let broken = FakeHttp::new().on(&videos, 200, &fixture("dm-publicsenat-search.json")).on(&videos, 503, "");
+        assert_eq!(episodes(&broken, "dm:publicsenat:parlement%20hebdo").unwrap().len(), 3);
+        assert!(matches!(episodes(&FakeHttp::new(), "dm:publicsenat:parlement%20hebdo"), Err(Error::Network(_))));
+    }
+
+    #[test]
+    fn a_title_programme_stops_at_fifty_broadcasts() {
+        let list: Vec<Value> = (0..60).map(|i| json!({ "id": format!("xc{i}"), "title": format!("100% Sénat - Séance {i}") })).collect();
+        let page = json!({ "has_more": true, "list": list }).to_string();
+        let http = FakeHttp::new().on(&format!("{API}user/publicsenat/videos*"), 200, &page);
+        assert_eq!(episodes(&http, "dm:publicsenat:100%25%20s%C3%A9nat").unwrap().len(), EPISODES);
+        assert_eq!(http.urls().len(), 1);
     }
 
     #[test]
@@ -697,7 +807,18 @@ mod tests {
 
     #[test]
     fn foreign_or_malformed_ids_are_refused() {
-        for series in ["arte:RC-1", "dm:nope:x", "dm:lcp:", "dm:lcp", "dm:lcp:../x", "dm:t18:a/b", "dm:t18:Chez", "dm:t18:chez-calvi"] {
+        for series in [
+            "arte:RC-1",
+            "dm:nope:x",
+            "dm:lcp:",
+            "dm:lcp",
+            "dm:lcp:../x",
+            "dm:lcp:x%2Fy",
+            "dm:publicsenat:%zz",
+            "dm:t18:a/b",
+            "dm:t18:Chez",
+            "dm:t18:chez-calvi",
+        ] {
             assert!(matches!(episodes(&FakeHttp::new(), series), Err(Error::BadResponse(_))), "{series}");
         }
         for video in ["arte:x", "dm:", "dm:x/y", "dm:t18:chez-calvi-33869", "dm:t18:../x/y"] {
@@ -737,7 +858,11 @@ mod tests {
     fn reads_names_and_durations() {
         assert_eq!(iso_duration("P0Y0M0DT0H59M41S"), Some(3581));
         assert_eq!(iso_duration("PT1H"), Some(3600));
-        assert_eq!(iso_duration("P1D"), None);
+        assert_eq!(iso_duration("P1D"), Some(86_400));
+        assert_eq!(iso_duration("P0Y0M1DT0H0M1S"), Some(86_401));
+        assert_eq!(iso_duration("P1Y"), None);
+        assert_eq!(iso_duration("P99999D"), None);
+        assert_eq!(iso_duration("1D"), None);
         assert_eq!(iso_duration("PT5X"), None);
         assert_eq!(iso_duration("PT5"), None);
         assert_eq!(unescape(" Puremédia l&#039;hebdo &amp; &quot;co&quot; &lt;3&gt; "), "Puremédia l'hebdo & \"co\" <3>");
@@ -752,5 +877,10 @@ mod tests {
         assert_eq!(spelled("Cyclo-cross", "Le replay - Cyclocross"), Some("Cyclocross".into()));
         assert!(is_extract("Droits TV - L'Équipe du Soir - extrait "));
         assert_eq!(letters("Îlot, ôté où ça Noël"), "ilototeoucanoel");
+        assert_eq!(fold("SENAT EN ACTION 2026/2027"), "senat en action");
+        assert_eq!(fold("Le 2026"), "le");
+        assert_eq!(fold("2026"), "2026");
+        assert_eq!(fold("Saison 2"), "saison 2");
+        assert_eq!(groups().collect::<Vec<_>>(), ["LCP", "Public Sénat", "L'Équipe", "CNews", "T18"]);
     }
 }
