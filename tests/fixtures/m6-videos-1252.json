@@ -1,0 +1,60 @@
+[
+ {
+  "id": "clip_12994206",
+  "type": "vi",
+  "title": "Michel Vieira, président de MDA Discount",
+  "description": "C’est au tour du patron de MDA Discount de passer incognito ! Créée en 1985 et basé à Lozanne près de Lyon, MDA Discount",
+  "program": {
+   "id": 1252,
+   "title": "Patron incognito",
+   "code": "patron-incognito"
+  },
+  "display_image": {
+   "external_key": "3938136",
+   "role": "vignette",
+   "id": 3686634,
+   "sort_index": 0,
+   "title": "Michel Vieira, président de MDA Discount_m6web"
+  },
+  "freemium_products": [],
+  "purchasable": false,
+  "publication_date": "2026-12-09 02:50:11",
+  "duration": 5494,
+  "service_display": {
+   "code": "m6replay",
+   "id": 1,
+   "title": "M6",
+   "priority": 1,
+   "ucid": "2vs9s11h7"
+  }
+ },
+ {
+  "id": "clip_13208223",
+  "type": "vi",
+  "title": "Thibaut Bayart, président de Chronodrive (2/2)",
+  "description": "Fondée en 2004, la société pionnière du drive en France fête ses 20 ans cette année et appartient au Groupe Auchan depui",
+  "program": {
+   "id": 1252,
+   "title": "Patron incognito",
+   "code": "patron-incognito"
+  },
+  "display_image": {
+   "external_key": "5060978",
+   "role": "vignette",
+   "id": 4794989,
+   "sort_index": 0,
+   "title": ""
+  },
+  "freemium_products": [],
+  "purchasable": false,
+  "publication_date": "2026-12-09 01:05:32",
+  "duration": 2891,
+  "service_display": {
+   "code": "m6replay",
+   "id": 1,
+   "title": "M6",
+   "priority": 1,
+   "ucid": "2vs9s11h7"
+  }
+ }
+]

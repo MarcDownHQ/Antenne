@@ -15,6 +15,7 @@ mod hls;
 pub mod host;
 mod html;
 pub mod m6plus;
+pub mod m6replay;
 pub mod model;
 pub mod provider;
 pub mod replays;

@@ -63,7 +63,7 @@ pub fn forget_token(storage: &impl Storage) {
 pub fn resolve(http: &impl Http, storage: &impl Storage, code: &str, now: u64) -> Result<Playback, Error> {
     let session = session(http, storage, now)?;
     let url = manifest(http, code)?;
-    let token = license_token(http, storage, &session, code, now)?;
+    let token = license_token(http, storage, &session, &live(code), now)?;
     let context = serde_json::json!({ "channel": code, "token": token }).to_string();
     let drm = Drm { manifest: Manifest::Dash, certificate: None, pssh: None, context };
     Ok(Playback { drm: Some(drm), ..Playback::direct(url) })
@@ -71,14 +71,15 @@ pub fn resolve(http: &impl Http, storage: &impl Storage, code: &str, now: u64) -
 
 /// Sends the CDM's message to `DRMtoday` with the channel's license token, and a fresh token if that one is refused.
 pub fn license(http: &impl Http, storage: &impl Storage, request: &LicenseRequest, now: u64) -> Result<Vec<u8>, Error> {
-    let context: Value = serde_json::from_str(&request.context).unwrap_or_default();
-    let (Some(code), Some(token)) = (context["channel"].as_str(), context["token"].as_str()) else {
+    let given: Value = serde_json::from_str(&request.context).unwrap_or_default();
+    let content = given["channel"].as_str().map(live).or_else(|| given["video"].as_str().map(vod));
+    let (Some(content), Some(token)) = (content, given["token"].as_str()) else {
         return Err(Error::BadResponse(format!("not an M6+ playback: {}", request.url)));
     };
     let mut response = drmtoday::post(http, LICENSE, token, &request.challenge)?;
     if !response.ok() {
         let session = session(http, storage, now)?;
-        response = drmtoday::post(http, LICENSE, &license_token(http, storage, &session, code, now)?, &request.challenge)?;
+        response = drmtoday::post(http, LICENSE, &license_token(http, storage, &session, &content, now)?, &request.challenge)?;
     }
     drmtoday::unwrap("M6+", &response)
 }
@@ -95,10 +96,19 @@ fn manifest(http: &impl Http, code: &str) -> Result<String, Error> {
         .ok_or_else(|| Error::BadResponse(format!("M6+ lists no live for {code}")))
 }
 
-/// `DRMtoday`'s token for this channel's licenses. A refused box token is renewed once.
-fn license_token(http: &impl Http, storage: &impl Storage, session: &Session, code: &str, now: u64) -> Result<String, Error> {
+fn live(code: &str) -> String {
+    format!("live/dashcenc_{code}")
+}
+
+/// The content path of a replay video, `clip_<n>`, for its upfront token.
+pub(crate) fn vod(video: &str) -> String {
+    format!("videos/{video}")
+}
+
+/// `DRMtoday`'s token for the licenses of `content`, a live or a video. A refused box token is renewed once.
+pub(crate) fn license_token(http: &impl Http, storage: &impl Storage, session: &Session, content: &str, now: u64) -> Result<String, Error> {
     let ask = |session: &Session| {
-        let url = format!("{UPFRONT}/{}/live/dashcenc_{code}/upfront-token", session.account);
+        let url = format!("{UPFRONT}/{}/{content}/upfront-token", session.account);
         http.send(&Request::get(url).header("Authorization", &format!("Bearer {}", session.token)).header("X-Customer-Name", CUSTOMER))
     };
     let mut response = ask(session)?;
@@ -110,7 +120,18 @@ fn license_token(http: &impl Http, storage: &impl Storage, session: &Session, co
         return Err(Error::Http(response.status));
     }
     let answer: Value = serde_json::from_slice(&response.body).unwrap_or_default();
-    answer["token"].as_str().map(Into::into).ok_or_else(|| Error::BadResponse(format!("M6+ gave no license token for {code}")))
+    answer["token"].as_str().map(Into::into).ok_or_else(|| Error::BadResponse(format!("M6+ gave no license token for {content}")))
+}
+
+/// A box token for the device alone, without an account: enough to browse the catalogue.
+pub(crate) fn anonymous_token(http: &impl Http, storage: &impl Storage, now: u64) -> Result<String, Error> {
+    let device = device(storage)?;
+    let path = "/v2/platforms/smarttv/getJwt";
+    let request = signed(Request::get(format!("{AUTH}{path}")), path, &[], &device, now)
+        .header("x-auth-box-id", &box_id(&device))
+        .header("x-auth-box-type", "smarttv");
+    let answer = http.json(&request)?;
+    answer["token"].as_str().map(Into::into).ok_or_else(|| Error::BadResponse("M6+ gave no token".into()))
 }
 
 fn device(storage: &impl Storage) -> Result<String, Error> {
@@ -456,6 +477,31 @@ pub mod tests {
         assert!(
             matches!(license(&none, &FakeStorage::new(), &challenge("tf1"), NOW), Err(Error::BadResponse(m)) if m.contains("not an M6+"))
         );
+    }
+
+    #[test]
+    fn a_video_license_is_replaced_with_the_video_token() {
+        let upfront = "https://drm.6cloud.fr/v1/customers/m6web/platforms/smarttv/services/6play/users/u1/videos/clip_1/upfront-token";
+        let http = FakeHttp::new().answer(LICENSE, Ok(refused(403, "41"))).on(LICENSE, 200, r#"{"status":"OK","license":"CAU="}"#).on(
+            upfront,
+            200,
+            r#"{"token":"fresh"}"#,
+        );
+        let context = serde_json::json!({ "video": "clip_1", "token": "old" }).to_string();
+        assert_eq!(license(&http, &paired().with(TOKEN, "box"), &challenge(&context), NOW), Ok(vec![8, 5]));
+        assert_eq!(http.urls()[1], upfront);
+    }
+
+    #[test]
+    fn an_anonymous_token_needs_no_account() {
+        let http = FakeHttp::new().on(JWT, 200, r#"{"token":"anon"}"#);
+        let storage = FakeStorage::new().with(DEVICE, "d1");
+        assert_eq!(anonymous_token(&http, &storage, NOW).as_deref(), Ok("anon"));
+        let sent = &http.sent()[0];
+        assert_eq!((header(sent, "x-auth-box-id"), header(sent, "X-Auth-gigya-uid")), (Some("deviceid-d1"), None));
+        assert!(header(sent, "X-Auth-Token").is_some());
+        let http = FakeHttp::new().on(JWT, 200, "{}");
+        assert!(matches!(anonymous_token(&http, &storage, NOW), Err(Error::BadResponse(_))));
     }
 
     #[test]

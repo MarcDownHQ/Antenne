@@ -1,0 +1,65 @@
+{
+ "id": "clip_13198583",
+ "type": "vi",
+ "title": "S1 E1 - Le réveil (1/2)",
+ "description": "Un vol Sydney-Los Angeles s'écrase sur une île déserte. Parmi les 48 survivants, Jack, médecin, prend les choses en main",
+ "program": {
+  "id": 28519,
+  "title": "Lost : les disparus",
+  "code": "lost-les-disparus"
+ },
+ "display_image": {
+  "external_key": "5021139",
+  "role": "vignette",
+  "id": 4756321,
+  "sort_index": 0,
+  "title": ""
+ },
+ "freemium_products": [],
+ "purchasable": false,
+ "publication_date": "2026-10-02 00:00:00",
+ "duration": 2434,
+ "service_display": {
+  "code": "m6replay",
+  "id": 1,
+  "title": "M6",
+  "priority": 1,
+  "ucid": "2vs9s11h7"
+ },
+ "clips": [
+  {
+   "video_id": "clip_13198583",
+   "duration": 2434,
+   "assets": [
+    {
+     "type": "usp_dashcenc_h264",
+     "video_quality": "sd",
+     "video_container": "mpd",
+     "video_protection": "software",
+     "full_physical_path": "https://lbcdn.6cloud.fr/resource/m6web/s/m6web/output/8/1/9/819cca3db475c8cf5c92409c252da8bbf88c902c/static/13198583_914c896ea6679980e9397630532db159_tv_dash_upTo720p_720p_vbr_cae_drm_software.mpd?expiration=1796843838&scheme=https&groups%5B0%5D=m6web&countries=QUR8RlJ8R1B8R0Z8TVF8WVR8TUN8TkN8UEZ8UkV8Qkx8TUZ8UE18VEZ8V0Y%3D&token=t"
+    },
+    {
+     "type": "usp_dashcenc_h264",
+     "video_quality": "hd",
+     "video_container": "mpd",
+     "video_protection": "software",
+     "full_physical_path": "https://lbcdn.6cloud.fr/resource/m6web/s/m6web/output/8/1/9/819cca3db475c8cf5c92409c252da8bbf88c902c/static/13198583_4822f4b1bb99c3079a9662af4e648859_tv_dash_upTo1080p_1080p_vbr_cae_drm_software.mpd?expiration=1796843838&scheme=https&groups%5B0%5D=m6web&countries=QUR8RlJ8R1B8R0Z8TVF8WVR8TUN8TkN8UEZ8UkV8Qkx8TUZ8UE18VEZ8V0Y%3D&token=t"
+    },
+    {
+     "type": "usp_smoothpr_h264",
+     "video_quality": "sd",
+     "video_container": "ismc",
+     "video_protection": "software",
+     "full_physical_path": "https://lbcdn.6cloud.fr/resource/m6web/s/m6web/output/8/1/9/819cca3db475c8cf5c92409c252da8bbf88c902c/jit_legacy_device_smooth_upTo720p_720p_c304b4b478f8406b52a602dc54f285d7_smooth_drm_software_3bf14b.ism/manifest.ismc?expiration=1796843838&scheme=https&groups%5B0%5D=m6web&countries=QUR8RlJ8R1B8R0Z8TVF8WVR8TUN8TkN8UEZ8UkV8Qkx8TUZ8UE18VEZ8V0Y%3D&token=t"
+    },
+    {
+     "type": "usp_smoothpr_h264",
+     "video_quality": "hd",
+     "video_container": "ismc",
+     "video_protection": "software",
+     "full_physical_path": "https://lbcdn.6cloud.fr/resource/m6web/s/m6web/output/8/1/9/819cca3db475c8cf5c92409c252da8bbf88c902c/jit_legacy_device_smooth_upTo1080p_1080p_3d8fcd104df7e06ab34817ebb0c1b072_smooth_drm_software_99d765.ism/manifest.ismc?expiration=1796843838&scheme=https&groups%5B0%5D=m6web&countries=QUR8RlJ8R1B8R0Z8TVF8WVR8TUN8TkN8UEZ8UkV8Qkx8TUZ8UE18VEZ8V0Y%3D&token=t"
+    }
+   ]
+  }
+ ]
+}

@@ -2,18 +2,19 @@
 
 # Antenne
 
-French live TV and France TV, arte.tv and RMC BFM Play replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
+French live TV and France TV, arte.tv, RMC BFM Play and M6+ replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
 Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 107 French live channels. The national
 public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and
 Novo19 from TF1+, CNews, L'Équipe, T18 and the radios with a
 video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W9, Gulli and 6ter from M6+, RMC Story, RMC
 Découverte and RMC Life from RMC BFM Play, CStar from canalplus.com, plus Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since most are signed
-and short-lived. France TV's replays come too, from every france.tv channel and partner (La 1ère's stations, LCP,
-Public Sénat, TV5Monde, France 24, INA, Okoo, Culturebox, France TV Sport...): its programmes as series, each
-broadcast as an episode, its films and documentaries as movies. So do arte.tv's: its series and magazines as series,
-its films and documentaries as movies, every language version in one stream. And RMC BFM Play's: the programmes of
-its eight channels as series, its single films and documentaries as movies, played with the same sign-in as its
+and short-lived. France TV's replays come too, from every france.tv channel and partner (La 1ère's stations, LCP, Public
+Sénat, TV5Monde, France 24, INA, Okoo, Culturebox, France TV Sport...): its programmes as series, each broadcast as an
+episode, its films and documentaries as movies. So do arte.tv's: its series and magazines as series, its films and
+documentaries as movies, every language version in one stream. And RMC BFM Play's: the programmes of its eight channels
+as series, its single films and documentaries as movies, played with the same sign-in as its lives. And M6+'s: the
+programmes of M6, W9, 6ter and Gulli as series and their films as movies, played through the same M6+ pairing as the
 lives.
 
 **Status: 0.3.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
@@ -109,6 +110,8 @@ channel when it is played:
   master with every language version.
 - **RMC BFM Play replays**: each channel's "Tous les programmes" lists the programmes and single videos without an
   account; a video plays like an RMC BFM Play live, Widevine HLS behind the TV sign-in.
+- **M6+ replays**: the TV layout of each channel page lists its programmes, the TV middleware their free videos;
+  playing one takes the M6+ pairing, the video's Widevine DASH manifest and a DRMtoday token for that video.
 - **The rest**: Kick, the Equidia racing API, EasyBroadcast, `HDR_VISIO` and Ultimedia players, TV Monaco's API,
   and a few fixed addresses.
 

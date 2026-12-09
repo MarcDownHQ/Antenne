@@ -10,11 +10,11 @@ both optional interfaces, `filter` and `license` (`export!(Antenne, filter, lice
 | Export | Antenne |
 | --- | --- |
 | `describe` | Id `antenne`, name "Antenne", no fields, `resolves-streams: true`, one preset ("French live TV") with an empty config |
-| `load-catalog` | The compiled-in channels, each with its `epg-id` when the guide covers it, and xmltvfr.fr's guide as `epg-url`, then the France TV, arte.tv and RMC BFM Play replays as series and movies (see [replays](../features/replays.md), [arte](../features/arte.md), [rmc-replays](../features/rmc-replays.md)) |
+| `load-catalog` | The compiled-in channels, each with its `epg-id` when the guide covers it, and xmltvfr.fr's guide as `epg-url`, then the France TV, arte.tv, RMC BFM Play and M6+ replays as series and movies (see [replays](../features/replays.md), [arte](../features/arte.md), [rmc-replays](../features/rmc-replays.md), [m6replay](../features/m6replay.md)) |
 | `stream-url` | Resolves the channel's live now (see the features); `action-required` while M6+, RMC BFM Play or TF1+ waits for its sign-in code |
 | `catchup-url` | The France TV live's last 4 hours cut to the programme, for the ten channels with a `catchup-window` (see [France TV](../features/france-tv.md)) |
-| `episodes` | The broadcasts of a France TV programme, or the videos of an arte.tv series (`arte:` ids) or an RMC BFM Play programme (`rmc:fip:` and `rmc:default:` ids) |
-| `movie-url`, `episode-url` | Resolves the replay the `stream` names: an arte.tv programme (`arte:<programId>`) from its player config, an RMC BFM Play video (`rmc:<id>`) as an RMC BFM Play live, otherwise the France TV `si_id`, like a live |
+| `episodes` | The broadcasts of a France TV programme, or the videos of an arte.tv series (`arte:` ids) , an RMC BFM Play programme (`rmc:fip:` and `rmc:default:` ids) or an M6+ programme (`m6:` ids) |
+| `movie-url`, `episode-url` | Resolves the replay the `stream` names: an arte.tv programme (`arte:<programId>`) from its player config, an RMC BFM Play video (`rmc:<id>`) as an RMC BFM Play live, an M6+ video (`m6:clip_<n>`, or a movie's `m6:<id>`) as Widevine DASH, `action-required` until M6+ is paired, otherwise the France TV `si_id`, like a live |
 | `filter` | Cuts Dailymotion masters to one encoder and France TV catch-up playlists to their programme; everything else unchanged |
 | `license` | Sends the CDM's message of an M6+ or RMC BFM Play playback to DRMtoday and returns the license bytes; the context's `service` picks which |
 

@@ -73,13 +73,14 @@ the cut playlist (France 2, Arte and France 24 passed on 2026-12-05, about 235 s
 cargo run -p antenne-smoke --release -- --canary
 ```
 
-Checks one channel per kind of source instead: the first in the catalogue that plays without an account (LCI for
-TF1+), and skips M6+ and RMC BFM Play, where every channel needs one. It also plays the newest Journal 20h00 as
-`francetv-replay`, LCP's newest Questions au gouvernement as `francetv-partner-replay`, the whole replay listing
-as `francetv-replays`, an ARTE Journal as `arte-replay`, half an hour of France 2 from two hours back as
-`catchup:france-2`, and runs the `guide` check, so a renamed guide id opens an issue. The kinds are an exhaustive
-match, so a new source does not build until it gets a name there. Errors cut each address to its host and last path
-segment, since the rest can carry a session.
+Checks one channel per kind of source instead: the first in the catalogue that plays without an account (LCI for TF1+),
+and skips M6+ and RMC BFM Play, where every channel needs one. It also plays the newest Journal 20h00 as
+`francetv-replay`, LCP's newest Questions au gouvernement as `francetv-partner-replay`, the whole replay listing as
+`francetv-replays`, an ARTE Journal as `arte-replay`, lists Patron incognito's M6+ videos as `m6-replay` (it stops at
+the pairing prompt) and the M6+ channel pages as `m6-listing`, half an hour of France 2 from two hours back as
+`catchup:france-2`, and runs the `guide` check, so a renamed guide id opens an issue. The kinds are an exhaustive match,
+so a new source does not build until it gets a name there. Errors cut each address to its host and last path segment,
+since the rest can carry a session.
 
 `.github/workflows/canary.yml` runs it every morning (05:17 UTC) and on demand on the self-hosted runner
 `zemmourz0zz`, which is in France, where GitHub's hosted runners are not: the geo-blocked lives would fail there. Each failing
