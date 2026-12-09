@@ -46,12 +46,12 @@ a network address, and the real one is only known at play time.
 
 The catalog's `epg-url` is xmltvfr.fr's guide of the channels receivable in France
 (`https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz`); Nightglass downloads it itself, gzip and all, and matches each channel
-by its `epg-id`. `catalog::EPG_IDS` gives the guide's id for 84 channels, checked by hand against the guide's display
+by its `epg-id`. `catalog::EPG_IDS` gives the guide's id for 83 channels, checked by hand against the guide's display
 names and programmes on 2026-12-05: the national, TNT and France TV channels, the 25 France 3 editions (France 3
 NoA is `France3NouvelleAquitaine.fr`, whose programmes are NoA's), BFM and its local channels (under their former
 ids: BFM Lyon is `TeleLyonMetropole.fr`), and most local stations.
 
-Without a guide: Public Sénat, B Smart, France TV Sport, La chaîne des Maternelles, the Equidia racing feeds, the
+Without a guide: INA (`INA70s.fr` is declared but empty since 2026-12-09), Public Sénat, B Smart, France TV Sport, La chaîne des Maternelles, the Equidia racing feeds, the
 radios but Europe 1, Réunion and Nouvelle-Calédonie La 1ère, TV7 Colmar, Moselle TV (`TV8MoselleEst.fr` is another
 channel), TG+ and TV Monaco. B Smart, the two La 1ère stations and TV Monaco are only in xmltvfr's 782-channel guide,
 twice the download.

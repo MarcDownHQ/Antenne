@@ -322,6 +322,8 @@ rebuilt about 04:38 Paris time (`last-modified`), served behind Cloudflare with 
 France file ran from about 38 hours back to 8 days ahead, 111,476 programmes. Channel ids are CamelCase with a country
 suffix (`France2.fr`, `LEquipe21.fr`), some keeping a channel's former name (`NT1.fr` for TFX, `Numero23.fr` for RMC
 Story, `Cherie25.fr` for RMC Life). Placeholder schedules exist: Europe 1 TV is "La chaine EUROPE 1" in 3-hour blocks.
+On 2026-12-09, 23 of the France file's 401 channels were declared with no programme, among them `INA70s.fr`, which
+had some on 2026-12-05.
 
 ## Numbers and logos
 
