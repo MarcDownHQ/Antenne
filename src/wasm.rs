@@ -1,8 +1,6 @@
 //! The component boundary: the Nightglass contract's exports and imports, from the `nightglass-plugin` crate, adapted to
 //! the plain Rust of the crate.
 
-#![allow(clippy::too_many_arguments, clippy::same_length_and_capacity, reason = "the code wit-bindgen generates")]
-
 use crate::{host, model};
 
 use nightglass_plugin::types::{Catalog, Channel, Config, Episode, Error, LicenseRequest, Media, Movie, Playback, ProviderInfo, Series};
