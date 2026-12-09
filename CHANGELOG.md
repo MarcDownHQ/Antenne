@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 ### Added
 
 - France TV replays: the news bulletins, magazines, talk shows and the programmes of the France 2, 3, 4, 5 and
