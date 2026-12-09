@@ -25,7 +25,7 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 
 ## M2 - What is on
 
-- [x] Programme guide: xmltvfr.fr's France XMLTV as the catalog's `epg-url`, an `epg-id` for 83 channels. Decided:
+- [x] Programme guide: xmltvfr.fr's France XMLTV as the catalog's `epg-url`, an `epg-id` for 82 channels. Decided:
       a published guide the app reads itself rather than `catalog.programmes` built from the services, which only
       expose "now" (see decisions).
 - [ ] France TV one-off event lives from `generic/directs` (items with neither `channel` nor `partner`), listed

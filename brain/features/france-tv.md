@@ -1,7 +1,7 @@
 # France Télévisions lives
 
 France 2 to 5, franceinfo:, Arte, LCP, the 25 France 3 editions, the france.tv channels (Sport, Docs, Séries, La
-chaîne des Maternelles), the partners (TV5Monde, France 24, INA, Mieux) and two La 1ère stations. Each entry
+chaîne des Maternelles), the partners (TV5Monde, France 24, INA, Mieux) and Nouvelle-Calédonie La 1ère. Each entry
 carries its broadcast id (`si_id`, a UUID), compiled in: the ids were stable across calls.
 
 ## Resolving

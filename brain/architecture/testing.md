@@ -57,7 +57,7 @@ programme instead: its episodes through `provider::episodes`, then its newest br
 (Journal 20h00, Astrid et Raphaëlle and C dans l'air passed on 2026-12-05).
 
 `guide` downloads the guide and fails when it lists no programme for a channel of `catalog::EPG_IDS` (84 channels and
-28,328 programmes on 2026-12-05, 83 since INA's went empty).
+28,328 programmes on 2026-12-05, 82 since INA's went empty and TéléPaese left the catalog).
 
 ## The canary
 
