@@ -1,0 +1,104 @@
+{
+ "item": {
+  "label": "TV5MONDE"
+ },
+ "collections": [
+  {
+   "type": "playlist_program",
+   "label": "Séries",
+   "items": [
+    {
+     "type": "program",
+     "label": "La grande galerie francophone",
+     "program_path": "tv5-monde_la-grande-galerie-francophone",
+     "description": "Chaque semaine et en public, Ali Baddou et sa bande de chroniqueurs reçoivent des artistes francophones qui sont au coeur de l'actualité et font bouger les lignes. Espace d'échanges, de créations et de surprises, \"La grande galerie francophone\" célèbre l'art et le partage avec tous.",
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/wbn1tb6t5oGUAYvkMCe1X_msP0k/400x533/filters:quality(85)/6/i/d/phpykkdi6.jpg",
+        "w:800": "https://medias.france.tv/aWdxcvAu99CHJ9aeSKb2d2hxvVQ/800x1066/filters:quality(85)/6/i/d/phpykkdi6.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "program",
+     "label": "Les Nouveaux Boss",
+     "program_path": "tv5-monde_les-nouveaux-boss",
+     "description": "Le tout premier concours audiovisuel panafricain d'entrepreneurs. Durant huit semaines, seize candidats originaires de toute l'Afrique seront accompagnés par quatre mentors d'exception pour développer leur projet : Claude Borna, A'Salfo, Nicole Sulu et Yassine Laghzioui. Des personnalités viendront ",
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/aYLZt_haEYaVRg-0UXM7Iz485M0/400x533/filters:quality(85)/3/b/3/c0e903baca5c476c9d225e15eb89e3b3.jpg",
+        "w:800": "https://medias.france.tv/jN2UVqzm1HIww55CeZaq8qGLEts/800x1066/filters:quality(85)/3/b/3/c0e903baca5c476c9d225e15eb89e3b3.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "program",
+     "label": "En haute mer",
+     "program_path": "tv5-monde_en-haute-mer",
+     "description": "Quand Julia, sa compagne, disparaît sur un cargo de la marine marchande suisse, Florian se fait embaucher à bord pour enquêter. Mais le jeune homme se retrouve rapidement accusé d'un meurtre. L'inspectrice Aurélie Mercier, de la police de Genève, est alors chargée de le rapatrier. Une fois sur le ba",
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/NTUczd5K1uKDDjI_LwA40Y6gdQE/400x533/filters:quality(85)/0/9/7/d90ae40b7fe74093bf68677719f50790.jpg",
+        "w:800": "https://medias.france.tv/g6bDFrLefXbygrFaVo9ESPzU8B4/800x1066/filters:quality(85)/0/9/7/d90ae40b7fe74093bf68677719f50790.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "playlist_video",
+   "label": "Films",
+   "items": [
+    {
+     "type": "unitaire",
+     "title": "Bootlegger",
+     "si_id": "275eb7f9-3aa1-4004-8dbc-4acba0042bf7",
+     "description": "Mani, étudiante en droit, retourne dans sa communauté autochtone, au nord du Québec, pour y poursuivre ses recherches. Elle va vite prendre position dans un projet de référendum sur la vente libre d'alcool qui menace le trafic de Laura.",
+     "duration": 4612,
+     "end_date": 1827529200,
+     "partner": {
+      "partner_path": "tv5-monde"
+     },
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/lTuH39UIEGY2Ucs4_1jC5E0eIKI/400x533/filters:quality(85)/4/6/a/895635a53e8f49b990b6f2c281c8ea64.jpg",
+        "w:800": "https://medias.france.tv/UIAva0YxSd8xOQgivIdQEWa_iMc/800x1066/filters:quality(85)/4/6/a/895635a53e8f49b990b6f2c281c8ea64.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "unitaire",
+     "title": "Diamond Island",
+     "si_id": "d31c8a87-a823-41a8-9f51-118751f11a14",
+     "description": "Bora, 18 ans, quitte son village natal pour travailler sur le chantier d'un complexe immobilier ultra-moderne sur Diamond Island, à Phnom Penh.\rLa mutation du Cambodge en miroir de la mue d'un jeune homme à peine sorti de l'adolescence. Une élégie urbaine et sensuelle.",
+     "duration": 5942,
+     "end_date": 1840658400,
+     "partner": {
+      "partner_path": "tv5-monde"
+     },
+     "images": [
+      {
+       "type": "vignette_3x4",
+       "urls": {
+        "w:400": "https://medias.france.tv/bMplVqV1TYs0d5p6Bday7J5yVX8/400x533/filters:quality(85)/3/e/4/f65f24b4944d4cd89b31c5cca3f664e3.jpg",
+        "w:800": "https://medias.france.tv/Um67BOm0SHj_UBSwvTFIN7JOAFA/800x1066/filters:quality(85)/3/e/4/f65f24b4944d4cd89b31c5cca3f664e3.jpg"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

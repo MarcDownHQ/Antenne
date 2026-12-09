@@ -7,11 +7,46 @@ use crate::host::{BROWSER_UA, Http, Request, Storage, encode};
 use crate::model::{Episode, Error, Movie, Series};
 
 const API: &str = "https://api-mobile.yatta.francetv.fr/apps/";
-const CHANNELS: &[(&str, &str)] =
-    &[("france-2", "France 2"), ("france-3", "France 3"), ("france-4", "France 4"), ("france-5", "France 5"), ("franceinfo", "franceinfo")];
-const LISTING_KEY: &str = "ftv:replays";
+/// The pages the listing reads, `(path, group)`: every channel, partner and category france.tv has. The group names
+/// a page's items whose own channel or programme path names no brand of this list.
+const PAGES: &[(&str, &str)] = &[
+    ("france-2", "France 2"),
+    ("france-3", "France 3"),
+    ("france-4", "France 4"),
+    ("france-5", "France 5"),
+    ("franceinfo", "franceinfo"),
+    ("la1ere", "La 1ère"),
+    ("la1ere_guadeloupe", "Guadeloupe La 1ère"),
+    ("la1ere_guyane", "Guyane La 1ère"),
+    ("la1ere_martinique", "Martinique La 1ère"),
+    ("la1ere_mayotte", "Mayotte La 1ère"),
+    ("la1ere_nouvelle-caledonie", "Nouvelle-Calédonie La 1ère"),
+    ("la1ere_polynesie", "Polynésie La 1ère"),
+    ("la1ere_reunion", "Réunion La 1ère"),
+    ("la1ere_saint-pierre-et-miquelon", "Saint-Pierre et Miquelon La 1ère"),
+    ("la1ere_wallis-et-futuna", "Wallis et Futuna La 1ère"),
+    ("lcp", "LCP"),
+    ("public-senat", "Public Sénat"),
+    ("tv5-monde", "TV5Monde"),
+    ("france-24", "France 24"),
+    ("ina", "INA"),
+    ("radio-france", "Radio France"),
+    ("slash", "france.tv slash"),
+    ("enfants", "Okoo"),
+    ("spectacles-et-culture", "Culturebox"),
+    ("sport", "France TV Sport"),
+    ("series-et-fictions", "france.tv"),
+    ("documentaires", "france.tv"),
+    ("films", "france.tv"),
+    ("jeux-et-divertissements", "france.tv"),
+    ("info", "france.tv"),
+    ("societe", "france.tv"),
+    ("mieux", "france.tv"),
+];
+/// Brands france.tv hosts that another source lists already, with the same programmes.
+const LISTED_ELSEWHERE: &[&str] = &["arte"];
+const LISTING_KEY: &str = "ftv:replays:";
 const LISTING_FOR: u32 = 6 * 3600;
-const PARTIAL_FOR: u32 = 10 * 60;
 
 /// Listed even when France TV's channel pages don't answer: `(path, name, channel)`.
 pub const CURATED: &[(&str, &str, &str)] = &[
@@ -27,18 +62,9 @@ pub const CURATED: &[(&str, &str, &str)] = &[
     ("france-5_c-ce-soir", "C ce soir", "France 5"),
 ];
 
-/// The programmes and standalone videos to list: the curated programmes first, then what the channel pages show,
-/// kept for six hours, or ten minutes when a channel page did not answer. Without any channel page, the curated
-/// programmes alone.
+/// The programmes and standalone videos to list: the curated programmes first, then what every page shows. Each
+/// page's trimmed listing is kept six hours on its own; a page that does not answer is asked again next time.
 pub fn listing(http: &impl Http, storage: &impl Storage) -> (Vec<Series>, Vec<Movie>) {
-    let fetched = storage.get(LISTING_KEY).and_then(|kept| serde_json::from_str::<Vec<Value>>(&kept).ok()).unwrap_or_else(|| {
-        let (fetched, complete) = fetch(http);
-        if !fetched.is_empty() {
-            let ttl = if complete { LISTING_FOR } else { PARTIAL_FOR };
-            let _ = storage.set(LISTING_KEY, &Value::Array(fetched.clone()).to_string(), Some(ttl), true);
-        }
-        fetched
-    });
     let mut series: Vec<Series> = CURATED
         .iter()
         .map(|(path, name, channel)| Series {
@@ -50,64 +76,91 @@ pub fn listing(http: &impl Http, storage: &impl Storage) -> (Vec<Series>, Vec<Mo
         })
         .collect();
     let mut movies: Vec<Movie> = Vec::new();
-    for item in &fetched {
-        let text = |name: &str| item[name].as_str().map(str::to_string);
-        let (Some(id), Some(name)) = (text("id"), text("name")) else { continue };
-        if item["kind"] == "movie" {
-            if !movies.iter().any(|m| m.id == id) {
-                movies.push(Movie {
-                    stream: id.clone(),
-                    id,
-                    name,
-                    group: text("group"),
-                    poster: text("poster"),
-                    plot: text("plot"),
-                    duration: item["duration"].as_u64().and_then(|d| u32::try_from(d).ok()),
-                    available_until: item["until"].as_i64(),
-                });
+    for (page, group) in PAGES {
+        for item in &page_listing(http, storage, page, group) {
+            let text = |name: &str| item[name].as_str().map(str::to_string);
+            let (Some(id), Some(name)) = (text("id"), text("name")) else { continue };
+            if item["kind"] == "movie" {
+                if !movies.iter().any(|m| m.id == id) {
+                    movies.push(Movie {
+                        stream: id.clone(),
+                        id,
+                        name,
+                        group: text("group"),
+                        poster: text("poster"),
+                        plot: text("plot"),
+                        duration: item["duration"].as_u64().and_then(|d| u32::try_from(d).ok()),
+                        available_until: item["until"].as_i64(),
+                    });
+                }
+            } else if let Some(known) = series.iter_mut().find(|s| s.id == id) {
+                known.poster = known.poster.take().or_else(|| text("poster"));
+                known.plot = known.plot.take().or_else(|| text("plot"));
+            } else {
+                series.push(Series { id, name, group: text("group"), poster: text("poster"), plot: text("plot") });
             }
-        } else if let Some(known) = series.iter_mut().find(|s| s.id == id) {
-            known.poster = known.poster.take().or_else(|| text("poster"));
-            known.plot = known.plot.take().or_else(|| text("plot"));
-        } else {
-            series.push(Series { id, name, group: text("group"), poster: text("poster"), plot: text("plot") });
         }
     }
     (series, movies)
 }
 
-/// The programmes and standalone videos of every channel page that answers, trimmed to what the catalog shows, and
-/// whether every page answered.
-fn fetch(http: &impl Http) -> (Vec<Value>, bool) {
+/// One page's trimmed listing, kept or fetched; empty when the page does not answer.
+fn page_listing(http: &impl Http, storage: &impl Storage, page: &str, group: &str) -> Vec<Value> {
+    let key = format!("{LISTING_KEY}{page}");
+    if let Some(kept) = storage.get(&key).and_then(|kept| serde_json::from_str::<Vec<Value>>(&kept).ok()) {
+        return kept;
+    }
+    let Ok(fetched) = fetch(http, page, group) else { return Vec::new() };
+    if !fetched.is_empty() {
+        let _ = storage.set(&key, &Value::Array(fetched.clone()).to_string(), Some(LISTING_FOR), true);
+    }
+    fetched
+}
+
+/// The programmes and standalone videos a page shows, trimmed to what the catalog needs. A video numbered as an
+/// episode is left out: its programme lists it.
+fn fetch(http: &impl Http, page: &str, group: &str) -> Result<Vec<Value>, Error> {
+    let answer = http.json(&request(&format!("{API}channels/{page}?platform=apps")))?;
     let mut found = Vec::new();
-    let mut complete = true;
-    for (channel, label) in CHANNELS {
-        let Ok(page) = http.json(&request(&format!("{API}channels/{channel}?platform=apps"))) else {
-            complete = false;
-            continue;
-        };
-        for item in page["collections"].as_array().into_iter().flatten().flat_map(|c| c["items"].as_array().into_iter().flatten()) {
-            let poster = image(item, "vignette_3x4");
-            let plot = plain(item["description"].as_str());
-            match item["type"].as_str() {
-                Some("program") => {
-                    if let (Some(path), Some(name)) = (item["program_path"].as_str(), item["label"].as_str()) {
-                        found.push(json!({"kind": "series", "id": path, "name": name, "group": label, "poster": poster, "plot": plot}));
-                    }
-                }
-                Some("unitaire") => {
-                    if let (Some(si_id), Some(name)) = (item["si_id"].as_str(), item["title"].as_str()) {
-                        found.push(json!({
-                            "kind": "movie", "id": si_id, "name": name, "group": label, "poster": poster, "plot": plot,
-                            "duration": item["duration"], "until": item["end_date"],
-                        }));
-                    }
-                }
-                _ => {}
+    for item in answer["collections"].as_array().into_iter().flatten().flat_map(|c| c["items"].as_array().into_iter().flatten()) {
+        let poster = image(item, "vignette_3x4");
+        let plot = plain(item["description"].as_str());
+        let channel = item["channel"].as_str().or_else(|| item["channel"]["channel_path"].as_str());
+        match item["type"].as_str() {
+            Some("program") => {
+                let (Some(path), Some(name)) = (item["program_path"].as_str(), item["label"].as_str()) else { continue };
+                let Some(group) = group_of(channel.unwrap_or(path), group) else { continue };
+                found.push(json!({"kind": "series", "id": path, "name": name, "group": group, "poster": poster, "plot": plot}));
             }
+            Some("unitaire") if item["episode"].is_null() => {
+                let (Some(si_id), Some(name)) = (item["si_id"].as_str(), item["title"].as_str()) else { continue };
+                let Some(group) = group_of(channel.or_else(|| item["partner"]["partner_path"].as_str()).unwrap_or(""), group) else {
+                    continue;
+                };
+                found.push(json!({
+                    "kind": "movie", "id": si_id, "name": name, "group": group, "poster": poster, "plot": plot,
+                    "duration": item["duration"], "until": item["end_date"],
+                }));
+            }
+            _ => {}
         }
     }
-    (found, complete)
+    Ok(found)
+}
+
+/// The group of an item from its channel, partner or programme path (`la1ere/guadeloupe`, `tv5-monde`,
+/// `france-3_tom-et-lola`): the page of its brand, or of the brand's parent, else the page's own group. `None` for
+/// a brand listed elsewhere.
+fn group_of(brand: &str, page_group: &str) -> Option<String> {
+    let brand = brand.replace('/', "_");
+    let mut parts = brand.split('_');
+    let first = parts.next().unwrap_or_default();
+    if LISTED_ELSEWHERE.contains(&first) {
+        return None;
+    }
+    let second = parts.next().map(|s| format!("{first}_{s}"));
+    let named = |path: &str| PAGES.iter().find(|(p, _)| *p == path).map(|(_, g)| *g);
+    Some(second.as_deref().and_then(named).or_else(|| named(first)).unwrap_or(page_group).to_string())
 }
 
 /// The full broadcasts of a programme, as France TV orders them; its extracts are left out.
@@ -186,55 +239,96 @@ mod tests {
     use super::*;
     use crate::testing::{FakeHttp, FakeStorage, fixture};
 
-    fn channel(c: &str) -> String {
-        format!("{API}channels/{c}?platform=apps")
+    fn page(p: &str) -> String {
+        format!("{API}channels/{p}?platform=apps")
     }
 
     fn program(p: &str) -> String {
         format!("{API}program/{p}?platform=apps")
     }
 
-    fn only_france_2() -> FakeHttp {
-        CHANNELS.iter().fold(FakeHttp::new(), |http, (c, _)| {
-            if *c == "france-2" { http.on(&channel(c), 200, &fixture("ftv-channel-france-2.json")) } else { http.on(&channel(c), 503, "") }
-        })
+    fn some_pages() -> FakeHttp {
+        FakeHttp::new()
+            .on(&page("france-2"), 200, &fixture("ftv-channel-france-2.json"))
+            .on(&page("la1ere_guadeloupe"), 200, &fixture("ftv-channel-la1ere-guadeloupe.json"))
+            .on(&page("tv5-monde"), 200, &fixture("ftv-channel-tv5-monde.json"))
+            .on(&page("films"), 200, &fixture("ftv-channel-films.json"))
+    }
+
+    fn kept(storage: &FakeStorage, page: &str) -> Option<(Option<u32>, bool)> {
+        storage.value(&format!("{LISTING_KEY}{page}")).map(|(_, ttl, persist)| (ttl, persist))
     }
 
     #[test]
-    fn lists_the_curated_programmes_then_the_channel_pages() {
+    fn lists_the_curated_programmes_then_the_pages() {
         let storage = FakeStorage::new();
-        let (series, movies) = listing(&only_france_2(), &storage);
+        let (series, movies) = listing(&some_pages(), &storage);
         assert_eq!(series[0].id, "france-2_journal-20h00");
         assert_eq!(series[0].group.as_deref(), Some("France 2"));
         let astrid = series.iter().find(|s| s.id == "france-2_astrid-et-raphaelle").unwrap();
         assert_eq!(astrid.name, "Astrid et Raphaëlle");
         assert!(astrid.poster.as_deref().unwrap().starts_with("https://medias.france.tv/"));
         assert!(astrid.plot.as_deref().unwrap().starts_with("Survivalisme"));
-        assert_eq!(series.len(), CURATED.len() + 6);
-        assert_eq!(movies.len(), 1);
-        assert_eq!(movies[0].name, "Harceleurs");
-        assert_eq!(movies[0].stream, "08e3db78-74c3-4b24-b99c-aef89a91c7d7");
-        assert_eq!(movies[0].duration, Some(5378));
-        assert!(movies[0].plot.as_deref().unwrap().starts_with("Camille est professeure"));
-        let (_, ttl, persist) = storage.value(LISTING_KEY).unwrap();
-        assert_eq!((ttl, persist), (Some(PARTIAL_FOR), true));
+        assert_eq!(series.len(), CURATED.len() + 6 + 2 + 3);
+        let harceleurs = movies.iter().find(|m| m.name == "Harceleurs").unwrap();
+        assert_eq!(harceleurs.stream, "08e3db78-74c3-4b24-b99c-aef89a91c7d7");
+        assert_eq!(harceleurs.duration, Some(5378));
+        assert!(harceleurs.plot.as_deref().unwrap().starts_with("Camille est professeure"));
+        assert_eq!(movies.len(), 1 + 1 + 2 + 2);
+        assert_eq!(kept(&storage, "france-2"), Some((Some(LISTING_FOR), true)));
+        assert_eq!(kept(&storage, "france-3"), None);
     }
 
     #[test]
-    fn a_complete_listing_is_kept_six_hours() {
-        let storage = FakeStorage::new();
-        let http = CHANNELS.iter().fold(FakeHttp::new(), |http, (c, _)| http.on(&channel(c), 200, &fixture("ftv-channel-france-2.json")));
-        listing(&http, &storage);
-        let (_, ttl, _) = storage.value(LISTING_KEY).unwrap();
-        assert_eq!(ttl, Some(LISTING_FOR));
+    fn items_are_grouped_by_their_brand() {
+        let (series, movies) = listing(&some_pages(), &FakeStorage::new());
+        let group = |id: &str| series.iter().find(|s| s.id == id).and_then(|s| s.group.clone());
+        assert_eq!(group("la1ere_guadeloupe_guadeloupe-soir-19h30").as_deref(), Some("Guadeloupe La 1ère"));
+        assert_eq!(group("tv5-monde_en-haute-mer").as_deref(), Some("TV5Monde"));
+        let movie = |name: &str| movies.iter().find(|m| m.name == name).and_then(|m| m.group.clone());
+        assert_eq!(movie("Bootlegger").as_deref(), Some("TV5Monde"));
+        assert_eq!(movie("Le Daim").as_deref(), Some("france.tv"));
+        assert_eq!(movie("Le grand départ de la Route du Rhum 2026").as_deref(), Some("Guadeloupe La 1ère"));
+    }
+
+    #[test]
+    fn arte_is_left_to_the_arte_source() {
+        let (series, movies) = listing(&some_pages(), &FakeStorage::new());
+        assert!(!series.iter().any(|s| s.id.starts_with("arte_")));
+        assert!(!movies.iter().any(|m| m.name == "Slumdog Millionaire"));
+    }
+
+    #[test]
+    fn an_episode_is_not_a_movie_and_a_brand_comes_from_the_channel_first() {
+        let answer = json!({"collections": [{"items": [
+            {"type": "unitaire", "si_id": "e1", "title": "S1 E2", "episode": 2},
+            {"type": "unitaire", "si_id": "u1", "title": "Concert", "channel": {"channel_path": "france-4"}},
+            {"type": "unitaire", "si_id": "u2", "title": "Sans titre"},
+            {"type": "program", "program_path": "jeux-et-divertissements_fort-boyard", "label": "Fort Boyard", "channel": "france-2"},
+            {"type": "program", "program_path": "france-3_grand-est_jt", "label": "JT", "channel": "france-3/grand-est"},
+            {"type": "program", "label": "No path"},
+            {"type": "integrale", "si_id": "i1", "title": "Broadcast"},
+        ]}]});
+        let http = FakeHttp::new().on(&page("sport"), 200, &answer.to_string());
+        let found = fetch(&http, "sport", "France TV Sport").unwrap();
+        let summary: Vec<(&str, &str)> = found.iter().map(|i| (i["id"].as_str().unwrap(), i["group"].as_str().unwrap())).collect();
+        assert_eq!(
+            summary,
+            [
+                ("u1", "France 4"),
+                ("u2", "France TV Sport"),
+                ("jeux-et-divertissements_fort-boyard", "France 2"),
+                ("france-3_grand-est_jt", "France 3")
+            ]
+        );
     }
 
     #[test]
     fn a_kept_listing_needs_no_call() {
         let storage = FakeStorage::new();
-        listing(&only_france_2(), &storage);
-        let (series, movies) = listing(&FakeHttp::new(), &storage);
-        assert_eq!((series.len(), movies.len()), (CURATED.len() + 6, 1));
+        let first = listing(&some_pages(), &storage);
+        let again = listing(&FakeHttp::new(), &storage);
+        assert_eq!((again.0.len(), again.1.len()), (first.0.len(), first.1.len()));
     }
 
     #[test]
@@ -245,7 +339,7 @@ mod tests {
             {"kind": "movie", "id": "a1", "name": "Film again"},
             {"kind": "series", "name": "No path"},
         ]);
-        let storage = FakeStorage::new().with(LISTING_KEY, &kept.to_string());
+        let storage = FakeStorage::new().with(&format!("{LISTING_KEY}france-2"), &kept.to_string());
         let (series, movies) = listing(&FakeHttp::new(), &storage);
         assert_eq!(series.len(), CURATED.len());
         assert_eq!(series[0].poster.as_deref(), Some("https://p.test/jt.jpg"));
@@ -254,11 +348,12 @@ mod tests {
     }
 
     #[test]
-    fn without_any_channel_page_only_the_curated_programmes_and_nothing_kept() {
+    fn without_any_page_only_the_curated_programmes_and_nothing_kept() {
         let storage = FakeStorage::new();
-        let (series, movies) = listing(&FakeHttp::new(), &storage);
+        let empty = FakeHttp::new().on(&page("france-2"), 200, r#"{"item":{},"collections":[]}"#);
+        let (series, movies) = listing(&empty, &storage);
         assert_eq!((series.len(), movies.len()), (CURATED.len(), 0));
-        assert!(storage.value(LISTING_KEY).is_none());
+        assert!(PAGES.iter().all(|(p, _)| kept(&storage, p).is_none()));
     }
 
     #[test]
