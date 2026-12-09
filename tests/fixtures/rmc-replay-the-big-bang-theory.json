@@ -1,0 +1,329 @@
+{
+ "id": "the-big-bang-theory",
+ "titre": "The Big Bang Theory",
+ "sections": [
+  {
+   "id": "xLcpmAo_YjJRMVlRG-Jw-oSvucOdKpCB",
+   "type": "herobannerFIP",
+   "endpoint": "/composant/contenu/1020927440141?source=cms&type=herobannerfip",
+   "item": {
+    "id": "1020927440141",
+    "titre": "The Big Bang Theory",
+    "background_image": {
+     "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+     "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927440141_9C860Fb/posters/b62f1313f686b9c45bea60c4305ecc85/b62f1313f686b9c45bea60c4305ecc85.jpg",
+     "alt": "The Big Bang Theory"
+    },
+    "description": "Leonard et Sheldon sont deux brillants physiciens capables de répondre à toutes les questions que vous leur posez sur la physique quantique, mais quand vous avez besoin d'un conseil sur la vie de tous les jours, et notamment sur les relations humaines, il vous est fortement déconseillé de faire appel à eux!",
+    "etiquette": {
+     "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+     "langages": [],
+     "genre": "Séries",
+     "nature": "Fiction"
+    },
+    "info_publication": {
+     "id": "4b7YpvBc_o8J-qs6HUrX-quA6NCD_f9G",
+     "date": "2026-12-26T20:10:30.160+00:00",
+     "texte": "Disponible jusqu'au %DATE"
+    },
+    "call_to_actions": [
+     {
+      "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+      "type": "regarder",
+      "authent": true,
+      "endpoint": "/page?page_type=player&page_id=1020927400117"
+     },
+     {
+      "id": "FdTRZnN5vljyMKVY7tJZeNovOC5691qV",
+      "type": "ma_liste",
+      "authent": true,
+      "endpoint": "/interaction/favoris/contenu/1020927440141"
+     },
+     {
+      "id": "mIeUQJyEDbzKkqsrLEoR99U0RZvk0fYy",
+      "type": "j_aime",
+      "authent": true,
+      "endpoint": "/interaction/aimer/contenu/1020927440141"
+     },
+     {
+      "id": "iCrGyN2spZKtm2KG4EdljxV7qn17IvB9",
+      "authent": false,
+      "endpoint": "/interaction/plus-info/contenu/1020927440141",
+      "type": "plus_info"
+     },
+     {
+      "id": "DCZnHzZPnn-wsXDo8X34EOQROuFZHlXn",
+      "authent": false,
+      "endpoint": "/interaction/partager/contenu/1020927440141",
+      "type": "partager",
+      "parametres": {
+       "lien-a-partager": "https://www.rmcbfmplay.com/info-programme/rmc-story/the-big-bang-theory?contentId=Product::NEUF_NUM23_N23_1020927440141&universe=PROVIDER"
+      }
+     }
+    ],
+    "contenu": {
+     "id": "1020927400117",
+     "titre": "La simulation du cerveau qui démange"
+    }
+   }
+  },
+  {
+   "id": "LvOLJXe04Ab5KGeNGKTW1r1dSTcWq-Jk",
+   "type_tuile": "episode",
+   "titre": "Derniers replays",
+   "affichage": "immersif",
+   "format": "landscape",
+   "taille": "medium",
+   "type": "rail",
+   "endpoint": "/composant/contenu/hybrid-carrou-fip-edito-tbbt-derniers-replays?source=cms&type=rail&page_id=the-big-bang-theory",
+   "items": [
+    {
+     "id": "1020927400117",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927400117_9C860Fb/posters/fca6b02dfe0e03f9401a0b838d87f686/fca6b02dfe0e03f9401a0b838d87f686.jpg",
+      "alt": "La simulation du cerveau qui démange"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1020927400117"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "19m",
+      "saison_episode": "S7 E8"
+     },
+     "immersif": {
+      "id": "1020927400117",
+      "titre": "La simulation du cerveau qui démange",
+      "background_image": {
+       "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+       "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927400117_9C860Fb/posters/fca6b02dfe0e03f9401a0b838d87f686/fca6b02dfe0e03f9401a0b838d87f686.jpg",
+       "alt": "La simulation du cerveau qui démange"
+      },
+      "description": "Sheldon punit son ami en l’obligeant à se mettre à sa place. ",
+      "etiquette": {
+       "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+       "duree": "19m",
+       "annee_production": "2013",
+       "audio_description": "icon-audio-description",
+       "langages": [
+        "VF"
+       ],
+       "genre": "Séries",
+       "nature": "Fiction"
+      }
+     },
+     "description": "Sheldon punit son ami en l’obligeant à se mettre à sa place. ",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-12-05T20:48:41.760+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "La simulation du cerveau qui démange"
+    },
+    {
+     "id": "1020927400110",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927400110_9C860Fb/posters/d6a493e37f47addf2bfd0a169b02736f/d6a493e37f47addf2bfd0a169b02736f.jpg",
+      "alt": "L’article du professeur Proton"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1020927400110"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "19m",
+      "saison_episode": "S7 E7"
+     },
+     "immersif": {
+      "id": "1020927400110",
+      "titre": "L’article du professeur Proton",
+      "background_image": {
+       "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+       "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927400110_9C860Fb/posters/d6a493e37f47addf2bfd0a169b02736f/d6a493e37f47addf2bfd0a169b02736f.jpg",
+       "alt": "L’article du professeur Proton"
+      },
+      "description": "Sheldon est vexé quand le professeur demande conseil à Leonard plutôt qu’à lui.",
+      "etiquette": {
+       "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+       "duree": "19m",
+       "annee_production": "2013",
+       "audio_description": "icon-audio-description",
+       "langages": [
+        "VF"
+       ],
+       "genre": "Séries",
+       "nature": "Fiction"
+      }
+     },
+     "description": "Sheldon est vexé quand le professeur demande conseil à Leonard plutôt qu’à lui.",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-12-05T20:22:14.160+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "L’article du professeur Proton"
+    }
+   ],
+   "total_items": 2
+  },
+  {
+   "id": "vSxEIk6uEFi1AImw3_03lg5unBSr3ni0",
+   "type_tuile": "episode",
+   "titre": "Saison 6",
+   "format": "landscape",
+   "taille": "medium",
+   "type": "rail",
+   "endpoint": "/composant/contenu/hybrid-carrou-fip-edito-tbbt-s6?source=cms&type=rail&page_id=the-big-bang-theory",
+   "items": [
+    {
+     "id": "1020927395115",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927395115_9C860Fb/posters/5a4b003c69300096210fef92d234dbd0/5a4b003c69300096210fef92d234dbd0.jpg",
+      "alt": "L'isolation d'un looser"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1020927395115"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "19m",
+      "saison_episode": "S6 E17"
+     },
+     "description": "Raj a rendez-vous avec Lucy, une jeune femme rencontrée à la librairie.",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-11-28T18:45:00.000+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "L'isolation d'un looser"
+    },
+    {
+     "id": "1020927395122",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927395122_9C860Fb/posters/133ac5de85daa6350c1bd02bafcd6e9f/133ac5de85daa6350c1bd02bafcd6e9f.jpg",
+      "alt": "Obligation contractuelle"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1020927395122"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "19m",
+      "saison_episode": "S6 E18"
+     },
+     "description": "Raj organise un nouveau rendez-vous avec Lucy. ",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-11-28T19:10:00.000+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "Obligation contractuelle"
+    }
+   ],
+   "total_items": 2
+  },
+  {
+   "id": "c2zCwqMdela_MI6H7-FvGzqii4znuYac",
+   "type_tuile": "episode",
+   "titre": "Saison 7",
+   "format": "landscape",
+   "taille": "medium",
+   "type": "rail",
+   "endpoint": "/composant/contenu/hybrid-carrou-fip-edito-tbbt-s7?source=cms&type=rail&page_id=the-big-bang-theory",
+   "items": [
+    {
+     "id": "1020927400068",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927400068_9C860Fb/posters/09b8f50078f72f3e03a0f43ce3226620/09b8f50078f72f3e03a0f43ce3226620.jpg",
+      "alt": "L'absence de Leonard"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1020927400068"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "20m",
+      "saison_episode": "S7 E1"
+     },
+     "description": "Sheldon et Penny resserrent leurs liens en l’absence de Leonard.",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-12-05T17:43:31.440+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "L'absence de Leonard"
+    },
+    {
+     "id": "1020927400075",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927400075_9C860Fb/posters/a51dcdedf4ee73811733022195de6c60/a51dcdedf4ee73811733022195de6c60.jpg",
+      "alt": "Une affaire d’œstrogènes"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1020927400075"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "20m",
+      "saison_episode": "S7 E2"
+     },
+     "description": "Raj se console difficilement d’une rupture sentimentale",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-12-05T18:12:04.880+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "Une affaire d’œstrogènes"
+    }
+   ],
+   "total_items": 2
+  },
+  {
+   "id": "IfPq32fj4gel5DK_e_yK4N-pAcE6u5cI",
+   "type_tuile": "default",
+   "titre": "Titres similaires",
+   "format": "portrait",
+   "taille": "low",
+   "type": "rail",
+   "endpoint": "/composant/contenu/hybrid-carrou-fip-edito-tbbt-titres-similaires?source=cms&type=rail&page_id=the-big-bang-theory",
+   "items": [],
+   "total_items": 153
+  }
+ ]
+}

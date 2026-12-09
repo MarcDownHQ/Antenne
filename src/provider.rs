@@ -3,7 +3,7 @@
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
 use crate::model::{Catalog, Config, Episode, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo, Relay};
-use crate::{arte, bfm, canalplus, catchup, dailymotion, francetv, hls, m6plus, replays, rmc, sites, tf1plus};
+use crate::{arte, bfm, canalplus, catchup, dailymotion, francetv, hls, m6plus, replays, rmc, rmcreplay, sites, tf1plus};
 
 pub const ID: &str = "antenne";
 pub const NAME: &str = "Antenne";
@@ -17,12 +17,15 @@ pub fn describe() -> ProviderInfo {
     }
 }
 
-/// The compiled-in channels, then the France TV and arte.tv replays their listings give.
+/// The compiled-in channels, then the France TV, arte.tv and RMC BFM Play replays their listings give.
 pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) -> Result<Catalog, Error> {
     let (mut series, mut movies) = replays::listing(http, storage);
     let (arte_series, arte_movies) = arte::listing(http, storage);
     series.extend(arte_series);
     movies.extend(arte_movies);
+    let (rmc_series, rmc_movies) = rmcreplay::listing(http, storage);
+    series.extend(rmc_series);
+    movies.extend(rmc_movies);
     Ok(Catalog { movies, series, ..catalog::load() })
 }
 
@@ -76,15 +79,24 @@ fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i6
     Ok(Playback { url: catchup::mark(&live.url, start, end), relay: Some(Relay { browser: None, filter: true }), ..live })
 }
 
-/// The broadcasts of a France TV programme, or the videos of an arte.tv series, listed as a series.
+/// The broadcasts of a France TV programme, or the videos of an arte.tv or RMC BFM Play one, listed as a series.
 pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
-    if arte::owns(series) { arte::episodes(http, series) } else { replays::episodes(http, series) }
+    if arte::owns(series) {
+        return arte::episodes(http, series);
+    }
+    if rmcreplay::owns(series) {
+        return rmcreplay::episodes(http, series);
+    }
+    replays::episodes(http, series)
 }
 
 /// A replay, movie or episode, resolved now: `video` is the `stream` the catalog or `episodes` gave.
 pub fn video_url(http: &impl Http, storage: &impl Storage, video: &str) -> Result<Playback, Error> {
     if arte::owns(video) {
         return arte::resolve(http, video);
+    }
+    if rmcreplay::owns(video) {
+        return rmcreplay::resolve(http, storage, video, now());
     }
     if !replays::is_video(video) {
         return Err(Error::BadResponse(format!("not a France TV video: {video}")));
@@ -172,6 +184,31 @@ mod tests {
         assert!(catalog.movies.iter().all(|m| m.stream.starts_with("arte:")));
         assert_eq!(episodes(&http, "arte:RC-014085").unwrap().len(), 2);
         assert!(video_url(&http, &FakeStorage::new(), "arte:128877-000-A").unwrap().url.ends_with("128877-000-A.m3u8"));
+    }
+
+    #[test]
+    fn rmc_replays_join_the_catalog_and_resolve_by_their_prefix() {
+        const PROGRAMMES: &str = "https://bff.rmcplus.fr/v1/composant/contenu/carrou-hybrid-tous-les-replays-rmc-story-1?source=cms&type=rail&page_id=rmc-story&page_size=200&page_number=";
+        let http = FakeHttp::new()
+            .on(
+                "https://bff.rmcplus.fr/v1/page?page_type=default&page_id=rmc-story&model=androidtv-ott",
+                200,
+                &fixture("rmc-replay-channel-rmc-story.json"),
+            )
+            .on(&format!("{PROGRAMMES}1&model=androidtv-ott"), 200, &fixture("rmc-replay-programmes-rmc-story-1.json"))
+            .on(&format!("{PROGRAMMES}2&model=androidtv-ott"), 200, &fixture("rmc-replay-programmes-rmc-story-2.json"))
+            .on(
+                "https://bff.rmcplus.fr/v1/page?page_type=fip&page_id=938451661527&model=androidtv-ott",
+                200,
+                &fixture("rmc-replay-fip-938451661527.json"),
+            )
+            .on("https://bff.rmcplus.fr/v1/page?page_type=player&*", 200, &fixture("rmc-page-rmc-story.json"));
+        let catalog = load_catalog(&http, &FakeStorage::new(), &Vec::new()).unwrap();
+        assert_eq!(catalog.series.len(), replays::CURATED.len() + 4);
+        assert!(catalog.movies.iter().all(|m| m.stream.starts_with("rmc:")));
+        assert_eq!(episodes(&http, "rmc:fip:938451661527").unwrap().len(), 3);
+        let playback = video_url(&http, &crate::rmc::tests::signed_in(), "rmc:1020991127658").unwrap();
+        assert!(playback.drm.is_some());
     }
 
     #[test]

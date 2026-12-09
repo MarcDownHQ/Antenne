@@ -1,0 +1,71 @@
+{
+ "id": "U0L9e2A1JvYpqn-DepsoR60vl4HFgnf-",
+ "type_tuile": "default",
+ "titre": "Tous les programmes",
+ "format": "portrait",
+ "taille": "low",
+ "type": "rail",
+ "endpoint": "/composant/contenu/carrou-hybrid-tous-les-replays-rmc-story-1?source=cms&type=rail&page_id=rmc-story",
+ "items": [
+  {
+   "id": "1021068284175",
+   "background_image": {
+    "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+    "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021068284175_9C860Fb/posters/c3d03e98e6818ffa4b78aa7c032185b9/c3d03e98e6818ffa4b78aa7c032185b9.jpg",
+    "alt": "Michael Jackson : la vraie histoire du roi de la pop"
+   },
+   "call_to_actions": [
+    {
+     "id": "NiLayxnKknLDMQ7A6nTSOw24KSZVm2fs",
+     "type": "lien",
+     "authent": false,
+     "endpoint": "/page?page_type=fip&page_id=1021068284175"
+    }
+   ],
+   "etiquette": {
+    "id": "ziOn3m-awk8SU66v_Fvh7fcGX2CCvtAg",
+    "langages": [
+     "VF"
+    ],
+    "duree": "58m",
+    "audio_description": "icon-audio-description"
+   },
+   "description": "Comment Michael Jackson est devenu le roi de la pop mondiale",
+   "info_diffusion": {
+    "id": "dZDC951iFuyS7lKLoc6AGnCQtsNOEtaJ",
+    "date": "2029-04-09T21:59:59.000+00:00",
+    "texte": "Disponible jusqu'au %DATE"
+   }
+  },
+  {
+   "id": "1021053711811",
+   "background_image": {
+    "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+    "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021053711811_9C860Fb/posters/c0038353b0e3065ba18dcae440fe63e9/c0038353b0e3065ba18dcae440fe63e9.jpg",
+    "alt": "Dans les secrets des films de Tom Cruise"
+   },
+   "call_to_actions": [
+    {
+     "id": "NiLayxnKknLDMQ7A6nTSOw24KSZVm2fs",
+     "type": "lien",
+     "authent": false,
+     "endpoint": "/page?page_type=fip&page_id=1021053711811"
+    }
+   ],
+   "etiquette": {
+    "id": "ziOn3m-awk8SU66v_Fvh7fcGX2CCvtAg",
+    "langages": []
+   }
+  }
+ ],
+ "total_items": 7,
+ "voir_plus": {
+  "id": "j_rFx_flyqWu7GTaN1W9-58Ht0hEWmcY",
+  "background_image": {
+   "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+   "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/voir-plus_9C860Fb/posters/92f16d92aa81eaed8de01c9af756c405/92f16d92aa81eaed8de01c9af756c405.png",
+   "alt": "Voir plus"
+  },
+  "endpoint": "/page?page_type=mosaique&page_size=50&size=low&format=portrait&page_id=carrou-hybrid-tous-les-replays-rmc-story-1&mosaique_page_id=rmc-story"
+ }
+}
