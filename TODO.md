@@ -12,6 +12,11 @@ Small, concrete work: fixes, chores, decisions to make before a roadmap item sta
       but the catalog leaves it out. Decide between listing the seven stations for everyone (an error from mainland)
       or a setting.
 
+- [ ] **Nouvelle-Calédonie La 1ère.** It played from mainland France on the morning of 2026-12-09 and k7 refused it
+      that evening (code 2009, as for the La 1ère stations left out). Check again; if it stays refused, it leaves the
+      catalog with them.
+- [ ] **CNews in a standalone player.** Through the Nightglass relay, mpv stops on corrupt packets ("Errors when
+      loading file"); 0.1.0 does the same. Find whether the relay or the Dailymotion stream is at fault.
 - [ ] **Check the Nightglass 0.6.0 fixes live.** Each was found against a PR build, reported, and fixed on
       Nightglass master before 0.6.0; none has been played again on a 0.6.0 build.
       1. M6+: Widevine 4.10 answers `kNoKey` to video samples of two or more subsample entries, so desktop plays

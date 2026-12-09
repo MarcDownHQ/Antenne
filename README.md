@@ -13,8 +13,9 @@ and short-lived. France TV's replays come too: its programmes as series, each br
 documentaries as movies. So do arte.tv's: its series and magazines as series, its films and documentaries as
 movies, every language version in one stream.
 
-**Status: 0.2.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
-whose Dailymotion live was off air, along with a France TV replay, the guide and catch-up on France 2 and Arte. A Dailymotion master is refused about once in twenty fetches; the Nightglass relay asks it
+**Status: 0.3.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
+whose Dailymotion live was off air, and Nouvelle-Calédonie La 1ère, refused from mainland France that evening after
+playing in the morning, along with a France TV and an arte.tv replay, the guide and catch-up on France 2. A Dailymotion master is refused about once in twenty fetches; the Nightglass relay asks it
 again since [PR #44](https://github.com/MarcDownHQ/nightglass/pull/44) (see [TODO.md](TODO.md)). Antenne speaks the
 plugin contract 0.6.0, so it needs Nightglass 0.7.0 or later; an older Nightglass does not load it. The M6+ channels
 played at 1080p on 2026-11-26 once two Nightglass decryption bugs were worked around outside Antenne, both fixed
