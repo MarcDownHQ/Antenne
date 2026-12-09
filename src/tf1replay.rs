@@ -1,6 +1,6 @@
 //! TF1+ replays: the programmes tf1.fr lists for TF1, TMC, TFX, TF1 Séries Films, LCI and Novo19, their films and TV
 //! films as movies and the others as series. A replay is Widevine DASH that mediainfo hands out with the signed
-//! address its license comes from; most need a TF1+ sign-in, the news replays do not.
+//! address its license comes from; most need a TF1+ sign-in, LCI's do not, and TF1's news often does not.
 
 use serde_json::{Value, json};
 
@@ -117,9 +117,14 @@ pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     Ok(episodes)
 }
 
-/// The replay videos of a programme's replay page that play on the free offer, once each.
+/// The replay videos of a programme's replay page that play on the free offer, once each. tf1.fr sometimes answers a
+/// replay page with a 404 or a 5xx once before a 200, so the page is asked again once after either.
 fn replays(http: &impl Http, channel: &str, slug: &str) -> Result<Vec<Value>, Error> {
-    let page = http.text(&request(&format!("{SITE}/{channel}/{slug}/videos/replay")))?;
+    let replay = request(&format!("{SITE}/{channel}/{slug}/videos/replay"));
+    let page = match http.text(&replay) {
+        Err(Error::Http(status)) if status == 404 || status >= 500 => http.text(&replay)?,
+        page => page?,
+    };
     let mut videos: Vec<Value> = Vec::new();
     for video in objects(&page, "Video") {
         let free = video["offers"].as_array().into_iter().flatten().any(|o| o["type"] == "FREE");
@@ -136,7 +141,7 @@ pub fn owns(stream: &str) -> bool {
     stream.starts_with(PREFIX)
 }
 
-/// A replay, or a film's own replay, as mediainfo hands it out: Widevine DASH whose license `license` gets from the
+/// A replay, or a film's newest free replay, as mediainfo hands it out: Widevine DASH whose license `license` gets from the
 /// signed address in the context. A replay that needs an account asks the viewer to sign in to TF1+ until they have.
 pub fn resolve(http: &impl Http, storage: &impl Storage, stream: &str) -> Result<Playback, Error> {
     let not_ours = || Error::BadResponse(format!("not a TF1+ replay: {stream}"));
@@ -147,7 +152,8 @@ pub fn resolve(http: &impl Http, storage: &impl Storage, stream: &str) -> Result
         let (channel, slug) = program(stream).ok_or_else(not_ours)?;
         let videos = replays(http, channel, slug)?;
         videos
-            .first()
+            .iter()
+            .max_by_key(|v| date(&v["date"]))
             .and_then(|v| v["id"].as_str())
             .map(str::to_string)
             .ok_or_else(|| Error::BadResponse(format!("TF1+ has no free replay of {stream}")))?
@@ -224,9 +230,11 @@ fn program(id: &str) -> Option<(&str, &str)> {
 
 /// A license address of TF1's: `https://<server>.prod.p.tf1.fr/acquire?...`, the server depending on the video.
 fn is_license(url: &str) -> bool {
-    url.strip_prefix("https://")
-        .and_then(|rest| rest.split_once('/'))
-        .is_some_and(|(host, path)| host.ends_with(".prod.p.tf1.fr") && path.starts_with("acquire?"))
+    url.strip_prefix("https://").and_then(|rest| rest.split_once('/')).is_some_and(|(host, path)| {
+        host.ends_with(".prod.p.tf1.fr")
+            && host.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'.' || b == b'-')
+            && path.starts_with("acquire?")
+    })
 }
 
 fn is_slug(slug: &str) -> bool {
@@ -373,6 +381,21 @@ mod tests {
             assert!(matches!(episodes(&empty, odd), Err(Error::BadResponse(m)) if m.contains("not a TF1+ programme")), "{odd}");
         }
         assert_eq!(episodes(&FakeHttp::new().on("https://www.tf1.fr/tmc/y/videos/replay", 404, ""), "tf1:tmc/y"), Err(Error::Http(404)));
+        let forbidden = FakeHttp::new().on("https://www.tf1.fr/tmc/y/videos/replay", 403, "");
+        assert_eq!(episodes(&forbidden, "tf1:tmc/y"), Err(Error::Http(403)));
+        assert_eq!(forbidden.sent().len(), 1);
+    }
+
+    #[test]
+    fn a_replay_page_is_asked_again_once_after_a_404_or_a_5xx() {
+        for status in [404, 500, 503] {
+            let http = FakeHttp::new().on(DNA, status, "").on(DNA, 200, &fixture("tf1-replay-demain-nous-appartient.html"));
+            assert_eq!(episodes(&http, "tf1:tf1/demain-nous-appartient").unwrap().len(), 3, "{status}");
+            assert_eq!(http.sent().len(), 2);
+        }
+        let down = FakeHttp::new().on(DNA, 502, "").on(DNA, 404, "").on(DNA, 200, "");
+        assert_eq!(episodes(&down, "tf1:tf1/demain-nous-appartient"), Err(Error::Http(404)));
+        assert_eq!(down.sent().len(), 2);
     }
 
     #[test]
@@ -402,6 +425,24 @@ mod tests {
         assert!(
             matches!(resolve(&gone, &signed_in(), "tf1:tf1/love-actually-949"), Err(Error::BadResponse(m)) if m.contains("no free replay"))
         );
+    }
+
+    #[test]
+    fn a_film_plays_its_newest_free_replay_whatever_the_page_order() {
+        let video = |id: &str, date: &str, offer: &str| {
+            json!({"__typename": "Video", "id": id, "type": "REPLAY", "date": date, "program": {"slug": "love-actually-949"},
+                "offers": [{"type": offer}]})
+        };
+        let items = json!([
+            video("00000000-0000-0000-0000-000000000001", "2026-11-01T21:00:00Z", "FREE"),
+            video("00000000-0000-0000-0000-000000000003", "2026-12-20T21:00:00Z", "PREMIUM"),
+            video(FILM, "2026-12-05T21:00:00Z", "FREE"),
+            video("00000000-0000-0000-0000-000000000002", "2026-11-20T21:00:00Z", "FREE"),
+        ]);
+        let body = format!("<script>self.__next_f.push([1,{}])</script>", Value::String(format!("1:{items}\n")));
+        let http = FakeHttp::new().on(LOVE_ACTUALLY, 200, &body).on(&mediainfo(FILM), 200, &fixture("tf1-mediainfo-replay.json"));
+        assert_eq!(resolve(&http, &signed_in(), "tf1:tf1/love-actually-949").unwrap().url, MPD);
+        assert_eq!(http.urls()[1], mediainfo(FILM));
     }
 
     #[test]
@@ -464,9 +505,17 @@ mod tests {
         let news = json!({"service": SERVICE, "license": "https://dgw.prod.p.tf1.fr/acquire?e=1&id=2"}).to_string();
         let http = http.on("https://dgw.prod.p.tf1.fr/acquire?e=1&id=2", 200, "\u{8}\u{3}");
         assert_eq!(license(&http, &LicenseRequest { context: news, ..request.clone() }), Ok(vec![8, 3]));
-        for license_at in
-            ["https://elsewhere.test/acquire?", "https://dgw.prod.p.tf1.fr/other?", "http://dgw.prod.p.tf1.fr/acquire?", "https://x"]
-        {
+        for license_at in [
+            "https://elsewhere.test/acquire?",
+            "https://dgw.prod.p.tf1.fr/other?",
+            "http://dgw.prod.p.tf1.fr/acquire?",
+            "https://x",
+            "https://evil.test?.prod.p.tf1.fr/acquire?x",
+            "https://evil.test#.prod.p.tf1.fr/acquire?x",
+            "https://evil.test\\.prod.p.tf1.fr/acquire?x",
+            "https://evil.test@dgw.prod.p.tf1.fr/acquire?x",
+            "https://DGW.prod.p.tf1.fr/acquire?x",
+        ] {
             let context = json!({"service": SERVICE, "license": license_at}).to_string();
             let foreign = LicenseRequest { context, ..request.clone() };
             assert!(matches!(license(&http, &foreign), Err(Error::BadResponse(m)) if m.contains("not a TF1+ replay")), "{license_at}");
