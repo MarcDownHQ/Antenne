@@ -64,6 +64,8 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
       TV middleware; Widevine DASH through the lives' pairing and DRMtoday.
 - [x] Novo19 replays: its own platform's catalogue rails, kept 6 hours; seasons whole and in order; each video from
       Red Bee Media's entitlement with an anonymous session, clear HLS or Widevine DASH with its license relayed.
+- [x] Dailymotion replays of LCP, Public Sénat, L'Équipe, CNews and T18: programmes from the accounts' playlists,
+      tags or titles and from t18.fr's pages, kept 6 hours; each video's master through the relay at play time.
 - [x] Catch-up (`catchup-url`) on the ten France TV lives that keep 4 hours, cut to the guide's programme by the
       relay's filter.
 

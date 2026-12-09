@@ -43,3 +43,10 @@ The Novo19 answers (`novo19-*.json`) were captured anonymously on 2026-12-09: th
 rail of episodes), Enquête Chrono's details page and its two non-empty seasons cut to two episodes each, then Red Bee
 Media's anonymous session and two entitlements (a Widevine episode, a clear documentary). The session token and the
 play tokens (`ls_session`) are replaced.
+
+The Dailymotion replay answers (`dm-*-videos.json`, `dm-lcp-playlists.json`, `dm-playlist-x7jcf9.json`,
+`dm-publicsenat-search.json`, `dm-metadata-vod.json`) were captured on 2026-12-09 from `api.dailymotion.com` and the
+player metadata; they keep a few videos or playlists each (descriptions cut to 120 characters), chosen for the
+listing's cases: a programme seen twice or once, extracts, generic tags, an old or near-empty playlist, a duplicate
+name. The t18.fr ones (`t18-*`) are from the same day: three cards of the Docs page, a programme's replays API page
+cut to three, and the player tag of a replay's page.

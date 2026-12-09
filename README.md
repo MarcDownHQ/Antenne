@@ -2,21 +2,22 @@
 
 # Antenne
 
-French live TV and France TV, arte.tv, RMC BFM Play, M6+ and Novo19 replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
+French live TV and France TV, arte.tv, RMC BFM Play, M6+, Novo19 and Dailymotion replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
 Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 107 French live channels. The national
-public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and
-Novo19 from TF1+, CNews, L'Équipe, T18 and the radios with a
-video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W9, Gulli and 6ter from M6+, RMC Story, RMC
-Découverte and RMC Life from RMC BFM Play, CStar from canalplus.com, plus Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since most are signed
-and short-lived. France TV's replays come too, from every france.tv channel and partner (La 1ère's stations, LCP, Public
-Sénat, TV5Monde, France 24, INA, Okoo, Culturebox, France TV Sport...): its programmes as series, each broadcast as an
-episode, its films and documentaries as movies. So do arte.tv's: its series and magazines as series, its films and
-documentaries as movies, every language version in one stream. And RMC BFM Play's: the programmes of its eight channels
-as series, its single films and documentaries as movies, played with the same sign-in as its lives. And M6+'s: the
-programmes of M6, W9, 6ter and Gulli as series and their films as movies, played through the same M6+ pairing as the
-lives. And Novo19's, from its own platform: its series and magazines as series, its films and documentaries as movies,
-some clear, most Widevine.
+public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and Novo19
+from TF1+, CNews, L'Équipe, T18 and the radios with a video live from Dailymotion, BFM TV and its local channels from
+bfmtv.com, M6, W9, Gulli and 6ter from M6+, RMC Story, RMC Découverte and RMC Life from RMC BFM Play, CStar from
+canalplus.com, plus Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since
+most are signed and short-lived. France TV's replays come too, from every france.tv channel and partner (La 1ère's
+stations, LCP, Public Sénat, TV5Monde, France 24, INA, Okoo, Culturebox, France TV Sport...): its programmes as series,
+each broadcast as an episode, its films and documentaries as movies. So do arte.tv's: its series and magazines as
+series, its films and documentaries as movies, every language version in one stream. And RMC BFM Play's: the programmes
+of its eight channels as series, its single films and documentaries as movies, played with the same sign-in as its
+lives. And M6+'s: the programmes of M6, W9, 6ter and Gulli as series and their films as movies, played through the same
+M6+ pairing as the lives. And Novo19's, from its own platform: its series and magazines as series, its films and
+documentaries as movies, some clear, most Widevine. And the replays LCP, Public Sénat, L'Équipe, CNews and T18 put on
+Dailymotion, each channel's programmes as series.
 
 **Status: 0.3.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
 whose Dailymotion live was off air, and Nouvelle-Calédonie La 1ère, refused from mainland France that evening after
@@ -115,6 +116,9 @@ channel when it is played:
   playing one takes the M6+ pairing, the video's Widevine DASH manifest and a DRMtoday token for that video.
 - **Novo19**: its site's backend lists the catalogue; Red Bee Media's API, with an anonymous session, gives a clear
   HLS or a Widevine DASH whose licenses Antenne relays to Red Bee.
+- **Dailymotion replays**: LCP's playlists, the tags of CNews' and L'Équipe's broadcasts and the programme in Public
+  Sénat's titles, read on Dailymotion's public API, and T18's programmes from t18.fr's pages (its videos are
+  private); a video plays through the relay with the Chrome handshake, like a live.
 - **The rest**: Kick, the Equidia racing API, EasyBroadcast, `HDR_VISIO` and Ultimedia players, TV Monaco's API,
   and a few fixed addresses.
 
