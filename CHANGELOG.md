@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The channel list follows the TNT numbers: BFM TV, CNews, LCI and franceinfo: (13 to 16) and L'Équipe (21) no
+  longer come after RMC Life (25).
+
 ## [0.4.0] - 2026-12-09
 
 ### Added

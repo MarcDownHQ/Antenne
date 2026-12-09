@@ -35,6 +35,8 @@ Only the national TNT channels carry a number: TF1 (1), France 2 (2), France 3 (
 Arte (7), LCP (8), W9 (9), TMC (10), TFX (11), Gulli (12), BFM TV (13), CNews (14), LCI (15), franceinfo (16),
 CStar (17), T18 (18), Novo19 (19), TF1 Séries Films (20), L'Équipe (21), 6ter (22), RMC Story (23), RMC Découverte (24), RMC Life (25). Public Sénat shares LCP's slot and gets
 none. The numbers come from ARCOM's current numbering (see [services.md](../architecture/services.md)).
+`load` lists the numbered channels first, by number, then the others in the order of `CHANNELS`: Nightglass keeps
+the catalog's order, so a grouped order would put BFM TV (13) after RMC Life (25).
 
 Logos, in order of preference: France TV's square (`carre`) images, Dailymotion account avatars, Télérama's
 500x500 icons, Kick's profile picture for TG+. The France 3 editions use the France 3 logo. 38 channels have none.
