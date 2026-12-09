@@ -112,7 +112,9 @@ address (`?bpkio_sessionid=…`); 4 variants up to 540p, muxed audio, TS.
   `Referer: https://videos.tvmonaco.com/content/le-direct` gives `external_stream.url` (an okast master) and
   `external_stream.epg_url` (an XMLTV file).
 - **Fixed addresses**, all answering a master on 2026-11-20: KTO, Gong, viàMaTélé, BIP TV, Tébéo, TéléPaese (a media
-  playlist, no master), Figaro TV Île-de-France, Antenne Réunion, TVR's EasyBroadcast stream, 20 Minutes TV.
+  playlist, no master), Figaro TV Île-de-France, Antenne Réunion, TVR's EasyBroadcast stream, 20 Minutes TV. On 2026-12-09 TéléPaese's
+  address answered 404 and its sites were parked, and k7 refused Réunion La 1ère from mainland France like the other
+  La 1ère stations.
 
 ## M6+
 

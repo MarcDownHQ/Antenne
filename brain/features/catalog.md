@@ -6,7 +6,7 @@ channel id Nightglass hands back to `stream-url`), a name, a group, an optional 
 
 ## Channels
 
-109 channels in nine groups:
+107 channels in nine groups:
 
 | Group | Count | Channels |
 | --- | --- | --- |
@@ -17,8 +17,8 @@ channel id Nightglass hands back to `stream-url`), a name, a group, an optional 
 | International | 1 | TV5Monde |
 | Radio | 5 | France Inter, Europe 1, RTL2, Fun Radio, Sud Radio |
 | Regional | 35 | The 25 France 3 editions, 10 BFM local channels |
-| Overseas | 3 | Réunion and Nouvelle-Calédonie La 1ère, Antenne Réunion |
-| Local | 14 | viàMaTélé, viàVosges, TV7 Colmar, 8 Mont-Blanc, Moselle TV, TéléNantes, BIP TV, Figaro TV Île-de-France, 20 Minutes TV Île-de-France, Tébéo, TéléPaese, TG+, TVR, TV Monaco |
+| Overseas | 2 | Nouvelle-Calédonie La 1ère, Antenne Réunion |
+| Local | 13 | viàMaTélé, viàVosges, TV7 Colmar, 8 Mont-Blanc, Moselle TV, TéléNantes, BIP TV, Figaro TV Île-de-France, 20 Minutes TV Île-de-France, Tébéo, TG+, TVR, TV Monaco |
 
 By source: 42 France TV, 14 Dailymotion, 13 BFM, 12 Equidia, 8 fixed addresses, 6 TF1+, 4 M6+, 3 RMC BFM Play, 2 `HDR_VISIO`, 1 each
 canalplus.com, Kick, EasyBroadcast, Ultimedia and TV Monaco.
@@ -49,11 +49,12 @@ a network address, and the real one is only known at play time.
 | Culturebox | France TV has no live for it any more |
 | CNews Prime | A part-time live, off air when probed ("Live déconnecté" on both ids) |
 | 01net TV | Page gone, no live on its Dailymotion account |
-| Guadeloupe, Guyane, Martinique, Mayotte, Polynésie, Saint-Pierre-et-Miquelon, Wallis et Futuna La 1ère | k7 refuses them from mainland France (code 2009) |
+| Guadeloupe, Guyane, Martinique, Mayotte, Polynésie, Réunion, Saint-Pierre-et-Miquelon, Wallis et Futuna La 1ère | k7 refuses them from mainland France (code 2009); Réunion since 2026-12-09 |
 | Tahiti Nui Télévision | Its Brightcove "on now" endpoint answers 404 |
 | RTL, TV7 Bordeaux, LMTV Sarthe, TLC Cholet, TV Vendée | YouTube lives |
 | TL7 | Twitch only |
 | TVPI, TVT Val de Loire, TV78, viàOccitanie | No live found |
+| TéléPaese | Its fixed address answers 404 and its sites are parked (2026-12-09) |
 
 ## Sources
 

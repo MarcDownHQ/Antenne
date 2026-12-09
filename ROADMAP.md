@@ -34,9 +34,9 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 ## M3 - More channels
 
 - [ ] La 1ère stations k7 refuses from mainland France (Guadeloupe, Guyane, Martinique, Mayotte, Polynésie,
-      Saint-Pierre-et-Miquelon, Wallis et Futuna): offer them to viewers whose France TV country allows them.
+      Réunion, Saint-Pierre-et-Miquelon, Wallis et Futuna): offer them to viewers whose France TV country allows them.
 - [ ] Part-time lives (CNews Prime) listed with an "off air" error rather than left out.
-- [ ] Rediscover fixed addresses from their pages (KTO, Gong, viàMaTélé, BIP TV, Tébéo, TéléPaese) when they move.
+- [ ] Rediscover fixed addresses from their pages (KTO, Gong, viàMaTélé, BIP TV, Tébéo) when they move.
 - [x] M6+ (M6, W9, Gulli, 6ter) as protected channels, on Nightglass contract 0.5.0. Decided: sign-in by the M6+ TV
       pairing code only, never a password; the pairing checked before each box token, since M6+ keeps issuing
       tokens after a removal; the license token carried in the playback's context.

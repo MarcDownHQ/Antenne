@@ -11,7 +11,7 @@ Every one of these returns a direct playback: the address, no headers, no relay.
 | `HDR_VISIO` | viàVosges, TV7 Colmar | The player div's `data-url` on the page, then its JSON (`&mode=html`); the DASH `files.auto` with `manifest.mpd` turned into `playlist.m3u8`. |
 | Ultimedia | 20 Minutes TV | The player's `dtkplayer-conf` JSON, `video.src.live.src`. |
 | TV Monaco | TV Monaco | The media API's `external_stream.url`. |
-| Fixed | KTO, Gong, viàMaTélé, BIP TV, Tébéo, TéléPaese, Figaro TV, Antenne Réunion | The address itself, found on each channel's page when the services were surveyed. |
+| Fixed | KTO, Gong, viàMaTélé, BIP TV, Tébéo, Figaro TV, Antenne Réunion | The address itself, found on each channel's page when the services were surveyed. |
 
 An answer without the expected address is a clear error naming the service ("Kick tgplus is not live", "no
 HDR_VISIO player on …", "Equidia equidia-racing9: no live address"), and any non-2xx status comes back as
