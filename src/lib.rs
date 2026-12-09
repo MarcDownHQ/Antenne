@@ -9,6 +9,7 @@ pub mod canalplus;
 pub mod catalog;
 pub mod catchup;
 pub mod dailymotion;
+pub mod dmsites;
 pub mod drmtoday;
 pub mod francetv;
 mod hls;
