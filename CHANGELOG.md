@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-09
+
 ### Fixed
 
 - The channel list follows the TNT numbers: BFM TV, CNews, LCI and franceinfo: (13 to 16) and L'Équipe (21) no
