@@ -16,7 +16,7 @@ both optional interfaces, `filter` and `license` (`export!(Antenne, filter, lice
 | `episodes` | The broadcasts of a France TV or TV5Monde Plus programme (`tv5:` ids), or the videos of an arte.tv series (`arte:` ids), an RMC BFM Play programme (`rmc:fip:` and `rmc:default:` ids), an M6+ programme (`m6:` ids), a Novo19 one (`novo19:` ids) or a channel's programme on Dailymotion (`dm:` ids) |
 | `movie-url`, `episode-url` | Resolves the replay the `stream` names: an arte.tv programme (`arte:<programId>`) from its player config, an RMC BFM Play video (`rmc:<id>`) as an RMC BFM Play live, an M6+ video (`m6:clip_<n>`, or a movie's `m6:<id>`) as Widevine DASH, `action-required` until M6+ is paired, a Novo19 video (`novo19:<asset>`) from Red Bee's entitlement (clear HLS, or Widevine DASH with `drm`), a TV5Monde Plus video (`tv5:<assetId>`) as Widevine DASH from its play answer, a Dailymotion video (`dm:<id>`, or a T18 page `dm:t18:<path>`) like a live but without the filter, otherwise the France TV `si_id`, like a live |
 | `filter` | Cuts Dailymotion masters to one encoder and France TV catch-up playlists to their programme; everything else unchanged |
-| `license` | Sends the CDM's message of an M6+ or RMC BFM Play playback to DRMtoday, or of a Novo19 one to Red Bee Media, and returns the license bytes; the context's `service` picks which |
+| `license` | Sends the CDM's message of a protected playback to its license server and returns the license bytes: M6+ and RMC BFM Play to DRMtoday, CStar to canal+, Novo19 and TV5Monde Plus to Red Bee Media; the context's `service` picks which |
 
 ## Imports
 

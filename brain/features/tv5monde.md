@@ -12,7 +12,8 @@ come with France TV's replays.
 
 `tv5monde::listing` reads Red Bee's content API for TV5Monde Plus, as published for France
 (`content/asset?assetType=<kind>&onlyPublished=true&allowedCountry=FR`), 100 items a page, ten pages at most per kind,
-stopping at the first short page:
+stopping at the first short page. When the tenth page is full too, more may be left, and the listing is kept as if a
+page had not answered:
 
 - `MOVIE` becomes a movie: films and documentaries. One under 10 minutes is a clip and is left out.
 - `TV_SHOW` becomes a series: documentary series, fiction, kids, news programmes (64', the partner channels'
@@ -21,11 +22,13 @@ stopping at the first short page:
 
 `includeFields` keeps the answer to the fields Antenne reads (about 8 KB an item instead of 18). The name is the
 French title, the plot the French `shortDescription` or else `description`, the poster the `poster` image (else
-`cover`) at `?w=400`, the expiry the latest publication's `toDate`. The trimmed listing (553 movies and 724 series
-on 2026-12-09: 14 requests, 10.8 MB fetched in about 4 seconds, about 700 KB kept, 68% of a storage value's 1 MiB)
-is kept 6 hours under `tv5:listing` on disk, or 10 minutes when a page did not answer. When no page answers,
-nothing is kept and TV5Monde Plus adds nothing to the catalog. Should the listing outgrow 1 MiB, the host refuses
-to keep it and every catalog load fetches it again.
+`cover`) at `?w=400`, the expiry the latest `toDate` and the air date the earliest `fromDate` of the publications
+naming France in their `countries`, or of all of them when none does. The listing is kept 6 hours under
+`tv5:listing` on disk, or 10 minutes when a page did not answer. It keeps each poster as its path under
+`assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/`, rebuilt into a full address when read, and
+each plot cut to 300 characters; were it still over 900 KB, it would be kept without plots, well under the 1 MiB
+the host allows a stored value. On 2026-12-09, 553 movies and 724 series kept about 600 KB with their plots. When
+no page answers, nothing is kept and TV5Monde Plus adds nothing to the catalog.
 
 Ids carry a `tv5:` prefix (`tv5:107519472_74079A`), which is how `provider::episodes` and `provider::video_url` tell
 them from the other sources'.
@@ -44,10 +47,13 @@ seasons, the 13h and 20h editions among them), and these are then numbered by po
 `tv5monde::resolve` asks the entitlement (`v2/.../entitlement/<id>/play`) with an anonymous Red Bee session
 (`v2/.../auth/anonymous`, kept a week under `tv5:session`; a 401 replaces it once). It plays the `DASH` format's
 `mediaLocator` with `drm` (DASH, no certificate, no PSSH: the manifest carries it) and puts in the context the asset
-id and that format's Widevine `licenseServerUrl`. `provider::license` sends contexts whose service is `tv5monde` to
+id, that format's Widevine `licenseServerUrl` and the play token's end (`playTokenExpiration`). `provider::license` sends contexts whose service is `tv5monde` to
 `tv5monde::license`, which posts the CDM's message to that address as is and returns the answer's body. The address
-carries its own session (`ls_session`, valid an hour after the play): when it answers 401 or 403, a fresh play gives
-a new one and the message is sent once more.
+carries its own token (`ls_session`, valid an hour after the play): when that token has ended or ends within a
+minute, a fresh play gives a new address before anything is sent. Otherwise a 401, or a 403 other than a parse error
+(`LICENSE_REQUEST_PARSE_ERROR`, `SIGNED_MESSAGE_PARSE_ERROR`: the message itself is wrong, a new token will not
+help), gets a fresh play and the message is sent once more. How Red Bee answers a really expired token was not
+observed: a forged one gets 500 "Unknown error".
 
 `GEO_BLOCKED` is an error saying TV5Monde Plus does not offer the video in this country; any other refusal names
 Red Bee's `message`.

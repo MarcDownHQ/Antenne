@@ -561,7 +561,11 @@ unit `TV5MONDEplus`), as its web player's own script shows.
   listed for France).
 - **License**: posting the CDM's message as is (`application/octet-stream`) to the address answers the license
   bytes; a service certificate request (`08 04`) answers the certificate, a malformed message 403
-  `Widevine license generation failed (SIGNED_MESSAGE_PARSE_ERROR)`.
+  `Widevine license generation failed (SIGNED_MESSAGE_PARSE_ERROR)` or `LICENSE_REQUEST_PARSE_ERROR`, an
+  `ls_session` forged with `exp: 1` 500 "Unknown error". A really expired one was not observed.
+- **Publications**: a publication's `countries` is empty or lists about 250 codes; an asset can have several, with
+  different dates for France and elsewhere (observed 2026-12-09 on 3 of 100 movies). Asking for
+  `publications.countries` adds about 16% to a listing page.
 
 ## France 24
 
