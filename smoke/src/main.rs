@@ -5,6 +5,7 @@
 //! (`replay:france-2_journal-20h00`), an arte.tv one (`replay:arte:RC-014085`) or an RMC BFM Play one
 //! (`replay:rmc:default:fip-edito-les-grandes-gueules`). Without a sign-in, an RMC BFM Play video stops at the code
 //! prompt, which counts as a pass: the listing and the prompt are what can be checked without an account.
+//! `replays` loads the catalog and reports the replay listing: its programmes, videos and groups, and what it keeps.
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
 //! `catchup:<channel>` plays the half hour that started two hours ago on a France TV live instead.
 //! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, one replay
@@ -237,6 +238,8 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     picks.push(("francetv-replay", Some("replay:france-2_journal-20h00")));
     picks.push(("arte-replay", Some("replay:arte:RC-014085")));
     picks.push(("rmc-replay", Some(RMC_REPLAY)));
+    picks.push(("francetv-partner-replay", Some("replay:lcp_questions-au-gouvernement")));
+    picks.push(("francetv-replays", Some("replays")));
     picks.push(("guide", Some("guide")));
     picks.push(("catchup", Some("catchup:france-2")));
     picks
@@ -282,9 +285,36 @@ fn redact(error: &str) -> String {
     out
 }
 
+/// The replay listing's size: programmes, videos, groups, and the largest value it keeps.
+fn replays(client: &Client) -> Result<String, String> {
+    let storage = Memory::default();
+    let started = std::time::Instant::now();
+    let catalog = provider::load_catalog(client, &storage, &Vec::new()).map_err(|e| format!("{e:?}"))?;
+    let seconds = started.elapsed().as_secs_f32();
+    if catalog.series.len() <= antenne::replays::CURATED.len() {
+        return Err("no replay page answered".into());
+    }
+    let groups: std::collections::BTreeSet<_> =
+        catalog.series.iter().filter_map(|s| s.group.as_deref()).chain(catalog.movies.iter().filter_map(|m| m.group.as_deref())).collect();
+    let kept = storage.0.borrow();
+    let (largest, bytes) =
+        kept.iter().fold(("", 0), |(k, n), (key, value)| if value.len() > n { (key.as_str(), value.len()) } else { (k, n) });
+    let total: usize = kept.values().map(String::len).sum();
+    Ok(format!(
+        "{} series, {} movies, {} groups in {seconds:.1} s; {} keys kept, {total} bytes, the largest {largest} ({bytes})",
+        catalog.series.len(),
+        catalog.movies.len(),
+        groups.len(),
+        kept.len()
+    ))
+}
+
 fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
     if id == "guide" {
         return guide(client);
+    }
+    if id == "replays" {
+        return replays(client);
     }
     if let Some(channel) = id.strip_prefix("catchup:") {
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs().cast_signed());
@@ -363,6 +393,8 @@ mod tests {
         assert!(picks.contains(&("francetv-replay", Some("replay:france-2_journal-20h00"))));
         assert!(picks.contains(&("arte-replay", Some("replay:arte:RC-014085"))));
         assert!(picks.contains(&("rmc-replay", Some(RMC_REPLAY))));
+        assert!(picks.contains(&("francetv-partner-replay", Some("replay:lcp_questions-au-gouvernement"))));
+        assert!(picks.contains(&("francetv-replays", Some("replays"))));
         assert!(picks.contains(&("guide", Some("guide"))));
         assert!(picks.contains(&("catchup", Some("catchup:france-2"))));
     }
