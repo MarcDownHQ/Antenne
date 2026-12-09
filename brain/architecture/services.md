@@ -229,6 +229,33 @@ segments on the `live-origin-*` host, a window of 11, `EXT-X-PROGRAM-DATE-TIME`.
 **License**: DRMtoday as for M6+, with `x-dt-auth-token: <play token>`; with `specConform=true` the answer is the bare
 license.
 
+**Replay catalogue** (observed 2026-12-09, no account, `model=androidtv-ott`, `Accept: application/json`). The same
+`/v1/page` takes `page_type` among `fip`, `fip-edito`, `mosaique`, `player`, `direct`, `recherche`, `default`,
+`reglages`, `screensaver`, `profil`, `appairage`, `mes-videos`, `didomi` (400 naming them otherwise) and a `page_id`
+(404 when unknown). `page_type=default&page_id=accueil` is the home page; each channel has a `default` page
+(`rmc-story`, `rmc-decouverte`, `rmc-life`, `bfmtv`, `bfm-business`, `tech-co`, `rmc-radio`, `brut`, listed by the
+home's "Nos programmes par chaine" rail). A page is `{id, titre, sections}`; a section of `type` `rail` has `titre`,
+`type_tuile` (`default`, `episode`, `categorie`), `items` (often fewer than, or none of, its `total_items`) and an
+`endpoint`, `/composant/contenu/<slug>?source=cms&type=rail&page_id=<page>`. The endpoint, under `/v1`, gives the rail
+alone, `{items, total_items}`, `page_size` up to 200 (more is a 404) and `page_number` from 1; `page` and `offset` are
+ignored. Each channel page has a "Tous les programmes" rail: 236 tiles on RMC Story, 301 RMC Découverte, 103 RMC Life,
+28 BFMTV, 20 BFM Business, 6 Tech & Co, 16 RMC Radio, 269 Brut, 8 tiles on two channels. A tile has `id`,
+`background_image` (`url` on `io-fsly.cdn.rmcplus.fr`, `alt` the title), `description`, `etiquette` and
+`call_to_actions[0].endpoint`, a `/page?page_type=fip&page_id=<id>` or `/page?page_type=default&page_id=<slug>`.
+
+- A tile with `etiquette.duree` (`51m`, `1h14m`) is one video: its `fip` page's `herobannerFIP` item has a `regarder`
+  button to `page_type=player&page_id=<the same id>`, and no episode rail (701 such tiles across the channels).
+- Any other tile is a programme: its `fip` page has a "Replay" rail of `episode` tiles; a `default` page
+  (`fip-edito-les-grandes-gueules`, `the-big-bang-theory`) has several ("Derniers replays", "Saison 6", "Episodes 1 à
+  24", themes), which overlap. An episode tile's `id` is the video id (digits, or `EE0014`, `50000000001142C` for the
+  BFM and RMC Radio shows), with `etiquette.duree`, `etiquette.saison_episode` (`S7 E8`, absent for daily shows), and
+  `immersif` (or the tile itself) with `titre`, `description`, `info_diffusion.date` (broadcast) and
+  `info_publication.date` with `texte` "Disponible jusqu'au %DATE".
+
+**Replay playback**: the player page of a video id answers like a live's: without an account 200 with
+`sections[0].authent` true and no `video` (also with `model=web`, unlike the lives). Its `video` was not seen: no
+signed-in session was used on 2026-12-09.
+
 ## canalplus.com
 
 Observed anonymously from France on 2026-12-01, first in a headless browser on the site's own live page, then replayed

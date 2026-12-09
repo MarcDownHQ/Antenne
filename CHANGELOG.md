@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- RMC BFM Play replays: the programmes of RMC Story, RMC Découverte, RMC Life, BFMTV, BFM Business, Tech & Co, RMC
+  Radio and Brut as series, with their seasons where they have them, and their single films and documentaries as
+  movies. Widevine, with the same RMC BFM Play sign-in as the lives.
+
 ## [0.3.0] - 2026-12-09
 
 ### Added
