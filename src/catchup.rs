@@ -139,7 +139,7 @@ fn cut(playlist: &str, start: i64, end: i64, now: i64) -> Option<String> {
 }
 
 /// `2026-12-03T15:25:35.280Z` (UTC, or with a `+hh:mm` offset) in Unix seconds.
-fn parse_date(date: &str) -> Option<f64> {
+pub(crate) fn parse_date(date: &str) -> Option<f64> {
     let date = date.trim();
     let (day, time) = date.split_once('T')?;
     let mut ymd = day.splitn(3, '-').map(str::parse::<i64>);

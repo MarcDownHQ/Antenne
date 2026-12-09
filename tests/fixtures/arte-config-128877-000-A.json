@@ -1,0 +1,51 @@
+{
+ "data": {
+  "attributes": {
+   "metadata": {
+    "providerId": "128877-000-A",
+    "title": "Fentanyl, la drogue qui menace le monde"
+   },
+   "error": null,
+   "rights": {
+    "begin": "2026-12-07T04:00:00+00:00",
+    "end": "2027-12-08T04:00:00+00:00"
+   },
+   "streams": [
+    {
+     "url": "https://manifest-arte.akamaized.net/api/manifest/v1/Generate/2ea57a6d-2c8f-4e92-8e14-ab17e39a2ed0/fr/XQ+KS+CHEV1/128877-000-A.m3u8",
+     "protocol": "API_HLS_NG_MA",
+     "versions": [
+      {
+       "label": "Français",
+       "shortLabel": "VF"
+      },
+      {
+       "label": "Français (sourds et malentendants)",
+       "shortLabel": "ST mal"
+      },
+      {
+       "label": "Allemand",
+       "shortLabel": "VA"
+      },
+      {
+       "label": "Allemand (sourds et malentendants)",
+       "shortLabel": "ST mal DE"
+      },
+      {
+       "label": "Français (audiodescription)",
+       "shortLabel": "AD"
+      },
+      {
+       "label": "Allemand (audiodescription)",
+       "shortLabel": "AD DE"
+      }
+     ],
+     "mainQuality": {
+      "code": "XQ",
+      "label": "720p"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -3,7 +3,7 @@
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
 use crate::model::{Catalog, Config, Episode, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo, Relay};
-use crate::{bfm, canalplus, catchup, dailymotion, francetv, hls, m6plus, replays, rmc, sites, tf1plus};
+use crate::{arte, bfm, canalplus, catchup, dailymotion, francetv, hls, m6plus, replays, rmc, sites, tf1plus};
 
 pub const ID: &str = "antenne";
 pub const NAME: &str = "Antenne";
@@ -17,9 +17,12 @@ pub fn describe() -> ProviderInfo {
     }
 }
 
-/// The compiled-in channels, and the France TV replays when their listing answers.
+/// The compiled-in channels, then the France TV and arte.tv replays their listings give.
 pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) -> Result<Catalog, Error> {
-    let (series, movies) = replays::listing(http, storage);
+    let (mut series, mut movies) = replays::listing(http, storage);
+    let (arte_series, arte_movies) = arte::listing(http, storage);
+    series.extend(arte_series);
+    movies.extend(arte_movies);
     Ok(Catalog { movies, series, ..catalog::load() })
 }
 
@@ -73,13 +76,16 @@ fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i6
     Ok(Playback { url: catchup::mark(&live.url, start, end), relay: Some(Relay { browser: None, filter: true }), ..live })
 }
 
-/// The broadcasts of a France TV programme, listed as a series.
+/// The broadcasts of a France TV programme, or the videos of an arte.tv series, listed as a series.
 pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
-    replays::episodes(http, series)
+    if arte::owns(series) { arte::episodes(http, series) } else { replays::episodes(http, series) }
 }
 
-/// A France TV replay, movie or episode, resolved now: `video` is the `stream` the catalog or `episodes` gave.
+/// A replay, movie or episode, resolved now: `video` is the `stream` the catalog or `episodes` gave.
 pub fn video_url(http: &impl Http, storage: &impl Storage, video: &str) -> Result<Playback, Error> {
+    if arte::owns(video) {
+        return arte::resolve(http, video);
+    }
     if !replays::is_video(video) {
         return Err(Error::BadResponse(format!("not a France TV video: {video}")));
     }
@@ -153,6 +159,19 @@ mod tests {
         let video = "acd346de-35ba-4eef-b757-52b73b718cb0";
         let storage = FakeStorage::new().with(&crate::francetv::kept_address(video), "https://a.test/jt.m3u8");
         assert_eq!(video_url(&FakeHttp::new(), &storage, video), Ok(Playback::direct("https://a.test/jt.m3u8")));
+    }
+
+    #[test]
+    fn arte_replays_join_the_catalog_and_resolve_by_their_prefix() {
+        let http = FakeHttp::new()
+            .on("https://api-cdn.arte.tv/api/emac/v4/fr/app/pages/*", 200, &fixture("arte-page-SER.json"))
+            .on("https://api-cdn.arte.tv/api/emac/v4/fr/app/collections/RC-014085", 200, &fixture("arte-collection-RC-014085.json"))
+            .on("https://api.arte.tv/api/player/v2/config/fr/128877-000-A", 200, &fixture("arte-config-128877-000-A.json"));
+        let catalog = load_catalog(&http, &FakeStorage::new(), &Vec::new()).unwrap();
+        assert_eq!(catalog.series.len(), replays::CURATED.len() + 5);
+        assert!(catalog.movies.iter().all(|m| m.stream.starts_with("arte:")));
+        assert_eq!(episodes(&http, "arte:RC-014085").unwrap().len(), 2);
+        assert!(video_url(&http, &FakeStorage::new(), "arte:128877-000-A").unwrap().url.ends_with("128877-000-A.m3u8"));
     }
 
     #[test]

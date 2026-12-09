@@ -3,6 +3,7 @@
 //! Everything but [`wasm`] is plain Rust that builds and is tested natively; `wasm` adapts the host imports and
 //! exports of the Nightglass contract (the `nightglass-plugin` crate) to it.
 
+pub mod arte;
 pub mod bfm;
 pub mod canalplus;
 pub mod catalog;

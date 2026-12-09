@@ -1,0 +1,190 @@
+{
+ "value": {
+  "code": "RC-014085",
+  "zones": [
+   {
+    "code": "collection_videos_RC-014085",
+    "title": "Toutes les vidéos",
+    "content": {
+     "data": [
+      {
+       "programId": "129042-244-A",
+       "title": "ARTE Journal - 07/12/2026",
+       "subtitle": "Israël : le début de la fin de l'ère Netanyahou ?",
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "En Israël, le leader de l'opposition Gadi Eisenkot a annoncé qu'il avait formé un gouvernement, qu'il doit soumettre aux voix ce mercredi à la Knesset. Un exercice d'équilibriste, où il lui faudra notamment compter avec les voix des partis arabes israéliens / Giorgia Meloni, qui reçoit les leaders d'extrême droite européens au rassemblement d'Atreju, se pose en figure de la mouvance sur le continent.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/hd4nHnKmjXsfYZbP8pvEZe/__SIZE__"
+       },
+       "duration": 1203,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-12-07T18:45:00Z",
+        "end": "2026-12-09T18:45:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": null
+      },
+      {
+       "programId": "129042-245-A",
+       "title": "ARTE Journal - 08/12/2026",
+       "subtitle": "L'extrême droite au pouvoir en Saxe-Anhalt",
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "Le Land de Saxe-Anhalt va être dirigé par l'extrême droite. Ulrich Siegmund, de l'AfD, a été élu ministre-président ce mardi avec davantage de voix que son parti ne compte de représentants au parlement régional. Retour sur les leçons de cette victoire qui constitue une première en Allemagne depuis la fin du régime nazi.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/J8JFebnGXY8ysxTjrySzgd/__SIZE__"
+       },
+       "duration": 1231,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-12-08T18:45:00Z",
+        "end": "2026-12-10T18:45:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": null
+      }
+     ],
+     "pagination": {
+      "links": {
+       "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/325f0f18-9e6a-4450-b8a7-c1a94abac4ed/content?authorizedCountry=FR&collectionId=RC-014085&page=1&pageId=collection&type=collection",
+       "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/325f0f18-9e6a-4450-b8a7-c1a94abac4ed/content?authorizedCountry=FR&collectionId=RC-014085&page=1&pageId=collection&type=collection",
+       "next": null
+      },
+      "page": 1,
+      "pages": 1,
+      "totalCount": 2,
+      "maxPages": 10
+     }
+    }
+   },
+   {
+    "code": "collection_subcollection_RC-014085_RC-017202",
+    "title": "L'actu en Europe",
+    "content": {
+     "data": [
+      {
+       "programId": "136767-000-A",
+       "title": "AfD : qui est Ulrich Siegmund ?",
+       "subtitle": null,
+       "kind": {
+        "code": "BONUS",
+        "isCollection": false
+       },
+       "shortDescription": "Pour la première fois depuis 1945, l'extrême droite allemande accède à la présidence d'un Land, la Saxe-Anhalt. Une prise de pouvoir rendue en partie possible par la personnalité d'Ulrich Siegmund. Le trentenaire a largement misé sur les réseaux sociaux pour asseoir son ascension. Pro-Poutine, anti-immigrants, quel est le parcours de cette figure de l'AfD ?",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/vDfzGPEWt4kb8HZRsTRxfB/__SIZE__"
+       },
+       "duration": 103,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-12-08T18:58:00Z",
+        "end": "2026-12-15T18:58:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": null
+      },
+      {
+       "programId": "136743-000-A",
+       "title": "Giorgia Meloni célèbre les extrêmes droites",
+       "subtitle": null,
+       "kind": {
+        "code": "BONUS",
+        "isCollection": false
+       },
+       "shortDescription": "Patinoire et animations familiales : au rassmblement du parti d'extrême droite Fratelli d'Italia à Rome, l'ambiance se veut bon enfant. Pour la présidente du conseil italien, Giorgia Meloni, Atreju est une tribune qui lui permet de se présenter comme la figure centrale de l'extrême droite européenne. Ses invités, au nombre desquels la candidate du Rassemblement national, Marine Le Pen, profitent de la fête pour montrer qu’ils sont aptes à gouverner.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/wRwyTy3NTddsFHeuTjwyvN/__SIZE__"
+       },
+       "duration": 160,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-12-07T18:39:00Z",
+        "end": "2027-12-07T18:39:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": null
+      }
+     ],
+     "pagination": {
+      "links": {
+       "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-014085&page=1&pageId=collection&subCollectionId=RC-017202&type=collection",
+       "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-014085&page=10&pageId=collection&subCollectionId=RC-017202&type=collection",
+       "next": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-014085&page=2&pageId=collection&subCollectionId=RC-017202&type=collection"
+      },
+      "page": 1,
+      "pages": 10,
+      "totalCount": 200,
+      "maxPages": 10
+     }
+    }
+   },
+   {
+    "code": "collection_subcollection_RC-014085_RC-020015",
+    "title": "L'actualité à travers le monde",
+    "content": {
+     "data": [
+      {
+       "programId": "136766-000-A",
+       "title": "Quelle place pour les femmes dans la Syrie d'Ahmed al-Charaa ?",
+       "subtitle": null,
+       "kind": {
+        "code": "BONUS",
+        "isCollection": false
+       },
+       "shortDescription": "La politique du nouveau président syrien Ahmed al-Charaa reste difficile à lire. Multipliant les gestes d’apaisement et d’ouverture vis-à-vis de l’étranger, les nouvelles autorités syriennes semblent aussi tolérer, voire encourager, le fondamentalisme. Ce qui dans les faits se traduit par des formations des femmes au maniement des armes, tout comme une retouche des manuels scolaires afin de faire disparaître les shorts des jeunes filles.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/FWW9mbzPGBbfYM9teSzucf/__SIZE__"
+       },
+       "duration": 168,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-12-08T18:24:00Z",
+        "end": "2027-12-08T18:24:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": null
+      },
+      {
+       "programId": "136745-000-A",
+       "title": "Les humanitaires, des cibles en zones de conflit ?",
+       "subtitle": null,
+       "kind": {
+        "code": "BONUS",
+        "isCollection": false
+       },
+       "shortDescription": "Le 28 novembre 2026, deux employés de Médecins sans frontières ont été tués dans la bande de Gaza lors d'une frappe israélienne. Sur le terrain, les ONG dénoncent des conditions de plus en plus dangereuses pour mener à bien leurs missions, alors que l'on compte plus de 130 conflits en cours aujourd'hui. A l'occasion de la Conférence internationale de haut niveau sur l'humanité en période de guerre, en Jordanie, ces organisations appellent à renforcer le droit international humanitaire.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/3zukifHjjR4zK4ryahVLn6/__SIZE__"
+       },
+       "duration": 118,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-12-07T18:59:00Z",
+        "end": "2026-12-14T19:00:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": null
+      }
+     ],
+     "pagination": {
+      "links": {
+       "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-014085&page=1&pageId=collection&subCollectionId=RC-020015&type=collection",
+       "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-014085&page=10&pageId=collection&subCollectionId=RC-020015&type=collection",
+       "next": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-014085&page=2&pageId=collection&subCollectionId=RC-020015&type=collection"
+      },
+      "page": 1,
+      "pages": 10,
+      "totalCount": 200,
+      "maxPages": 10
+     }
+    }
+   }
+  ]
+ }
+}

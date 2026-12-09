@@ -1,0 +1,255 @@
+{
+ "value": {
+  "code": "RC-027513",
+  "zones": [
+   {
+    "code": "collection_content_RC-027513",
+    "title": "Twin Peaks",
+    "content": {
+     "data": [
+      {
+       "title": "Twin Peaks",
+       "subtitle": null,
+       "kind": {
+        "code": "TV_SERIES",
+        "isCollection": true
+       },
+       "shortDescription": "Œuvre majeure de David Lynch, rencontre unique du soap avec le septième art, cette plongée dans les méandres d’une petite ville américaine se savoure comme un mauvais rêve dont on ne voudrait jamais se réveiller. Une série condensé de celles qui l'ont précédée et matrice de celles qu’on encense aujourd’hui.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/PPmzPLXfYjaPcDUpbhTfqm/__SIZE__"
+       },
+       "availability": {
+        "type": "VOD",
+        "start": "2026-01-07T23:01:00Z",
+        "end": "2026-12-19T22:59:00Z",
+        "hasVideoStreams": null
+       }
+      }
+     ],
+     "pagination": null
+    }
+   },
+   {
+    "code": "collection_videos_RC-027513",
+    "title": "Toutes les vidéos",
+    "content": {
+     "data": [],
+     "pagination": null
+    }
+   },
+   {
+    "code": "collection_subcollection_RC-027513_RC-027514",
+    "title": "Twin Peaks - Saison 1",
+    "content": {
+     "data": [
+      {
+       "programId": "044639-001-A",
+       "title": "Twin Peaks - Saison 1 (1/8)",
+       "subtitle": "Pilote",
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "Entre série policière et quête initiatique, une véritable œuvre d’art télévisuelle signée Mark Frost et David Lynch, qui possède un pouvoir immédiat d’envoûtement et d’addiction. Dans cet épisode : la petite ville de Twin Peaks est frappée d'effroi après la découverte du corps sans vie d'une lycéenne connue et aimée de tous, Laura Palmer…",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/nwy8AKf2yF9HvG3zZVYYYH/__SIZE__"
+       },
+       "duration": 5409,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-01-07T23:01:00Z",
+        "end": "2026-12-19T22:59:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": {
+        "season": 1,
+        "episode": 1,
+        "absoluteEpisode": 1,
+        "totalEpisodes": 8
+       }
+      },
+      {
+       "programId": "044639-002-A",
+       "title": "Twin Peaks - Saison 1 (2/8)",
+       "subtitle": "Des traces qui ne mènent nulle part",
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "Entre série policière et quête initiatique, une véritable œuvre d’art télévisuelle signée Mark Frost et David Lynch, qui possède un pouvoir immédiat d’envoûtement et d’addiction. Premier épisode : l'agent Cooper et le shérif Truman en apprennent davantage sur la vie secrète de Laura…",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/V3WChkYV6zYF4k7Uaav2zU/__SIZE__"
+       },
+       "duration": 2669,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-01-07T23:01:00Z",
+        "end": "2026-12-19T22:59:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": {
+        "season": 1,
+        "episode": 2,
+        "absoluteEpisode": 2,
+        "totalEpisodes": 8
+       }
+      }
+     ],
+     "pagination": {
+      "links": {
+       "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/b9e66f89-9337-4d4c-b9ee-965083d8e013/content?authorizedCountry=FR&collectionId=RC-027513&page=1&pageId=collection&subCollectionId=RC-027514&type=collection",
+       "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/b9e66f89-9337-4d4c-b9ee-965083d8e013/content?authorizedCountry=FR&collectionId=RC-027513&page=1&pageId=collection&subCollectionId=RC-027514&type=collection",
+       "next": null
+      },
+      "page": 1,
+      "pages": 1,
+      "totalCount": 8,
+      "maxPages": 10
+     }
+    }
+   },
+   {
+    "code": "collection_subcollection_RC-027513_RC-027515",
+    "title": "Twin Peaks - Saison 2",
+    "content": {
+     "data": [
+      {
+       "programId": "044639-009-A",
+       "title": "Twin Peaks - Saison 2 (1/22)",
+       "subtitle": "Que le géant soit avec vous",
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "L'agent du FBI Dale Cooper poursuit son enquête sur le meurtre de Laura Palmer, dévoilant les secrets des habitants de Twin Peaks. Il doit bientôt faire face à une nouvelle menace… Premier épisode de la saison 2 : tandis qu’Audrey est toujours piégée au Jack-n’a-qu’un-œil, l'agent Cooper, blessé par balle, reçoit trois indices de la part d'un géant.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/FuVrQT3PoNMmh53JHaezLe/__SIZE__"
+       },
+       "duration": 5416,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-01-07T23:01:00Z",
+        "end": "2026-12-19T22:59:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": {
+        "season": 2,
+        "episode": 1,
+        "absoluteEpisode": 9,
+        "totalEpisodes": 22
+       }
+      },
+      {
+       "programId": "044639-010-A",
+       "title": "Twin Peaks - Saison 2 (2/22)",
+       "subtitle": "Coma",
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "L'agent du FBI Dale Cooper poursuit son enquête sur le meurtre de Laura Palmer, dévoilant les secrets des habitants de Twin Peaks. Il doit bientôt faire face à une nouvelle menace… Deuxième épisode : l'agent Cooper reçoit une aide non désirée et une mauvaise nouvelle ; Audrey se retrouve dans une situation encore plus délicate.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/KsN9ZnXeQcbGPynpAqDPFj/__SIZE__"
+       },
+       "duration": 2695,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-01-07T23:01:00Z",
+        "end": "2026-12-19T22:59:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": {
+        "season": 2,
+        "episode": 2,
+        "absoluteEpisode": 10,
+        "totalEpisodes": 22
+       }
+      }
+     ],
+     "pagination": {
+      "links": {
+       "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/b9e66f89-9337-4d4c-b9ee-965083d8e013/content?authorizedCountry=FR&collectionId=RC-027513&page=1&pageId=collection&subCollectionId=RC-027515&type=collection",
+       "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/b9e66f89-9337-4d4c-b9ee-965083d8e013/content?authorizedCountry=FR&collectionId=RC-027513&page=2&pageId=collection&subCollectionId=RC-027515&type=collection",
+       "next": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/b9e66f89-9337-4d4c-b9ee-965083d8e013/content?authorizedCountry=FR&collectionId=RC-027513&page=2&pageId=collection&subCollectionId=RC-027515&type=collection"
+      },
+      "page": 1,
+      "pages": 2,
+      "totalCount": 22,
+      "maxPages": 10
+     }
+    }
+   },
+   {
+    "code": "collection_subcollection_RC-027513_RC-027516",
+    "title": "Twin Peaks : The Return",
+    "content": {
+     "data": [
+      {
+       "programId": "126177-001-A",
+       "title": "Twin Peaks : The Return (1/18)",
+       "subtitle": null,
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "Vingt-cinq ans après la fin de la saison 2, David Lynch et Mark Frost prolongent le mystère Twin Peaks avec un troisième mouvement protéiforme et fascinant. Une œuvre testament, entièrement tournée par David Lynch, dont ce fut la dernière réalisation. Premier épisode : enfermé depuis vingt-cinq ans dans la Loge noire, l'agent spécial Cooper reçoit un nouveau message du géant… ",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/mNkYfjf5a4pYnT5apJs4K7/__SIZE__"
+       },
+       "duration": 3485,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-01-07T23:01:00Z",
+        "end": "2026-12-19T22:59:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": {
+        "season": 3,
+        "episode": 1,
+        "absoluteEpisode": 31,
+        "totalEpisodes": 18
+       }
+      },
+      {
+       "programId": "126177-002-A",
+       "title": "Twin Peaks : The Return (2/18)",
+       "subtitle": null,
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "Vingt-cinq ans après la fin de la saison 2, David Lynch et Mark Frost prolongent le mystère Twin Peaks avec un troisième mouvement protéiforme et fascinant. Une œuvre testament, entièrement tournée par David Lynch, dont ce fut la dernière réalisation. Deuxième épisode : le double maléfique de Cooper cherche à échapper à la Loge noire, tandis que le bon Dale tente d'en sortir. ",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/FkeVcprje5N25Hpb6RXs3Y/__SIZE__"
+       },
+       "duration": 3138,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-01-07T23:01:00Z",
+        "end": "2026-12-19T22:59:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": {
+        "season": 3,
+        "episode": 2,
+        "absoluteEpisode": 32,
+        "totalEpisodes": 18
+       }
+      }
+     ],
+     "pagination": {
+      "links": {
+       "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/b9e66f89-9337-4d4c-b9ee-965083d8e013/content?authorizedCountry=FR&collectionId=RC-027513&page=1&pageId=collection&subCollectionId=RC-027516&type=collection",
+       "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/b9e66f89-9337-4d4c-b9ee-965083d8e013/content?authorizedCountry=FR&collectionId=RC-027513&page=1&pageId=collection&subCollectionId=RC-027516&type=collection",
+       "next": null
+      },
+      "page": 1,
+      "pages": 1,
+      "totalCount": 18,
+      "maxPages": 10
+     }
+    }
+   }
+  ]
+ }
+}

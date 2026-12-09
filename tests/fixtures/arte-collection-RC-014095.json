@@ -1,0 +1,793 @@
+{
+  "code": "RC-014095",
+  "type": "collection",
+  "zones": [
+    {
+      "id": "120e5e3e-3258-4549-9bf1-dd75f898587c_RC-014095",
+      "code": "collection_content_RC-014095",
+      "title": "Blow up",
+      "slug": null,
+      "description": null,
+      "displayOptions": {
+        "template": "single-collectionContent",
+        "theme": null,
+        "showZoneTitle": true,
+        "showItemTitle": true,
+        "icon": null
+      },
+      "link": null,
+      "authenticatedContent": null,
+      "groupedZonesName": null,
+      "content": {
+        "data": [
+          {
+            "deeplink": "arte://collection/RC-014095",
+            "id": "RC-014095",
+            "kind": {
+              "code": "MAGAZINE",
+              "isCollection": true,
+              "label": null
+            },
+            "mainImage": {
+              "caption": "Poissons aquarium dans Monty Pythons.",
+              "url": "https://api-cdn.arte.tv/img/v2/image/yBbbC7Nrx8PVtt5noJSUF3/__SIZE__"
+            },
+            "graphicalTitle": {
+              "caption": null,
+              "url": "https://api-cdn.arte.tv/img/v2/image/yBbbC7Nrx8PVtt5noJSUF3/__SIZE__?imageType=graphical_title"
+            },
+            "shortDescription": "Chaque semaine, le magazine proposé par Luc Lagier pose un regard ludique et décalé sur le cinéma.",
+            "stickers": [
+              {
+                "code": "COLLECTION",
+                "label": "COLLECTION"
+              }
+            ],
+            "subtitle": "L'actualité du cinéma (ou presque)",
+            "title": "Blow up",
+            "trackingPixel": "https://www.arte.tv/ct/?em=RC-014095&language=fr&teaserid=RC-014095&teasertitle=Blow%20up",
+            "type": "collection",
+            "abVersion": "A",
+            "description": "Chaque semaine, le magazine proposé par Luc Lagier pose un regard ludique et décalé sur le cinéma.",
+            "video": null,
+            "partners": null,
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/RC-014095/blow-up/",
+            "livestreamRights": true,
+            "availability": null,
+            "offlineAvailability": false,
+            "player": {
+              "id": "RC-014095",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/RC-014095",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/RC-014095",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            }
+          }
+        ],
+        "pagination": {
+          "links": {
+            "next": null
+          },
+          "pages": 1
+        }
+      }
+    },
+    {
+      "id": "325f0f18-9e6a-4450-b8a7-c1a94abac4ed_RC-014095",
+      "code": "collection_videos_RC-014095",
+      "title": "Toutes les vidéos",
+      "slug": null,
+      "description": null,
+      "displayOptions": {
+        "template": "horizontal-landscapeBig",
+        "theme": null,
+        "showZoneTitle": true,
+        "showItemTitle": true,
+        "icon": null
+      },
+      "link": null,
+      "authenticatedContent": null,
+      "groupedZonesName": null,
+      "content": {
+        "data": [
+          {
+            "deeplink": "arte://program/130432-075-A",
+            "id": "130432-075-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": "Le Monde de Némo",
+              "url": "https://api-cdn.arte.tv/img/v2/image/A8DK22VEbiH9YekBUzQxzn/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "Et si après les poissons et la pêche, nous vous parlions d’aquariums dans Blow up ? ",
+            "stickers": [
+              {
+                "code": "FULL_VIDEO",
+                "label": "Voir le programme"
+              },
+              {
+                "code": "PLAYABLE",
+                "label": "PLAYABLE"
+              }
+            ],
+            "subtitle": "Blow up",
+            "title": "L'Aquarium au cinéma",
+            "trackingPixel": "https://www.arte.tv/ct/?em=130432-075-A&language=fr&teaserid=130432-075-A_fr&teasertitle=L%27Aquarium%20au%20cin%C3%A9ma",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 0,
+            "audioVersions": [],
+            "availability": {
+              "end": "2029-12-01T23:00:00Z",
+              "label": "Disponible du 02/12/2026 au 01/12/2029",
+              "start": "2026-12-02T14:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-12-02T14:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 1089
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 1302,
+            "durationLabel": "22 min",
+            "geoblocking": {
+              "code": "ALL",
+              "exclusion": [],
+              "inclusion": []
+            },
+            "genre": {
+              "id": 4,
+              "deeplink": "arte://emac/EMI",
+              "label": "Émissions",
+              "genreName": "Émissions",
+              "itemLabel": "Émission",
+              "url": "https://www.arte.tv/fr/videos/emissions/"
+            },
+            "programId": "130432-075-A",
+            "teaserText": "Et si après les poissons et la pêche, nous vous parlions d’aquariums dans Blow up ? ",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/130432-075-A/l-aquarium-au-cinema/",
+            "player": {
+              "id": "130432-075-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/130432-075-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/130432-075-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": {
+              "season": 17,
+              "episode": 75,
+              "absoluteEpisode": 75,
+              "totalEpisodes": null
+            }
+          },
+          {
+            "deeplink": "arte://program/130432-076-A",
+            "id": "130432-076-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": "Juliette Binoche et Denis Lavant dans Les Amants du Pont-Neuf de Leos Carax.",
+              "url": "https://api-cdn.arte.tv/img/v2/image/DjazYjSfRGeJcMgbs9Ctf3/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "Cela fait longtemps que l’on ne vous avait pas parlé de Leos Carax ! La ressortie en salles de ses premiers films ainsi que l’édition collector de Pola X en Blu-Ray a donné envie à Alexandre Vuillaume-Tylski de lui consacrer sa rubrique spéciale « Génériques ».",
+            "stickers": [
+              {
+                "code": "FULL_VIDEO",
+                "label": "Voir le programme"
+              },
+              {
+                "code": "PLAYABLE",
+                "label": "PLAYABLE"
+              }
+            ],
+            "subtitle": "Blow up",
+            "title": "Les génériques de Leos Carax",
+            "trackingPixel": "https://www.arte.tv/ct/?em=130432-076-A&language=fr&teaserid=130432-076-A_fr&teasertitle=Les%20g%C3%A9n%C3%A9riques%20de%20Leos%20Carax",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 0,
+            "audioVersions": [],
+            "availability": {
+              "end": "2029-12-01T23:00:00Z",
+              "label": "Disponible du 02/12/2026 au 01/12/2029",
+              "start": "2026-12-02T14:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-12-02T14:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 1089
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 655,
+            "durationLabel": "11 min",
+            "geoblocking": {
+              "code": "ALL",
+              "exclusion": [],
+              "inclusion": []
+            },
+            "genre": {
+              "id": 4,
+              "deeplink": "arte://emac/EMI",
+              "label": "Émissions",
+              "genreName": "Émissions",
+              "itemLabel": "Émission",
+              "url": "https://www.arte.tv/fr/videos/emissions/"
+            },
+            "programId": "130432-076-A",
+            "teaserText": "Alexandre Vuillaume-Tylski consacre cette semaine sa rubrique spéciale \"Génériques\" à Leos Carax.",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/130432-076-A/les-generiques-de-leos-carax/",
+            "player": {
+              "id": "130432-076-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/130432-076-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/130432-076-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": {
+              "season": 17,
+              "episode": 76,
+              "absoluteEpisode": 76,
+              "totalEpisodes": null
+            }
+          },
+          {
+            "deeplink": "arte://program/130432-064-A",
+            "id": "130432-064-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": ".",
+              "url": "https://api-cdn.arte.tv/img/v2/image/8tWAAknMXgKyuZDQCWESWS/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "La sortie en salles du film de Marine Atlan, \"La Gradiva\" dans lequel un groupe de lycéens part en voyage scolaire à Pompéi nous a donné envie de parler de volcans dans \"Blow up\". Car des volcans au cinéma, il y en a...",
+            "stickers": [
+              {
+                "code": "FULL_VIDEO",
+                "label": "Voir le programme"
+              },
+              {
+                "code": "PLAYABLE",
+                "label": "PLAYABLE"
+              }
+            ],
+            "subtitle": "Blow up",
+            "title": "Les volcans au cinéma",
+            "trackingPixel": "https://www.arte.tv/ct/?em=130432-064-A&language=fr&teaserid=130432-064-A_fr&teasertitle=Les%20volcans%20au%20cin%C3%A9ma",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 0,
+            "audioVersions": [],
+            "availability": {
+              "end": "2029-10-20T22:00:00Z",
+              "label": "Disponible du 21/10/2026 au 20/10/2029",
+              "start": "2026-10-21T13:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-10-21T13:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 1047
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 1519,
+            "durationLabel": "26 min",
+            "geoblocking": {
+              "code": "ALL",
+              "exclusion": [],
+              "inclusion": []
+            },
+            "genre": {
+              "id": 4,
+              "deeplink": "arte://emac/EMI",
+              "label": "Émissions",
+              "genreName": "Émissions",
+              "itemLabel": "Émission",
+              "url": "https://www.arte.tv/fr/videos/emissions/"
+            },
+            "programId": "130432-064-A",
+            "teaserText": "La sortie du film \"La Gradiva\" nous a donné envie de parler de volcans. Car des volcans au cinéma, il y en a...",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/130432-064-A/les-volcans-au-cinema/",
+            "player": {
+              "id": "130432-064-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/130432-064-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/130432-064-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": {
+              "season": 17,
+              "episode": 64,
+              "absoluteEpisode": 64,
+              "totalEpisodes": null
+            }
+          }
+        ],
+        "pagination": {
+          "links": {
+            "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/325f0f18-9e6a-4450-b8a7-c1a94abac4ed/content?authorizedCountry=FR&collectionId=RC-014095&page=1&pageId=collection&type=collection",
+            "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/325f0f18-9e6a-4450-b8a7-c1a94abac4ed/content?authorizedCountry=FR&collectionId=RC-014095&page=10&pageId=collection&type=collection",
+            "next": null
+          },
+          "page": 1,
+          "pages": 1,
+          "totalCount": 200,
+          "maxPages": 10
+        }
+      }
+    },
+    {
+      "id": "0f9b29d9-7435-4954-b8ca-adb51c04860b_RC-014095_RC-016723",
+      "code": "collection_subcollection_RC-014095_RC-016723",
+      "title": "Top 5",
+      "slug": "top-5",
+      "description": "Et si on mettait un peu d’ordre dans notre mémoire cinéphile ?",
+      "displayOptions": {
+        "template": "horizontal-landscape",
+        "theme": null,
+        "showZoneTitle": true,
+        "showItemTitle": true,
+        "icon": null
+      },
+      "link": null,
+      "authenticatedContent": null,
+      "groupedZonesName": null,
+      "content": {
+        "data": [
+          {
+            "deeplink": "arte://program/130432-067-A",
+            "id": "130432-067-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": "1996",
+              "url": "https://api-cdn.arte.tv/img/v2/image/X9kZXYCD8hNJWzXeoBahDE/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "Que s'est-il passé sur la planète cinéma en 1996, il y a trente ans ?",
+            "stickers": [
+              {
+                "code": "FULL_VIDEO",
+                "label": "Voir le programme"
+              },
+              {
+                "code": "PLAYABLE",
+                "label": "PLAYABLE"
+              }
+            ],
+            "subtitle": "Blow up",
+            "title": "L'année 1996 au cinéma",
+            "trackingPixel": "https://www.arte.tv/ct/?em=130432-067-A&language=fr&teaserid=130432-067-A_fr&teasertitle=L%27ann%C3%A9e%201996%20au%20cin%C3%A9ma",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 0,
+            "audioVersions": [],
+            "availability": {
+              "end": "2029-10-29T23:00:00Z",
+              "label": "Disponible du 28/10/2026 au 29/10/2029",
+              "start": "2026-10-28T14:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-10-28T14:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 1056
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 1229,
+            "durationLabel": "21 min",
+            "geoblocking": {
+              "code": "ALL",
+              "exclusion": [],
+              "inclusion": []
+            },
+            "genre": {
+              "id": 4,
+              "deeplink": "arte://emac/EMI",
+              "label": "Émissions",
+              "genreName": "Émissions",
+              "itemLabel": "Émission",
+              "url": "https://www.arte.tv/fr/videos/emissions/"
+            },
+            "programId": "130432-067-A",
+            "teaserText": "Que s'est-il passé sur la planète cinéma en 1996, il y a trente ans ?",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/130432-067-A/l-annee-1996-au-cinema/",
+            "player": {
+              "id": "130432-067-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/130432-067-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/130432-067-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": {
+              "season": 17,
+              "episode": 67,
+              "absoluteEpisode": 67,
+              "totalEpisodes": null
+            }
+          },
+          {
+            "deeplink": "arte://program/130432-064-A",
+            "id": "130432-064-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": ".",
+              "url": "https://api-cdn.arte.tv/img/v2/image/8tWAAknMXgKyuZDQCWESWS/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "La sortie en salles du film de Marine Atlan, \"La Gradiva\" dans lequel un groupe de lycéens part en voyage scolaire à Pompéi nous a donné envie de parler de volcans dans \"Blow up\". Car des volcans au cinéma, il y en a...",
+            "stickers": [
+              {
+                "code": "FULL_VIDEO",
+                "label": "Voir le programme"
+              },
+              {
+                "code": "PLAYABLE",
+                "label": "PLAYABLE"
+              }
+            ],
+            "subtitle": "Blow up",
+            "title": "Les volcans au cinéma",
+            "trackingPixel": "https://www.arte.tv/ct/?em=130432-064-A&language=fr&teaserid=130432-064-A_fr&teasertitle=Les%20volcans%20au%20cin%C3%A9ma",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 0,
+            "audioVersions": [],
+            "availability": {
+              "end": "2029-10-20T22:00:00Z",
+              "label": "Disponible du 21/10/2026 au 20/10/2029",
+              "start": "2026-10-21T13:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-10-21T13:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 1047
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 1519,
+            "durationLabel": "26 min",
+            "geoblocking": {
+              "code": "ALL",
+              "exclusion": [],
+              "inclusion": []
+            },
+            "genre": {
+              "id": 4,
+              "deeplink": "arte://emac/EMI",
+              "label": "Émissions",
+              "genreName": "Émissions",
+              "itemLabel": "Émission",
+              "url": "https://www.arte.tv/fr/videos/emissions/"
+            },
+            "programId": "130432-064-A",
+            "teaserText": "La sortie du film \"La Gradiva\" nous a donné envie de parler de volcans. Car des volcans au cinéma, il y en a...",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/130432-064-A/les-volcans-au-cinema/",
+            "player": {
+              "id": "130432-064-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/130432-064-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/130432-064-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": {
+              "season": 17,
+              "episode": 64,
+              "absoluteEpisode": 64,
+              "totalEpisodes": null
+            }
+          }
+        ],
+        "pagination": {
+          "links": {
+            "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-014095&page=1&pageId=collection&subCollectionId=RC-016723&type=collection",
+            "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-014095&page=7&pageId=collection&subCollectionId=RC-016723&type=collection",
+            "next": null
+          },
+          "page": 1,
+          "pages": 1,
+          "totalCount": 134,
+          "maxPages": 10
+        }
+      }
+    },
+    {
+      "id": "0f9b29d9-7435-4954-b8ca-adb51c04860b_RC-014095_RC-016724",
+      "code": "collection_subcollection_RC-014095_RC-016724",
+      "title": "C'est quoi ?",
+      "slug": "c-est-quoi",
+      "description": "Un acteur ou une actrice mythique en 10 petites madeleines. ",
+      "displayOptions": {
+        "template": "horizontal-landscape",
+        "theme": null,
+        "showZoneTitle": true,
+        "showItemTitle": true,
+        "icon": null
+      },
+      "link": null,
+      "authenticatedContent": null,
+      "groupedZonesName": null,
+      "content": {
+        "data": [
+          {
+            "deeplink": "arte://program/130432-070-A",
+            "id": "130432-070-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": ".",
+              "url": "https://api-cdn.arte.tv/img/v2/image/9HLt9Z3dqzQdwfqHzdhZmA/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "Nous célébrons cette semaine le cinquantenaire de la disparition de Jean Gabin, ce qui nous a donné envie de résumer la prestigieuse carrière de l’acteur français en non pas dix; mais exceptionnellement douze petites madeleines, Gabin oblige...",
+            "stickers": [
+              {
+                "code": "FULL_VIDEO",
+                "label": "Voir le programme"
+              },
+              {
+                "code": "PLAYABLE",
+                "label": "PLAYABLE"
+              }
+            ],
+            "subtitle": "Blow up",
+            "title": "C'était quoi Jean Gabin ?",
+            "trackingPixel": "https://www.arte.tv/ct/?em=130432-070-A&language=fr&teaserid=130432-070-A_fr&teasertitle=C%27%C3%A9tait%20quoi%20Jean%20Gabin%20%3F",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 0,
+            "audioVersions": [],
+            "availability": {
+              "end": "2029-11-11T23:00:00Z",
+              "label": "Disponible du 11/11/2026 au 11/11/2029",
+              "start": "2026-11-11T14:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-11-11T14:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 1069
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 1652,
+            "durationLabel": "28 min",
+            "geoblocking": {
+              "code": "ALL",
+              "exclusion": [],
+              "inclusion": []
+            },
+            "genre": {
+              "id": 4,
+              "deeplink": "arte://emac/EMI",
+              "label": "Émissions",
+              "genreName": "Émissions",
+              "itemLabel": "Émission",
+              "url": "https://www.arte.tv/fr/videos/emissions/"
+            },
+            "programId": "130432-070-A",
+            "teaserText": "Célébrons cette semaine le cinquantenaire de la disparition de Jean Gabin - et ce en douze petites madeleines...",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/130432-070-A/c-etait-quoi-jean-gabin/",
+            "player": {
+              "id": "130432-070-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/130432-070-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/130432-070-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": {
+              "season": 17,
+              "episode": 70,
+              "absoluteEpisode": 70,
+              "totalEpisodes": null
+            }
+          }
+        ],
+        "pagination": {
+          "links": {
+            "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-014095&page=1&pageId=collection&subCollectionId=RC-016724&type=collection",
+            "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/0f9b29d9-7435-4954-b8ca-adb51c04860b/content?authorizedCountry=FR&collectionId=RC-014095&page=3&pageId=collection&subCollectionId=RC-016724&type=collection",
+            "next": null
+          },
+          "page": 1,
+          "pages": 1,
+          "totalCount": 49,
+          "maxPages": 10
+        }
+      }
+    },
+    {
+      "id": "29b3f619-49f9-4aef-ad3e-b4820c2cc6c0_RC-014095",
+      "code": "collection_upcoming_RC-014095",
+      "title": "Prochainement",
+      "slug": null,
+      "description": null,
+      "displayOptions": {
+        "template": "horizontal-landscapeBig",
+        "theme": null,
+        "showZoneTitle": true,
+        "showItemTitle": true,
+        "icon": null
+      },
+      "link": null,
+      "authenticatedContent": null,
+      "groupedZonesName": null,
+      "content": {
+        "data": [
+          {
+            "deeplink": "arte://program/130432-073-A",
+            "id": "130432-073-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": "Glorifying the American girl.",
+              "url": "https://api-cdn.arte.tv/img/v2/image/9jDHdKoaj2p8EjpogGLks8/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "Trufo s’est plongé dans le passé en exhumant une comédie musicale tournée il y a presque cent ans, et inspirée des fameuses Ziegfeld Folies : Glorifying the American Girl.",
+            "stickers": [],
+            "subtitle": "Blow up",
+            "title": "Vous connaissez \"Glorifying the American Girl\" ?",
+            "trackingPixel": "https://www.arte.tv/ct/?em=130432-073-A&language=fr&teaserid=130432-073-A_fr&teasertitle=Vous%20connaissez%20%22Glorifying%20the%20American%20Girl%22%20%3F",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 0,
+            "audioVersions": [],
+            "availability": {
+              "end": "2029-12-08T23:00:00Z",
+              "label": "Disponible du 09/12/2026 au 08/12/2029",
+              "start": "2026-12-09T14:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-12-09T14:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 1096
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 663,
+            "durationLabel": "12 min",
+            "geoblocking": {
+              "code": "ALL",
+              "exclusion": [],
+              "inclusion": []
+            },
+            "genre": {
+              "id": 4,
+              "deeplink": "arte://emac/EMI",
+              "label": "Émissions",
+              "genreName": "Émissions",
+              "itemLabel": "Émission",
+              "url": "https://www.arte.tv/fr/videos/emissions/"
+            },
+            "programId": "130432-073-A",
+            "teaserText": "Trufo se plonge dans le passé en exhumant une comédie musicale tournée il y a presque cent ans...",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/130432-073-A/vous-connaissez-glorifying-the-american-girl/",
+            "player": {
+              "id": "130432-073-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/130432-073-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/130432-073-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": null
+          },
+          {
+            "deeplink": "arte://program/130432-078-A",
+            "id": "130432-078-A_fr",
+            "kind": {
+              "code": "SHOW",
+              "isCollection": false,
+              "label": "Programme"
+            },
+            "mainImage": {
+              "caption": "Nina Simone",
+              "url": "https://api-cdn.arte.tv/img/v2/image/7saDRfVy2rgXwsUbtbeL9k/__SIZE__"
+            },
+            "graphicalTitle": null,
+            "shortDescription": "Et si nous reparlions de Nina Simone dans Blow up ? En effet, notre précédent sujet commençant à dater, nous avons eu envie de faire un nouveau point, plus complet, sur les rapports fructueux que la chanteuse américaine a toujours entretenu avec le septième Art. ",
+            "stickers": [],
+            "subtitle": "Blow up",
+            "title": "Nina Simone au cinéma",
+            "trackingPixel": "https://www.arte.tv/ct/?em=130432-078-A&language=fr&teaserid=130432-078-A_fr&teasertitle=Nina%20Simone%20au%20cin%C3%A9ma",
+            "type": "teaser",
+            "abVersion": "A",
+            "ageRating": 0,
+            "audioVersions": [],
+            "availability": {
+              "end": "2029-12-08T23:00:00Z",
+              "label": "Disponible du 09/12/2026 au 08/12/2029",
+              "start": "2026-12-09T14:00:00Z",
+              "type": "VOD",
+              "upcomingDate": "2026-12-09T14:00:00Z",
+              "hasVideoStreams": true,
+              "remainingDays": 1096
+            },
+            "callToAction": "Regarder",
+            "clip": null,
+            "duration": 1383,
+            "durationLabel": "24 min",
+            "geoblocking": {
+              "code": "ALL",
+              "exclusion": [],
+              "inclusion": []
+            },
+            "genre": {
+              "id": 4,
+              "deeplink": "arte://emac/EMI",
+              "label": "Émissions",
+              "genreName": "Émissions",
+              "itemLabel": "Émission",
+              "url": "https://www.arte.tv/fr/videos/emissions/"
+            },
+            "programId": "130432-078-A",
+            "teaserText": "Et si nous reparlions de Nina Simone dans Blow up ? Nous avons eu envie de faire un nouveau point sur les rapports fructueux que la chanteuse a entretenu avec le septième Art. ",
+            "trailer": null,
+            "url": "https://www.arte.tv/fr/videos/130432-078-A/nina-simone-au-cinema/",
+            "player": {
+              "id": "130432-078-A",
+              "config": "https://api.arte.tv/api/player/v2/config/fr/130432-078-A",
+              "playlist": "https://api.arte.tv/api/player/v2/playlist/fr/130432-078-A",
+              "orangeVideoId": null,
+              "freeVideoId": null
+            },
+            "livestreamRights": true,
+            "offlineAvailability": true,
+            "episodeInfo": null
+          }
+        ],
+        "pagination": {
+          "links": {
+            "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/29b3f619-49f9-4aef-ad3e-b4820c2cc6c0/content?authorizedCountry=FR&collectionId=RC-014095&page=1&pageId=collection&type=collection",
+            "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/29b3f619-49f9-4aef-ad3e-b4820c2cc6c0/content?authorizedCountry=FR&collectionId=RC-014095&page=1&pageId=collection&type=collection",
+            "next": null
+          },
+          "page": 1,
+          "pages": 1,
+          "totalCount": 2,
+          "maxPages": 2
+        }
+      }
+    }
+  ]
+}

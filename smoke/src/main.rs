@@ -1,11 +1,12 @@
 //! Live check: `cargo run -p antenne-smoke -- [CHANNEL...]` resolves each channel against the real services, as the
 //! app would, then fetches its master (through `filter` when the playback asks for it), one variant and one audio
 //! rendition. With the clients the Nightglass host uses: reqwest, or wreq with a browser's handshake when asked.
-//! `replay:<programme>` plays the newest broadcast of a France TV programme instead of a channel.
+//! `replay:<series>` plays the first video of a replay series instead of a channel: a France TV programme
+//! (`replay:france-2_journal-20h00`) or an arte.tv one (`replay:arte:RC-014085`).
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
 //! `catchup:<channel>` plays the half hour that started two hours ago on a France TV live instead.
-//! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, one replay,
-//! one catch-up and the guide.
+//! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, one replay
+//! per platform, one catch-up and the guide.
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -230,6 +231,7 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
         }
     }
     picks.push(("francetv-replay", Some("replay:france-2_journal-20h00")));
+    picks.push(("arte-replay", Some("replay:arte:RC-014085")));
     picks.push(("guide", Some("guide")));
     picks.push(("catchup", Some("catchup:france-2")));
     picks
@@ -348,6 +350,7 @@ mod tests {
         assert!(picks.contains(&("tf1plus", Some("lci"))));
         assert!(picks.contains(&("m6plus", None)));
         assert!(picks.contains(&("francetv-replay", Some("replay:france-2_journal-20h00"))));
+        assert!(picks.contains(&("arte-replay", Some("replay:arte:RC-014085"))));
         assert!(picks.contains(&("guide", Some("guide"))));
         assert!(picks.contains(&("catchup", Some("catchup:france-2"))));
     }

@@ -50,10 +50,17 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
       code for the five that need an account, LCI without one, the broadcast feed over Broadpeak's ad-insertion one,
       and Novo19 from TF1+ rather than its Widevine live at Red Bee.
 
-## Later
+## M4 - Replays
 
+- [x] France TV replays as series, episodes and movies: curated programmes plus the channel pages' listing, kept 6
+      hours; each broadcast resolved through k7 and hdfauth at play time.
+- [x] arte.tv replays: its app pages' series, magazines and programmes, kept 6 hours; seasons numbered in their
+      order; each video's clear HLS master from the player config.
 - [x] Catch-up (`catchup-url`) on the ten France TV lives that keep 4 hours, cut to the guide's programme by the
       relay's filter.
+
+## Later
+
 - [ ] Line up audio and video at the live edge on Dailymotion by `PROGRAM-DATE-TIME` in `filter`, if players start
       silent for a few seconds.
 
