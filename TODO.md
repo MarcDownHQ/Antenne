@@ -17,6 +17,10 @@ Small, concrete work: fixes, chores, decisions to make before a roadmap item sta
       catalog with them.
 - [ ] **CNews in a standalone player.** Through the Nightglass relay, mpv stops on corrupt packets ("Errors when
       loading file"); 0.1.0 does the same. Find whether the relay or the Dailymotion stream is at fault.
+- [ ] **Play an RMC BFM Play replay signed in.** Without an account the player page gives no `video`, so a replay's
+      format was never seen: Antenne assumes Widevine HLS with a play token, as the lives. Play one with the owner's
+      sign-in and record its shape in `brain/architecture/services.md`. The canary counts the sign-in prompt as a
+      pass for `rmc-replay`, so it cannot catch a playback regression until it has an account.
 - [ ] **Check the Nightglass 0.6.0 fixes live.** Each was found against a PR build, reported, and fixed on
       Nightglass master before 0.6.0; none has been played again on a 0.6.0 build.
       1. M6+: Widevine 4.10 answers `kNoKey` to video samples of two or more subsample entries, so desktop plays
