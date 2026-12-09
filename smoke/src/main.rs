@@ -4,10 +4,10 @@
 //! `replay:<series>` plays the first video of a replay series instead of a channel: a France TV programme
 //! (`replay:france-2_journal-20h00`), an arte.tv one (`replay:arte:RC-014085`), an RMC BFM Play one
 //! (`replay:rmc:default:fip-edito-les-grandes-gueules`), an M6+ one (`replay:m6:1252`), a Novo19 one
-//! (`replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb`) or one of a channel's replays on Dailymotion
-//! (`replay:dm:cnews:la_matinale`, `replay:dm:t18:chez-calvi-33869`). A replay that needs an account stops at the
-//! sign-in prompt and reports its videos, which counts as a pass: the listing and the prompt are what can be checked
-//! without one.
+//! (`replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb`), a TV5Monde Plus one (`replay:tv5:107519472_74079A`)
+//! or one of a channel's replays on Dailymotion (`replay:dm:cnews:la_matinale`, `replay:dm:t18:chez-calvi-33869`). A
+//! replay that needs an account stops at the sign-in prompt and reports its videos, which counts as a pass: the listing
+//! and the prompt are what can be checked without one.
 //! `replays` loads the catalog and reports the replay listing: its programmes, videos and groups, and what it keeps.
 //! `m6-listing` lists the M6+ channel pages, as the catalog does, and fails when they give no programme.
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
@@ -251,6 +251,7 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     picks.push(("dailymotion-replay", Some("replay:dm:cnews:la_matinale")));
     picks.push(("t18-replay", Some("replay:dm:t18:chez-calvi-33869")));
     picks.push(("dailymotion-listing", Some("dm-listing")));
+    picks.push(("tv5monde-replay", Some("replay:tv5:107519472_74079A")));
     picks.push(("guide", Some("guide")));
     picks.push(("catchup", Some("catchup:france-2")));
     picks
@@ -435,6 +436,7 @@ mod tests {
         assert!(picks.contains(&("dailymotion-replay", Some("replay:dm:cnews:la_matinale"))));
         assert!(picks.contains(&("t18-replay", Some("replay:dm:t18:chez-calvi-33869"))));
         assert!(picks.contains(&("dailymotion-listing", Some("dm-listing"))));
+        assert!(picks.contains(&("tv5monde-replay", Some("replay:tv5:107519472_74079A"))));
         assert!(picks.contains(&("guide", Some("guide"))));
         assert!(picks.contains(&("catchup", Some("catchup:france-2"))));
     }
