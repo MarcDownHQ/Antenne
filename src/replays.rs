@@ -123,7 +123,7 @@ pub fn episodes(http: &impl Http, path: &str) -> Result<Vec<Episode>, Error> {
         .flatten()
         .filter(|c| c["type"] == "playlist_video")
         .flat_map(|c| c["items"].as_array().into_iter().flatten())
-        .filter(|i| i["type"] == "integrale");
+        .filter(|i| i["type"] == "integrale" || i["type"] == "unitaire");
     for item in videos {
         let (Some(si_id), Some(title)) = (item["si_id"].as_str(), item["title"].as_str().or_else(|| item["episode_title"].as_str())) else {
             continue;
@@ -291,13 +291,25 @@ mod tests {
     fn broadcasts_listed_twice_or_without_an_id_are_kept_once_or_left_out() {
         let item = |si_id: Value| json!({"type": "integrale", "si_id": si_id, "episode_title": "Édition"});
         let page = json!({"label": "JT", "collections": [
-            {"type": "playlist_video", "items": [item(json!("a1")), item(json!("a1")), item(Value::Null)]},
+            {"type": "playlist_video", "items": [item(json!("a1")), item(json!("a1")), item(Value::Null), {"type": "extrait", "si_id": "c3", "title": "Extrait"}]},
             {"type": "playlist_to_discover", "items": [item(json!("b2"))]},
         ]});
         let http = FakeHttp::new().on(&program("jt"), 200, &page.to_string());
         let episodes = episodes(&http, "jt").unwrap();
         assert_eq!(episodes.iter().map(|e| e.title.as_str()).collect::<Vec<_>>(), ["Édition"]);
         assert_eq!(episodes[0].thumbnail, None);
+    }
+
+    #[test]
+    fn episodes_typed_as_standalone_videos_are_listed_too() {
+        let video =
+            |kind: &str, si_id: &str, number: i64| json!({"type": kind, "si_id": si_id, "title": si_id, "season": 1, "episode": number});
+        let page = json!({"label": "Donjons et chatons", "collections": [
+            {"type": "playlist_video", "items": [video("integrale", "e1", 1), video("unitaire", "e2", 2)]},
+        ]});
+        let http = FakeHttp::new().on(&program("kids"), 200, &page.to_string());
+        let episodes = episodes(&http, "kids").unwrap();
+        assert_eq!(episodes.iter().map(|e| (e.id.as_str(), e.number)).collect::<Vec<_>>(), [("e1", Some(1)), ("e2", Some(2))]);
     }
 
     #[test]
