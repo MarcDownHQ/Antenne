@@ -16,7 +16,9 @@ id, when it has a title and a channel icon:
   `6play` M6+ (the M6+ originals). A channel page also promotes the others' programmes; they land in their own group.
   The ranking tiles ("Top 2 - M6+") have neither a title nor an icon and are left out;
 - a tile whose `extraDetails` has a `Film...` or `Téléfilm` part is a movie, anything else a series (documentaries
-  and magazines included);
+  and magazines included). A film that comes as several free videos ("Triple je" as `Partie 1` and `Partie 2`,
+  observed 2026-12-09) is a series instead, so each part can be played: one call per film, asking for two videos;
+- a tile whose id is not digits is left out;
 - the poster is the tile's image at `images-fio.6play.fr/v2/images/<id>/raw` (the sized variants need a hash).
 
 On 2026-12-09 that was 12 requests, 2.6 s, 341 programmes (254 series, 87 movies: M6 108 + 43, Gulli 88 + 15,
@@ -40,9 +42,9 @@ otherwise M6+'s order stands, newest first (a magazine like Patron incognito). T
 `m6replay::resolve`:
 
 1. A movie (`m6:<program id>`) plays its first free full video.
-2. The session, as for the lives: without a pairing, the same `action-required` prompt with the M6+ code.
-3. The video with its clips (`videos/clip_<n>?with=clips`): a paid one is an error. Antenne takes the
-   `usp_dashcenc_h264` asset marked `hd` (up to 1080p), else any of that type. Its `full_physical_path` is a signed
+2. The video with its clips (`videos/clip_<n>?with=clips`): a paid one is an error, before any pairing is asked.
+3. The session, as for the lives: without a pairing, the same `action-required` prompt with the M6+ code. Antenne takes
+   the `usp_dashcenc_h264` asset marked `hd` (up to 1080p), else any of that type. Its `full_physical_path` is a signed
    CDN address valid about 10 hours, no header needed.
 4. The license token: DRMtoday's upfront token for `videos/clip_<n>` instead of the live's `live/dashcenc_<code>`.
 5. The playback: the manifest, `drm` with Widevine, DASH, no certificate, no `pssh`, and a context of
