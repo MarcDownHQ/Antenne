@@ -4,7 +4,7 @@
 
 French live TV for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
-Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 109 French live channels. The national
+Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 107 French live channels. The national
 public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and
 Novo19 from TF1+, CNews, L'Équipe, T18 and the radios with a
 video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W9, Gulli and 6ter from M6+, RMC Story, RMC

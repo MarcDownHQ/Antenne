@@ -106,7 +106,7 @@ browser's, which costs nothing and needs no relay.
 
 ## Fixed addresses where the survey found static ones
 
-KTO, Gong, viàMaTélé, BIP TV, Tébéo, TéléPaese, Figaro TV and Antenne Réunion serve unsigned, unchanging masters,
+KTO, Gong, viàMaTélé, BIP TV, Tébéo, Figaro TV and Antenne Réunion serve unsigned, unchanging masters,
 found by reading each page. Scraping the pages at play time would trade a rare address change for page layouts
 that change more often. Rediscovering them is on the roadmap.
 
