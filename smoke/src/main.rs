@@ -189,7 +189,7 @@ fn dash(text: &str) -> Result<String, String> {
         return Err("the manifest is not DASH".into());
     }
     let count = |needle: &str| text.matches(needle).count();
-    let widevine = text.contains("edef8ba9-79d6-4ace-a3c8-27dcd51d21ed");
+    let widevine = text.to_ascii_lowercase().contains("edef8ba9-79d6-4ace-a3c8-27dcd51d21ed");
     let report =
         format!("DASH, {} adaptation sets, {} representations, Widevine: {widevine}", count("<AdaptationSet"), count("<Representation"));
     if count("<Representation") == 0 { Err(format!("no representations: {report}")) } else { Ok(report) }
