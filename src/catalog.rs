@@ -598,6 +598,10 @@ mod tests {
         assert_eq!(cnews.stream, "https://antenne.invalid/cnews");
         let protected: Vec<_> = catalog.channels.iter().filter(|c| c.protected).map(|c| c.id.as_str()).collect();
         assert_eq!(protected, ["m6", "w9", "gulli", "cstar", "6ter", "rmc-story", "rmc-decouverte", "rmc-life"]);
+        let numbers: Vec<_> = catalog.channels.iter().map_while(|c| c.number).collect();
+        assert_eq!(numbers, (1..=25).collect::<Vec<_>>());
+        let after: Vec<_> = catalog.channels.iter().skip(25).take(2).map(|c| c.id.as_str()).collect();
+        assert_eq!(after, ["public-senat", "bfm-business"]);
         let groups: HashSet<_> = catalog.channels.iter().filter_map(|c| c.group.clone()).collect();
         let expected = ["National", "News", "Sport", "Thematic", "International", "Radio", "Regional", "Overseas", "Local"];
         assert_eq!(groups, expected.iter().map(ToString::to_string).collect());
