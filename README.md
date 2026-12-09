@@ -11,8 +11,8 @@ video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W
 Découverte and RMC Life from RMC BFM Play, CStar from canalplus.com, plus Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since most are signed
 and short-lived.
 
-**Status: 0.1.0, not released yet.** A live check over the 95 clear channels on 2026-11-20 played every one end to
-end, T18 on a second try. A Dailymotion master is refused about once in twenty fetches; the Nightglass relay asks it
+**Status: 0.1.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
+whose Dailymotion live was off air. A Dailymotion master is refused about once in twenty fetches; the Nightglass relay asks it
 again since [PR #44](https://github.com/MarcDownHQ/nightglass/pull/44) (see [TODO.md](TODO.md)). Antenne speaks the
 plugin contract 0.5.0, so it needs Nightglass 0.6.0 or later; an older Nightglass does not load it. The M6+ channels
 played at 1080p on 2026-11-26 once two Nightglass decryption bugs were worked around outside Antenne, both fixed
