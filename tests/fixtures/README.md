@@ -37,3 +37,9 @@ an anonymous TV box token, and trimmed to the fields Antenne reads: the first pa
 few tiles a row, the video and ranking rows included) and its last page, a few videos of Lost (out of order, as the
 middleware lists them) and of Patron incognito, and Lost's first episode with its DASH, Smooth and subtitle assets,
 the CDN tokens in the addresses replaced by `t`.
+
+The Novo19 answers (`novo19-*.json`) were captured anonymously on 2026-12-09: the catalogue and sport pages of
+`novo19-bff.ouest-france.fr` and a few of their rails' "see more" tiles (Brut's selection, films, podcasts, a sport
+rail of episodes), Enquête Chrono's details page and its two non-empty seasons cut to two episodes each, then Red Bee
+Media's anonymous session and two entitlements (a Widevine episode, a clear documentary). The session token and the
+play tokens (`ls_session`) are replaced.

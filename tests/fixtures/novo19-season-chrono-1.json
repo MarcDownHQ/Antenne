@@ -1,0 +1,38 @@
+{
+ "tiles": [
+  {
+   "id": "OF-00002080-02-0008_565BFFb",
+   "type": "EPISODE",
+   "title": "Affaire Laetitia Delécluse : Emprise mortelle",
+   "subtitle": "S2E8",
+   "description": "Dans toutes les enquêtes criminelles, les premières heures sont déterminantes. Tous les enquêteurs le savent : si une affaire n’est pas résolue en quelques jours, elle demandera des mois voire des années d’investigations... au risque de ne jamais être élucidée.",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/OF-00002080-02-0008_565BFFb/posters/7aa9e6d360e6b899dd366754795fb225/7aa9e6d360e6b899dd366754795fb225.jpg?w=1920&h=1080&crop=smart"
+   },
+   "duration": 2772,
+   "href": "/player/enquete-chrono-affaire-laetitia-delecluse-emprise-mortelle",
+   "source": {
+    "provider": "redbee",
+    "type": "EPISODE",
+    "id": "OF-00002080-02-0008_565BFFb"
+   }
+  },
+  {
+   "id": "OF-00002080-02-0007_565BFFb",
+   "type": "EPISODE",
+   "title": "Affaire Yoni Palmier : La traque du tueur de l'Essonne",
+   "subtitle": "S2E7",
+   "description": "Dans toutes les enquêtes criminelles, les premières heures sont déterminantes. Tous les enquêteurs le savent : si une affaire n’est pas résolue en quelques jours, elle demandera des mois voire des années d’investigations... au risque de ne jamais être élucidée.",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/OF-00002080-02-0007_565BFFb/posters/e9507e902310169340e4f358ff7de4a7/e9507e902310169340e4f358ff7de4a7.jpg?w=1920&h=1080&crop=smart"
+   },
+   "duration": 2709,
+   "href": "/player/enquete-chrono-affaire-yoni-palmier-la-traque-du-tueur-de-l-essonne",
+   "source": {
+    "provider": "redbee",
+    "type": "EPISODE",
+    "id": "OF-00002080-02-0007_565BFFb"
+   }
+  }
+ ]
+}

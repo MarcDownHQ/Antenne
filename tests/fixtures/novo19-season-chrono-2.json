@@ -1,0 +1,38 @@
+{
+ "tiles": [
+  {
+   "id": "OF-00000728-01-0002_565BFFb",
+   "type": "EPISODE",
+   "title": "L'affaire Roussel : Double meurtre dans la grange",
+   "subtitle": "S1E2",
+   "description": "Le 18 mai 2001, des policiers et des pompiers arrivent dans une propriété de Saint-Jacques-sur-Darnétal, une petite commune située en Normandie. Ils ont été alertés par un riverain qu’une grange était en train de brûler. Lorsqu’ils arrivent sur place, ils découvrent le cadavre d’un cheval et au fond du bâtiment un corps humain carbonisé allongé sur le dos. Qui est cette victime ? Et comment a-t-elle trouvé la mort ?",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/OF-00000728-01-0002_565BFFb/posters/1d5d77b8a02500c3123fe05d7f12cda3/1d5d77b8a02500c3123fe05d7f12cda3.jpg?w=1920&h=1080&crop=smart"
+   },
+   "duration": 3117,
+   "href": "/player/enquete-chrono-l-affaire-roussel-double-meurtre-dans-la-grange",
+   "source": {
+    "provider": "redbee",
+    "type": "EPISODE",
+    "id": "OF-00000728-01-0002_565BFFb"
+   }
+  },
+  {
+   "id": "OF-00000728-01-0001_565BFFb",
+   "type": "EPISODE",
+   "title": "L'affaire Touche : Un meurtrier sous mon toit",
+   "subtitle": "S1E1",
+   "description": "Le 25 mai 2007, à Roost-Warendin (Nord), les parents d’Odile Touche s’inquiètent de ne pas avoir de ses nouvelles : elle n’est pas venue récupérer sa fille de 6 ans comme tous les jours. Chez elle, ils découvrent le corps d’Odile portant des traces de coups et de strangulation. L’enquête s’oriente d’abord vers un cambriolage qui a mal tourné. Mais les policiers se tournent ensuite vers le mari d’Odile, Olivier, dont elle s’était séparée. Mais cet homme sans histoire peut-il être l’assassin ?",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/OF-00000728-01-0001_565BFFb/posters/3d6f6c5413db76740c7b8d290c1a1070/3d6f6c5413db76740c7b8d290c1a1070.jpg?w=1920&h=1080&crop=smart"
+   },
+   "duration": 3049,
+   "href": "/player/enquete-chrono-l-affaire-touche-un-meurtrier-sous-mon-toit",
+   "source": {
+    "provider": "redbee",
+    "type": "EPISODE",
+    "id": "OF-00000728-01-0001_565BFFb"
+   }
+  }
+ ]
+}

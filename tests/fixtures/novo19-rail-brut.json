@@ -1,0 +1,84 @@
+{
+ "tiles": [
+  {
+   "id": "Brut-selection_565BFFb",
+   "type": "COLLECTION",
+   "title": "Collection",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/Brut-selection_565BFFb/posters/1a8ac175b5f731bc18774ebeb0af6294/1a8ac175b5f731bc18774ebeb0af6294.jpg?w=600&h=800&crop=smart"
+   },
+   "href": "/la-selection-brut",
+   "source": {
+    "provider": "redbee",
+    "type": "COLLECTION",
+    "id": "Brut-selection_565BFFb"
+   }
+  },
+  {
+   "id": "florent-layden_565BFFb",
+   "type": "SERIE",
+   "title": "Florent Ladeyn, chef local",
+   "subtitle": "Culture",
+   "description": "\"Travailler en 100 % local, c’est pour moi pousser à l’extrême une conviction et l’appliquer. Il ne faut pas attendre que ça bouge d’au-dessus, c’est nous qui allons faire bouger les choses.\" \nFlorent Ladeyn.",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/florent-layden_565BFFb/posters/db51da4d3217c516e4295a7e76243433/db51da4d3217c516e4295a7e76243433.jpg?w=536&h=670&crop=smart"
+   },
+   "href": "/details/brut-florent-ladeyn-chef-local",
+   "source": {
+    "provider": "redbee",
+    "type": "TV_SHOW",
+    "id": "florent-layden_565BFFb"
+   }
+  },
+  {
+   "id": "les-docs-d-alsene_565BFFb",
+   "type": "SERIE",
+   "title": "Les docs d’Alsène",
+   "subtitle": "Société",
+   "description": "Deux fois par mois, Alsène Gomis explore, à travers des reportages de 10 à 20 minutes, les phénomènes et tendances qui naissent sur les réseaux sociaux pour en montrer l’impact bien réel dans la société. Une plongée à la frontière entre le virtuel et le quotidien, qui révèle comment le digital influence nos comportements et nos cultures.",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/les-docs-d-alsene_565BFFb/posters/a7e06015aa38a15ef2aa789830d7448a/a7e06015aa38a15ef2aa789830d7448a.jpg?w=536&h=670&crop=smart"
+   },
+   "href": "/details/brut-les-docs-d-alsene",
+   "source": {
+    "provider": "redbee",
+    "type": "TV_SHOW",
+    "id": "les-docs-d-alsene_565BFFb"
+   }
+  },
+  {
+   "id": "Coupable-d-aimer_565BFFb",
+   "type": "VOD",
+   "title": "Coupable d'aimer : calvaire des gays en Tunisie",
+   "subtitle": "Société",
+   "description": "\"Je rencontre Amir et Ramzi dans un café d'une petite ville tunisienne. Ils ne veulent surtout pas s'afficher ici. Nous devons trouver un endroit discret pour discuter. Comme beaucoup d'autres couples gays en Tunisie, Amir et Ramzi vivent un cauchemar depuis la Révolution tunisienne. Avec eux, je vais découvrir le quotidien des couples homosexuels tunisiens, jusque dans les soirées discrètes organisées dans des hôtels du pays.\"\nCamille Courcy, grand reporter pour Brut",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/Coupable-d-aimer_565BFFb/posters/1d8103b2ca0c4810522d1b5121713d8b/1d8103b2ca0c4810522d1b5121713d8b.jpg?w=536&h=670&crop=smart"
+   },
+   "duration": 635,
+   "href": "/details/brut-coupable-d-aimer-le-calvaire-des-gays-en-tunisie",
+   "source": {
+    "provider": "redbee",
+    "type": "MOVIE",
+    "id": "Coupable-d-aimer_565BFFb"
+   }
+  },
+  {
+   "id": "brut-la-vie-d-hadyl_565BFFb",
+   "type": "VOD",
+   "title": "La vie d'Hadyl",
+   "subtitle": "Société",
+   "description": "\"A 19 ans, après un cambriolage qui tourne mal, Hadyl entre en prison. Il en ressort à 27 avec un rêve : devenir comédien. Il joue au foot, livre des kebabs, gère une galère, court les castings, discute avec ses potes, va chez le coiffeur et arrive en retard au théâtre. C'est la vie d'un jeune de quartier qui cherche à rattraper le temps perdu. C'est la vie d'Hadyl.\"\nUn doc de Victoire Mabille",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/brut-la-vie-d-hadyl_565BFFb/posters/62f616cc14bbb36bceca6facb6fdd648/62f616cc14bbb36bceca6facb6fdd648.jpg?w=536&h=670&crop=smart"
+   },
+   "duration": 2582,
+   "href": "/details/brut-la-vie-d-hadyl",
+   "source": {
+    "provider": "redbee",
+    "type": "MOVIE",
+    "id": "brut-la-vie-d-hadyl_565BFFb"
+   }
+  }
+ ]
+}

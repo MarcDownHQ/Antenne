@@ -1,0 +1,52 @@
+{
+ "assetId": "OF-00001954-05-0014_565BFFb",
+ "durationInMilliseconds": 2486400,
+ "productId": "anonymous_product_565BFFb",
+ "streamInfo": {
+  "static": true,
+  "live": false,
+  "event": false,
+  "persistent": false,
+  "ssai": false
+ },
+ "formats": [
+  {
+   "drm": {
+    "com.microsoft.playready": {
+     "licenseServerUrl": "https://exposure.api.redbee.live/v2/license/customer/OuestFrance/businessunit/novoplus/playready?contentId=OF-00001954-05-0014_565BFFb&ls_session=play-token"
+    },
+    "com.widevine.alpha": {
+     "certificateUrl": "",
+     "licenseServerUrl": "https://exposure.api.redbee.live/v2/license/customer/OuestFrance/businessunit/novoplus/widevine?contentId=OF-00001954-05-0014_565BFFb&ls_session=play-token"
+    }
+   },
+   "format": "DASH",
+   "mediaLocator": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/ouestfrance/novoplus/assets/OF-00001954-05-0014_565BFFb/materials/rQichBKXzb_565BFFb/vod-idx.ism/.mpd"
+  },
+  {
+   "drm": {
+    "com.apple.fps": {
+     "certificateUrl": "https://exposure.api.redbee.live/v2/license/fairplay/certificate?hash=0d5636b8fdefec7957901d989a3440a6",
+     "licenseServerUrl": "https://exposure.api.redbee.live/v2/license/customer/OuestFrance/businessunit/novoplus/fairplay?contentId=OF-00001954-05-0014_565BFFb&keyId=8609d173-e937-4d06-b4e7-3d18eb785b35&ls_session=play-token"
+    },
+    "com.microsoft.playready": {
+     "licenseServerUrl": "https://exposure.api.redbee.live/v2/license/customer/OuestFrance/businessunit/novoplus/playready?contentId=OF-00001954-05-0014_565BFFb&ls_session=play-token"
+    },
+    "com.widevine.alpha": {
+     "licenseServerUrl": "https://exposure.api.redbee.live/v2/license/customer/OuestFrance/businessunit/novoplus/widevine?contentId=OF-00001954-05-0014_565BFFb&ls_session=play-token"
+    }
+   },
+   "format": "HLS",
+   "mediaLocator": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/ouestfrance/novoplus/assets/OF-00001954-05-0014_565BFFb/materials/rQichBKXzb_565BFFb/vod-idx.ism/.m3u8"
+  },
+  {
+   "drm": {
+    "com.microsoft.playready": {
+     "licenseServerUrl": "https://exposure.api.redbee.live/v2/license/customer/OuestFrance/businessunit/novoplus/playready?contentId=OF-00001954-05-0014_565BFFb&ls_session=play-token"
+    }
+   },
+   "format": "SMOOTHSTREAMING",
+   "mediaLocator": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/ouestfrance/novoplus/assets/OF-00001954-05-0014_565BFFb/materials/rQichBKXzb_565BFFb/vod-idx.ism/Manifest"
+  }
+ ]
+}

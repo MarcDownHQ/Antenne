@@ -1,0 +1,55 @@
+{
+ "tiles": [
+  {
+   "id": "OF-00000068-00-0000_565BFFb",
+   "type": "VOD",
+   "title": "Pourquoi je vis",
+   "subtitle": "Drame",
+   "description": "Décembre 2004, Paris, Grégory Lemarchal remporte la Star Academy en direct devant plus de dix millions de personnes qui communient avec lui. Printemps 1985, Pierre et Laurence Lemarchal découvrent que leur enfant est atteint d’une maladie incurable, la mucoviscidose... Entre les deux, l’histoire d’un gamin pas comme les autres, l’histoire d’une voix, d’une présence, d’un supplément d’âme, d’un combat de chaque instant.",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/OF-00000068-00-0000_565BFFb/posters/e2e4991b12c33ab52ef3fc2304b5bb83/e2e4991b12c33ab52ef3fc2304b5bb83.jpg?w=640&h=800&crop=smart"
+   },
+   "duration": 5632,
+   "href": "/details/pourquoi-je-vis",
+   "source": {
+    "provider": "redbee",
+    "type": "MOVIE",
+    "id": "OF-00000068-00-0000_565BFFb"
+   }
+  },
+  {
+   "id": "OF-00002806-00-0000_565BFFb",
+   "type": "VOD",
+   "title": "L'esprit s'amuse",
+   "subtitle": "Comédie",
+   "description": "Un écrivain à succès confronté au syndrome de la page blanche invite, avec sa femme, une voyante afin qu'elle l'aide à remédier à son blocage. A la suite d'une séance de spiritisme, la médium entre en contact avec Elvira, la première épouse de l'écrivain ce qui attise la jalousie de Ruth, la seconde femme.",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/OF-00002806-00-0000_565BFFb/posters/0c96f7e59601044001234cbf104eee4c/0c96f7e59601044001234cbf104eee4c.jpg?w=640&h=800&crop=smart"
+   },
+   "duration": 5617,
+   "href": "/details/l-esprit-s-amuse",
+   "source": {
+    "provider": "redbee",
+    "type": "MOVIE",
+    "id": "OF-00002806-00-0000_565BFFb"
+   }
+  },
+  {
+   "id": "Coupable-d-aimer_565BFFb",
+   "type": "VOD",
+   "title": "Coupable d'aimer : calvaire des gays en Tunisie",
+   "subtitle": "Société",
+   "description": "\"Je rencontre Amir et Ramzi dans un café d'une petite ville tunisienne. Ils ne veulent surtout pas s'afficher ici. Nous devons trouver un endroit discret pour discuter. Comme beaucoup d'autres couples gays en Tunisie, Amir et Ramzi vivent un cauchemar depuis la Révolution tunisienne. Avec eux, je vais découvrir le quotidien des couples homosexuels tunisiens, jusque dans les soirées discrètes organisées dans des hôtels du pays.\"\nCamille Courcy, grand reporter pour Brut",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/Coupable-d-aimer_565BFFb/posters/1d8103b2ca0c4810522d1b5121713d8b/1d8103b2ca0c4810522d1b5121713d8b.jpg?w=536&h=670&crop=smart"
+   },
+   "duration": 635,
+   "href": "/details/brut-coupable-d-aimer-le-calvaire-des-gays-en-tunisie",
+   "source": {
+    "provider": "redbee",
+    "type": "MOVIE",
+    "id": "Coupable-d-aimer_565BFFb"
+   }
+  }
+ ]
+}
