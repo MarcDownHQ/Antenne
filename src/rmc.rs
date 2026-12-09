@@ -14,7 +14,7 @@ const CONNECT: &str = "https://connect.rmcbfm.com";
 const PAGE: &str = "https://bff.rmcplus.fr/v1/page";
 pub const CLIENT: &str = "6vkrdqltsl3uknu1d7ahra1lta";
 /// The page answers HLS for the Android TV app; `web` is a 404.
-const MODEL: &str = "androidtv-ott";
+pub(crate) const MODEL: &str = "androidtv-ott";
 const LICENSE_HOST: &str = "https://lic.drmtoday.com/";
 pub const SERVICE: &str = "rmc";
 /// What the service says when it gives no polling interval or code lifetime.
@@ -39,8 +39,8 @@ pub fn session(http: &impl Http, storage: &impl Storage, now: u64) -> Result<Str
     }
 }
 
-/// The live of the channel with this RMC BFM Play page id: its HLS master, Widevine, and in the context what
-/// `license` needs.
+/// The live or replay with this RMC BFM Play page id: its HLS master, Widevine, and in the context what `license`
+/// needs.
 pub fn resolve(http: &impl Http, storage: &impl Storage, page: &str, now: u64) -> Result<Playback, Error> {
     let video = video(http, storage, page, now)?;
     if video["format"] != "hls" {
@@ -50,7 +50,7 @@ pub fn resolve(http: &impl Http, storage: &impl Storage, page: &str, now: u64) -
     let license = video["drm"]["widevine"]["license_server_url"].as_str().filter(|u| u.starts_with(LICENSE_HOST));
     let token = video["drm"]["play_token"].as_str();
     let (Some(url), Some(license), Some(token)) = (url, license, token) else {
-        return Err(Error::BadResponse(format!("RMC BFM Play: no Widevine live for {page}")));
+        return Err(Error::BadResponse(format!("RMC BFM Play: no Widevine stream for {page}")));
     };
     let context = serde_json::json!({ "service": SERVICE, "channel": page, "license": license, "token": token }).to_string();
     let drm = Drm { manifest: Manifest::Hls, certificate: None, pssh: None, context };

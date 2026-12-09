@@ -1,0 +1,307 @@
+{
+ "id": "FN76_IBEh7ROL_vytv_503_Z9zlXUH-h",
+ "titre": "SOS Garage",
+ "sections": [
+  {
+   "id": "FN76_IBEh7ROL_vytv_503_Z9zlXUH-h",
+   "type": "herobannerFIP",
+   "endpoint": "/composant/contenu/938451661527?source=cms&type=herobannerfip",
+   "item": {
+    "id": "938451661527",
+    "titre": "SOS Garage",
+    "background_image": {
+     "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+     "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/938451661527_9C860Fb/posters/7d82caa49f4167b5e58656656a0009f5/7d82caa49f4167b5e58656656a0009f5.jpg",
+     "alt": "SOS Garage"
+    },
+    "description": "Thierry Muscat est l´expert garagiste à succès : Fondateur et gérant du garage Eybens Sport Auto depuis 29 ans, il emploie 9 salariés et génère un CA de 1.2M par an. \nIl est légitime, compétent et reconnu dans le métier. \nVincent Lagaf´ est animateur télé et amoureux d´automobile. Détenteur d´un BEP réparateur diéséliste et passionné par les sports mécaniques (pilote de rallye, ambassadeur du jet ski en France), il va mettre sa notoriété et toute son énergie au service du garage et de son gérant.  \nVincent, l´animateur et Thierry, l´expert ; vont sillonner toute la France pour venir en aide à des garagistes en difficulté. \nA chaque épisode, les 2 professionnels vont se rendre dans un garage au bord de la faillite pour le remettre sur les bons rails.  \nEnsemble, ils vont aider ces garagistes à la dérive ; ils vont identifier les problèmes, proposer des solutions et améliorations, initier le changement et soutenir le nouveau départ ; tel est leur challenge. \n",
+    "etiquette": {
+     "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+     "langages": [],
+     "genre": "Mécanique",
+     "nature": "Divertissement"
+    },
+    "info_publication": {
+     "id": "4b7YpvBc_o8J-qs6HUrX-quA6NCD_f9G",
+     "date": "2029-10-01T21:59:59.000+00:00",
+     "texte": "Disponible jusqu'au %DATE"
+    },
+    "call_to_actions": [
+     {
+      "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+      "type": "regarder",
+      "authent": true,
+      "endpoint": "/page?page_type=player&page_id=1020991127658"
+     },
+     {
+      "id": "FdTRZnN5vljyMKVY7tJZeNovOC5691qV",
+      "type": "ma_liste",
+      "authent": true,
+      "endpoint": "/interaction/favoris/contenu/938451661527"
+     },
+     {
+      "id": "mIeUQJyEDbzKkqsrLEoR99U0RZvk0fYy",
+      "type": "j_aime",
+      "authent": true,
+      "endpoint": "/interaction/aimer/contenu/938451661527"
+     },
+     {
+      "id": "iCrGyN2spZKtm2KG4EdljxV7qn17IvB9",
+      "authent": false,
+      "endpoint": "/interaction/plus-info/contenu/938451661527",
+      "type": "plus_info"
+     },
+     {
+      "id": "DCZnHzZPnn-wsXDo8X34EOQROuFZHlXn",
+      "authent": false,
+      "endpoint": "/interaction/partager/contenu/938451661527",
+      "type": "partager",
+      "parametres": {
+       "lien-a-partager": "/programme/sos-garage-938451661527"
+      }
+     }
+    ],
+    "contenu": {
+     "id": "1020991127658",
+     "titre": "Vertaizon"
+    }
+   }
+  },
+  {
+   "id": "l6qeR7PXlBwAXfGvZ6Ly7tiMqJDub4mR",
+   "titre": "Replay",
+   "type": "rail",
+   "endpoint": "/composant/contenu/938451661527?source=cms&type=rail&page_id=accueil",
+   "taille": "medium",
+   "format": "landscape",
+   "type_tuile": "episode",
+   "affichage": "immersif",
+   "items": [
+    {
+     "id": "1020991127658",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020991127658_9C860Fb/posters/72192f851cc9f992e7e14420415d9a44/72192f851cc9f992e7e14420415d9a44.jpg",
+      "alt": "Vertaizon"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1020991127658"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "1h14m",
+      "saison_episode": "S1 E8"
+     },
+     "immersif": {
+      "id": "1020991127658",
+      "titre": "Vertaizon",
+      "background_image": {
+       "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+       "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020991127658_9C860Fb/posters/72192f851cc9f992e7e14420415d9a44/72192f851cc9f992e7e14420415d9a44.jpg",
+       "alt": "Vertaizon"
+      },
+      "description": "Emmanuel se noie dans le travail et en vient à détester son atelier.",
+      "etiquette": {
+       "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+       "duree": "1h14m",
+       "annee_production": "2023",
+       "langages": [
+        "VF"
+       ],
+       "genre": "Mécanique",
+       "nature": "Divertissement"
+      },
+      "info_publication": {
+       "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+       "date": "2027-01-02T00:41:20.880+00:00",
+       "texte": "Disponible jusqu'au %DATE"
+      },
+      "info_diffusion": {
+       "id": "dZDC951iFuyS7lKLoc6AGnCQtsNOEtaJ",
+       "date": "2026-12-03T23:30:00.000+00:00",
+       "texte": "Diffusé le %DATE à %TIME"
+      }
+     },
+     "description": "Emmanuel se noie dans le travail et en vient à détester son atelier.",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-12-03T23:30:00.000+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "Vertaizon"
+    },
+    {
+     "id": "1020991127637",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020991127637_9C860Fb/posters/f8e34e16bfe81372c900f22740d7d86c/f8e34e16bfe81372c900f22740d7d86c.jpg",
+      "alt": "Jungholtz"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1020991127637"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "1h24m",
+      "saison_episode": "S1 E5"
+     },
+     "immersif": {
+      "id": "1020991127637",
+      "titre": "Jungholtz",
+      "background_image": {
+       "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+       "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020991127637_9C860Fb/posters/f8e34e16bfe81372c900f22740d7d86c/f8e34e16bfe81372c900f22740d7d86c.jpg",
+       "alt": "Jungholtz"
+      },
+      "description": " Éric, mécanicien de 53 ans, vit dans des conditions insalubres avec 3 bassets.",
+      "etiquette": {
+       "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+       "duree": "1h24m",
+       "annee_production": "2023",
+       "langages": [
+        "VF"
+       ],
+       "genre": "Mécanique",
+       "nature": "Divertissement"
+      },
+      "info_publication": {
+       "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+       "date": "2027-01-01T23:22:15.040+00:00",
+       "texte": "Disponible jusqu'au %DATE"
+      },
+      "info_diffusion": {
+       "id": "dZDC951iFuyS7lKLoc6AGnCQtsNOEtaJ",
+       "date": "2026-12-03T21:55:00.000+00:00",
+       "texte": "Diffusé le %DATE à %TIME"
+      }
+     },
+     "description": " Éric, mécanicien de 53 ans, vit dans des conditions insalubres avec 3 bassets.",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-12-03T21:55:00.000+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "Jungholtz"
+    },
+    {
+     "id": "1020991127707",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020991127707_9C860Fb/posters/efe2e7814c125cc812c7c95ed7171efa/efe2e7814c125cc812c7c95ed7171efa.jpg",
+      "alt": "Bruay-sur-l'Escaut"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1020991127707"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "1h19m",
+      "saison_episode": "S1 E15"
+     },
+     "immersif": {
+      "id": "1020991127707",
+      "titre": "Bruay-sur-l'Escaut",
+      "background_image": {
+       "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+       "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020991127707_9C860Fb/posters/efe2e7814c125cc812c7c95ed7171efa/efe2e7814c125cc812c7c95ed7171efa.jpg",
+       "alt": "Bruay-sur-l'Escaut"
+      },
+      "description": "Vincent découvre le garage de Franck à Bruay-sur-l’Escaut.",
+      "etiquette": {
+       "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+       "duree": "1h19m",
+       "annee_production": "2025",
+       "langages": [
+        "VF"
+       ],
+       "genre": "Mécanique",
+       "nature": "Divertissement"
+      },
+      "info_publication": {
+       "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+       "date": "2027-01-01T21:38:34.640+00:00",
+       "texte": "Disponible jusqu'au %DATE"
+      },
+      "info_diffusion": {
+       "id": "dZDC951iFuyS7lKLoc6AGnCQtsNOEtaJ",
+       "date": "2026-12-03T05:00:00.000+00:00",
+       "texte": "Diffusé le %DATE à %TIME"
+      }
+     },
+     "description": "Vincent découvre le garage de Franck à Bruay-sur-l’Escaut.",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-12-03T05:00:00.000+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "Bruay-sur-l'Escaut"
+    }
+   ],
+   "total_items": 3
+  },
+  {
+   "id": "jXkskOBLQibgOej9jhdiHjzKq6A34WM1",
+   "titre": "Titres similaires",
+   "type": "rail",
+   "endpoint": "/composant/contenu/938451661527?source=cms&type=titre-similaires&page_id=accueil",
+   "taille": "medium",
+   "format": "portrait",
+   "type_tuile": "default",
+   "affichage": "immersif",
+   "items": [
+    {
+     "id": "1021048139503",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021048139503_9C860Fb/posters/71b8fa2d952e66b2348887d4947ff5ea/71b8fa2d952e66b2348887d4947ff5ea.jpg",
+      "alt": "Le garage : objectif restauration"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1010462188527"
+      }
+     ],
+     "etiquette": {
+      "id": "ziOn3m-awk8SU66v_Fvh7fcGX2CCvtAg",
+      "langages": []
+     },
+     "immersif": {
+      "id": "1021048139503",
+      "titre": "Le garage : objectif restauration",
+      "background_image": {
+       "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+       "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021048139503_9C860Fb/posters/8744bd4c987f98ea45b416c1cbdf80d5/8744bd4c987f98ea45b416c1cbdf80d5.jpg",
+       "alt": "Le garage : objectif restauration"
+      },
+      "description": "Durant plusieurs mois nos caméras ont suivi le quotidien de garages.",
+      "etiquette": {
+       "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+       "langages": [],
+       "genre": "Mécanique",
+       "nature": "Divertissement"
+      }
+     }
+    }
+   ],
+   "total_items": 28
+  }
+ ]
+}

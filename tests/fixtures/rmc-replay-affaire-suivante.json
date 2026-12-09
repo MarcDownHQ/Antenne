@@ -1,0 +1,169 @@
+{
+ "id": "fip-edito-affaire-suivante",
+ "titre": "Affaire Suivante",
+ "sections": [
+  {
+   "id": "herobanner-fip-edito-affaire-suivante",
+   "endpoint": "/composant/contenu/herobanner-fip-edito-affaire-suivante?source=cms&type=herobanner&page_id=fip-edito-affaire-suivante",
+   "type": "herobanner",
+   "items": [
+    {
+     "id": "1021073591667",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021073591667_9C860Fb/posters/c0697a1e2a115e954be4e6f3a18fd961/c0697a1e2a115e954be4e6f3a18fd961.jpg",
+      "alt": "Affaire Suivante"
+     },
+     "description": "Chaque dimanche, Dominique Rizet, en compagnie de Pauline Revenez, reviennent sur de grandes affaires policières et judiciaires faisant l’actualité ainsi que d’autres affaires qui sont revenues sur le devant de la scène.",
+     "etiquette": {
+      "id": "Zgd30RxpXaxt8w8MHUAaFh1ga3V9CfPy",
+      "genre": "Justice",
+      "nature": "Info"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1021151267003"
+      }
+     ],
+     "contenu": {
+      "id": "1021151267003",
+      "titre": "Marion Wagon : un suspect à la croisée de 2 cold cases"
+     }
+    }
+   ],
+   "total_items": 4
+  },
+  {
+   "id": "HziYniu5cNxGd5uFfK3cQvTpGE7CdRMm",
+   "type_tuile": "episode",
+   "titre": "Derniers replays",
+   "affichage": "immersif",
+   "format": "landscape",
+   "taille": "medium",
+   "type": "rail",
+   "endpoint": "/composant/contenu/hybrid-carrou-fip-edito-affaire-suivante-tous-les-replays?source=cms&type=rail&page_id=fip-edito-affaire-suivante",
+   "items": [
+    {
+     "id": "1021151267003",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021151267003_9C860Fb/posters/0950b1e62237b3a031b17b5e88e61f91/0950b1e62237b3a031b17b5e88e61f91.jpg",
+      "alt": "Marion Wagon : un suspect à la croisée de 2 cold cases"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=1021151267003"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "50m"
+     },
+     "immersif": {
+      "id": "1021151267003",
+      "titre": "Marion Wagon : un suspect à la croisée de 2 cold cases",
+      "background_image": {
+       "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+       "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021151267003_9C860Fb/posters/0950b1e62237b3a031b17b5e88e61f91/0950b1e62237b3a031b17b5e88e61f91.jpg",
+       "alt": "Marion Wagon : un suspect à la croisée de 2 cold cases"
+      },
+      "description": "Marion Wagon : un suspect à la croisée de 2 cold cases",
+      "etiquette": {
+       "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+       "duree": "50m",
+       "annee_production": "2026",
+       "langages": [
+        "VF"
+       ],
+       "genre": "Justice",
+       "nature": "Info"
+      }
+     },
+     "description": "Marion Wagon : un suspect à la croisée de 2 cold cases",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-12-06T12:00:00.000+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "Marion Wagon : un suspect à la croisée de 2 cold cases"
+    },
+    {
+     "id": "AFFD0053",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/AFFD0053_9C860Fb/posters/d62642060c317ba7654dc0089e914427/d62642060c317ba7654dc0089e914427.jpg",
+      "alt": "Jean-Joseph Clément: un autre crime signé Francis Heaulme?"
+     },
+     "call_to_actions": [
+      {
+       "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+       "type": "regarder",
+       "authent": true,
+       "endpoint": "/page?page_type=player&page_id=AFFD0053"
+      }
+     ],
+     "etiquette": {
+      "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+      "duree": "13m"
+     },
+     "immersif": {
+      "id": "AFFD0053",
+      "titre": "Jean-Joseph Clément: un autre crime signé Francis Heaulme?",
+      "background_image": {
+       "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+       "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/AFFD0053_9C860Fb/posters/d62642060c317ba7654dc0089e914427/d62642060c317ba7654dc0089e914427.jpg",
+       "alt": "Jean-Joseph Clément: un autre crime signé Francis Heaulme?"
+      },
+      "description": "Jean-Joseph Clément: un autre crime signé Francis Heaulme?",
+      "etiquette": {
+       "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+       "duree": "13m",
+       "annee_production": "2026",
+       "langages": [
+        "VF"
+       ],
+       "genre": "Justice",
+       "nature": "Info"
+      }
+     },
+     "description": "Jean-Joseph Clément: un autre crime signé Francis Heaulme?",
+     "info_publication": {
+      "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+      "date": "2026-12-06T11:00:00.000+00:00",
+      "texte": "Diffusé le %DATE à %TIME"
+     },
+     "titre": "Jean-Joseph Clément: un autre crime signé Francis Heaulme?"
+    }
+   ],
+   "total_items": 2
+  },
+  {
+   "id": "0uwvW6ZIXh0YKUV8_iZNdqMnvgTjVC8f",
+   "type_tuile": "episode",
+   "titre": "Affaire Suivante, Cold Case",
+   "format": "landscape",
+   "taille": "medium",
+   "type": "rail",
+   "endpoint": "/composant/contenu/hybrid-carrou-fip-edito-affaire-suivante-cold-case?source=cms&type=rail&page_id=fip-edito-affaire-suivante",
+   "items": [],
+   "total_items": 2
+  },
+  {
+   "id": "uwKb5GBgqEGVrCR3Yd5J4f-fIKKSgBkI",
+   "type_tuile": "default",
+   "titre": "Affaires criminelles marquantes",
+   "format": "portrait",
+   "taille": "low",
+   "type": "rail",
+   "endpoint": "/composant/contenu/hybrid-carrou-fip-edito-affaire-suivante-plus-de-crime?source=cms&type=rail&page_id=fip-edito-affaire-suivante",
+   "items": [],
+   "total_items": 17
+  }
+ ]
+}

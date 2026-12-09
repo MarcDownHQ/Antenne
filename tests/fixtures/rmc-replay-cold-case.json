@@ -1,0 +1,68 @@
+{
+ "id": "tScoS9HzXGQHRzGle_7ZMX-ZsO2Xek-v",
+ "type_tuile": "episode",
+ "titre": "Affaire Suivante, Cold Case",
+ "format": "landscape",
+ "taille": "medium",
+ "type": "rail",
+ "endpoint": "/composant/contenu/hybrid-carrou-fip-edito-affaire-suivante-cold-case?source=cms&type=rail&page_id=fip-edito-affaire-suivante",
+ "items": [
+  {
+   "id": "1021012353986",
+   "background_image": {
+    "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+    "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021012353986_9C860Fb/posters/859559ccb6db84fa9433cf264c16ab20/859559ccb6db84fa9433cf264c16ab20.jpg",
+    "alt": "Affaire d'enlèvements : enfants et industriels, les cibles"
+   },
+   "call_to_actions": [
+    {
+     "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+     "type": "regarder",
+     "authent": true,
+     "endpoint": "/page?page_type=player&page_id=1021012353986"
+    }
+   ],
+   "etiquette": {
+    "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+    "duree": "26m",
+    "saison_episode": "S1 E86"
+   },
+   "description": "Un père de famille de 53 ans a été enlevé en plein jour dans la ville d'Eaubonne",
+   "info_diffusion": {
+    "id": "dZDC951iFuyS7lKLoc6AGnCQtsNOEtaJ",
+    "date": "2027-04-21T21:59:00.000+00:00",
+    "texte": "Disponible jusqu'au %DATE"
+   },
+   "titre": "Affaire d'enlèvements : enfants et industriels, les cibles"
+  },
+  {
+   "id": "1021012353999",
+   "background_image": {
+    "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+    "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021012353999_9C860Fb/posters/a1a203c92d866c7ed48b0759468f1882/a1a203c92d866c7ed48b0759468f1882.jpg",
+    "alt": "L'énigme la plus célèbre de l'aviation moderne : la disparition du Boeing 777"
+   },
+   "call_to_actions": [
+    {
+     "id": "yj5yi9lpxuQFmV5s43p-KKHs52P18A5x",
+     "type": "regarder",
+     "authent": true,
+     "endpoint": "/page?page_type=player&page_id=1021012353999"
+    }
+   ],
+   "etiquette": {
+    "id": "P9TNVYoyH3ZTHg24-iM_cZsAoMraJy-a",
+    "duree": "25m",
+    "saison_episode": "S1 E87"
+   },
+   "description": "11 ans après la disparition du vol qui fera 239 disparus, un père témoigne",
+   "info_diffusion": {
+    "id": "dZDC951iFuyS7lKLoc6AGnCQtsNOEtaJ",
+    "date": "2027-04-14T21:59:00.000+00:00",
+    "texte": "Disponible jusqu'au %DATE"
+   },
+   "titre": "L'énigme la plus célèbre de l'aviation moderne : la disparition du Boeing 777"
+  }
+ ],
+ "total_items": 2
+}

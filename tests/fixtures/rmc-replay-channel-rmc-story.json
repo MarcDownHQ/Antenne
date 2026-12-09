@@ -1,0 +1,73 @@
+{
+ "id": "rmc-story",
+ "titre": "RMC Story",
+ "sections": [
+  {
+   "id": "xpOOFyMhO_ky-QydIdQfcX0iHfJ4TPyd",
+   "type_tuile": "top-10",
+   "titre": "Top tendances",
+   "affichage": "immersif",
+   "format": "portrait",
+   "taille": "low",
+   "type": "rail",
+   "endpoint": "/composant/contenu/curated-carrou-top-10-rmc-story?source=cms&type=rail&page_id=rmc-story",
+   "items": [
+    {
+     "id": "1020927440141",
+     "background_image": {
+      "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+      "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927440141_9C860Fb/posters/f342ea45e983f257ea16b41f32b2d10b/f342ea45e983f257ea16b41f32b2d10b.jpg",
+      "alt": "The Big Bang Theory"
+     },
+     "call_to_actions": [
+      {
+       "id": "NiLayxnKknLDMQ7A6nTSOw24KSZVm2fs",
+       "type": "lien",
+       "authent": false,
+       "endpoint": "/page?page_type=default&page_id=the-big-bang-theory"
+      }
+     ],
+     "immersif": {
+      "id": "1020927440141",
+      "titre": "The Big Bang Theory",
+      "background_image": {
+       "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+       "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020927440141_9C860Fb/posters/b62f1313f686b9c45bea60c4305ecc85/b62f1313f686b9c45bea60c4305ecc85.jpg",
+       "alt": "The Big Bang Theory"
+      },
+      "description": "Ils sont brillants en science. Pour le reste… c’est une autre théorie ! ",
+      "etiquette": {
+       "id": "n0YTlXRNtiCT_ifqPsgABo6Pv6Axt3Ri",
+       "langages": [],
+       "genre": "Séries",
+       "nature": "Fiction"
+      }
+     }
+    }
+   ],
+   "total_items": 10
+  },
+  {
+   "id": "llNMRD1QCOnMrmcEosU5I9bwn3QJ9Ibp",
+   "type_tuile": "default",
+   "titre": "Tous les programmes",
+   "format": "portrait",
+   "taille": "low",
+   "type": "rail",
+   "endpoint": "/composant/contenu/carrou-hybrid-tous-les-replays-rmc-story-1?source=cms&type=rail&page_id=rmc-story",
+   "items": [],
+   "total_items": 236
+  },
+  {
+   "id": "Rp9f5vJsGjokYOGUF2oaIP8332PP7sN-",
+   "type_tuile": "default",
+   "titre": "Documentaires",
+   "format": "portrait",
+   "taille": "low",
+   "type": "rail",
+   "endpoint": "/composant/contenu/hybrid-carrou-rmc-story-5?source=cms&type=rail&page_id=rmc-story",
+   "items": [],
+   "total_items": 112
+  }
+ ]
+}

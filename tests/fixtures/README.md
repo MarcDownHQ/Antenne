@@ -21,3 +21,9 @@ config.
 The France TV replay pages (`ftv-channel-france-2.json`, `ftv-program-*.json`) were captured on 2026-12-05 from
 `api-mobile.yatta.francetv.fr`; they keep a few collections and items each, and of every item only the fields Antenne
 reads, with the 400 and 800 pixel images.
+
+The RMC BFM Play replay answers (`rmc-replay-*.json`) were captured on 2026-12-09 without an account from
+`bff.rmcplus.fr` (`model=androidtv-ott`), with images, analytics and buttons other than the first left out: RMC
+Story's page (three rails, one tile each) and two pages of its "Tous les programmes" (five tiles then two, the total
+set to seven), SOS Garage's programme page (three replays), The Big Bang Theory's page (two episodes per rail) and
+Affaire Suivante's (two replays, an empty Cold Case rail and that rail's own page, two tiles each, totals set to two).

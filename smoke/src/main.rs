@@ -2,7 +2,9 @@
 //! app would, then fetches its master (through `filter` when the playback asks for it), one variant and one audio
 //! rendition. With the clients the Nightglass host uses: reqwest, or wreq with a browser's handshake when asked.
 //! `replay:<series>` plays the first video of a replay series instead of a channel: a France TV programme
-//! (`replay:france-2_journal-20h00`) or an arte.tv one (`replay:arte:RC-014085`).
+//! (`replay:france-2_journal-20h00`), an arte.tv one (`replay:arte:RC-014085`) or an RMC BFM Play one
+//! (`replay:rmc:default:fip-edito-les-grandes-gueules`). Without a sign-in, an RMC BFM Play video stops at the code
+//! prompt, which counts as a pass: the listing and the prompt are what can be checked without an account.
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
 //! `catchup:<channel>` plays the half hour that started two hours ago on a France TV live instead.
 //! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, one replay
@@ -217,6 +219,8 @@ fn needs_account(entry: &Entry) -> bool {
     }
 }
 
+const RMC_REPLAY: &str = "replay:rmc:default:fip-edito-les-grandes-gueules";
+
 /// One channel per kind of source, the first one that plays without an account; `None` when every channel of the kind
 /// needs one.
 fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
@@ -232,6 +236,7 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     }
     picks.push(("francetv-replay", Some("replay:france-2_journal-20h00")));
     picks.push(("arte-replay", Some("replay:arte:RC-014085")));
+    picks.push(("rmc-replay", Some(RMC_REPLAY)));
     picks.push(("guide", Some("guide")));
     picks.push(("catchup", Some("catchup:france-2")));
     picks
@@ -287,10 +292,16 @@ fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
         return check(client, storage, &playback);
     }
     let playback = match id.strip_prefix("replay:") {
-        Some(programme) => provider::episodes(client, programme).and_then(|episodes| {
-            let newest = episodes.first().ok_or_else(|| Error::BadResponse(format!("{programme} has no broadcast")))?;
-            provider::video_url(client, storage, &newest.stream)
-        }),
+        Some(programme) => {
+            let episodes = provider::episodes(client, programme).map_err(|e| format!("{e:?}"))?;
+            let newest = episodes.first().ok_or_else(|| format!("{programme} has no broadcast"))?;
+            match provider::video_url(client, storage, &newest.stream) {
+                Err(Error::ActionRequired(prompt)) if programme.starts_with("rmc:") => {
+                    return Ok(format!("{} videos, {}: {}", episodes.len(), prompt.message, prompt.code.unwrap_or_default()));
+                }
+                playback => playback,
+            }
+        }
         None => provider::stream_url(client, storage, &Vec::new(), id),
     };
     playback.map_err(|e| format!("{e:?}")).and_then(|p| check(client, storage, &p))
@@ -351,6 +362,7 @@ mod tests {
         assert!(picks.contains(&("m6plus", None)));
         assert!(picks.contains(&("francetv-replay", Some("replay:france-2_journal-20h00"))));
         assert!(picks.contains(&("arte-replay", Some("replay:arte:RC-014085"))));
+        assert!(picks.contains(&("rmc-replay", Some(RMC_REPLAY))));
         assert!(picks.contains(&("guide", Some("guide"))));
         assert!(picks.contains(&("catchup", Some("catchup:france-2"))));
     }

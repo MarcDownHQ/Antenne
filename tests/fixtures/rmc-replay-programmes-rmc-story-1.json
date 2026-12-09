@@ -1,0 +1,145 @@
+{
+ "id": "U0L9e2A1JvYpqn-DepsoR60vl4HFgnf-",
+ "type_tuile": "default",
+ "titre": "Tous les programmes",
+ "format": "portrait",
+ "taille": "low",
+ "type": "rail",
+ "endpoint": "/composant/contenu/carrou-hybrid-tous-les-replays-rmc-story-1?source=cms&type=rail&page_id=rmc-story",
+ "items": [
+  {
+   "id": "1021073591895",
+   "background_image": {
+    "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+    "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021073591895_9C860Fb/posters/e90b970f52e49bbd9fe970aaa5b1e086/e90b970f52e49bbd9fe970aaa5b1e086.jpg",
+    "alt": "6/7 le morning RMC"
+   },
+   "call_to_actions": [
+    {
+     "id": "NiLayxnKknLDMQ7A6nTSOw24KSZVm2fs",
+     "type": "lien",
+     "authent": false,
+     "endpoint": "/page?page_type=fip&page_id=1021073591895"
+    }
+   ],
+   "etiquette": {
+    "id": "ziOn3m-awk8SU66v_Fvh7fcGX2CCvtAg",
+    "langages": []
+   }
+  },
+  {
+   "id": "1010223267527",
+   "background_image": {
+    "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+    "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1010223267527_9C860Fb/posters/13328f069255991df0e879181b4f1f61/13328f069255991df0e879181b4f1f61.jpg",
+    "alt": "La malédiction de Toutankhamon : l'énigme des morts suspectes"
+   },
+   "call_to_actions": [
+    {
+     "id": "NiLayxnKknLDMQ7A6nTSOw24KSZVm2fs",
+     "type": "lien",
+     "authent": false,
+     "endpoint": "/page?page_type=fip&page_id=1010223267527"
+    }
+   ],
+   "etiquette": {
+    "id": "ziOn3m-awk8SU66v_Fvh7fcGX2CCvtAg",
+    "langages": [
+     "VF"
+    ],
+    "duree": "51m",
+    "disponibilite": {
+     "texte": "NOUVEAU"
+    }
+   },
+   "description": "Explorateurs, historiens ou archéologues ont tout fait pour percer ce mystère.",
+   "info_publication": {
+    "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+    "date": "2026-12-08T23:45:00.000+00:00",
+    "texte": "Diffusé le %DATE à %TIME"
+   }
+  },
+  {
+   "id": "1021026838021",
+   "background_image": {
+    "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+    "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1021026838021_9C860Fb/posters/6022e9c5ccc9b6f55a0119cf2f870305/6022e9c5ccc9b6f55a0119cf2f870305.jpg",
+    "alt": "Ambulance, code rouge"
+   },
+   "call_to_actions": [
+    {
+     "id": "NiLayxnKknLDMQ7A6nTSOw24KSZVm2fs",
+     "type": "lien",
+     "authent": false,
+     "endpoint": "/page?page_type=fip&page_id=1021026838021"
+    }
+   ],
+   "etiquette": {
+    "id": "ziOn3m-awk8SU66v_Fvh7fcGX2CCvtAg",
+    "langages": []
+   }
+  },
+  {
+   "id": "962696072527",
+   "background_image": {
+    "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+    "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/962696072527_9C860Fb/posters/b01c0c4f093c9d6458477bcdff2a7491/b01c0c4f093c9d6458477bcdff2a7491.jpg",
+    "alt": "Le Triangle des Bermudes : mythe ou réalité ?"
+   },
+   "call_to_actions": [
+    {
+     "id": "NiLayxnKknLDMQ7A6nTSOw24KSZVm2fs",
+     "type": "lien",
+     "authent": false,
+     "endpoint": "/page?page_type=fip&page_id=962696072527"
+    }
+   ],
+   "etiquette": {
+    "id": "ziOn3m-awk8SU66v_Fvh7fcGX2CCvtAg",
+    "langages": [
+     "VF"
+    ],
+    "duree": "57m",
+    "disponibilite": {
+     "texte": "NOUVEAU"
+    }
+   },
+   "description": "Le triangle des Bermudes : enquête sur ce lieu mystérieux.",
+   "info_publication": {
+    "id": "vowjAwVpe5OmEb7rZZuh2X68FeijZ_GJ",
+    "date": "2026-12-08T22:35:00.000+00:00",
+    "texte": "Diffusé le %DATE à %TIME"
+   }
+  },
+  {
+   "id": "1020940496182",
+   "background_image": {
+    "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+    "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/1020940496182_9C860Fb/posters/ba6904359402730c2404724502b1f55e/ba6904359402730c2404724502b1f55e.jpg",
+    "alt": "Au cœur des douanes"
+   },
+   "call_to_actions": [
+    {
+     "id": "NiLayxnKknLDMQ7A6nTSOw24KSZVm2fs",
+     "type": "lien",
+     "authent": false,
+     "endpoint": "/page?page_type=default&page_id=fip-au-coeur-des-douanes"
+    }
+   ],
+   "etiquette": {
+    "id": "ziOn3m-awk8SU66v_Fvh7fcGX2CCvtAg",
+    "langages": []
+   }
+  }
+ ],
+ "total_items": 7,
+ "voir_plus": {
+  "id": "j_rFx_flyqWu7GTaN1W9-58Ht0hEWmcY",
+  "background_image": {
+   "id": "JuGZbGNB3GDtxHCP8eV_DgfbLPzy5sD_",
+   "url": "https://io-fsly.cdn.rmcplus.fr/imagescaler002/rmcbfm/production/assets/voir-plus_9C860Fb/posters/92f16d92aa81eaed8de01c9af756c405/92f16d92aa81eaed8de01c9af756c405.png",
+   "alt": "Voir plus"
+  },
+  "endpoint": "/page?page_type=mosaique&page_size=50&size=low&format=portrait&page_id=carrou-hybrid-tous-les-replays-rmc-story-1&mosaique_page_id=rmc-story"
+ }
+}

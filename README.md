@@ -2,7 +2,7 @@
 
 # Antenne
 
-French live TV and France TV and arte.tv replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
+French live TV and France TV, arte.tv and RMC BFM Play replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
 Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 107 French live channels. The national
 public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and
@@ -11,7 +11,8 @@ video live from Dailymotion, BFM TV and its local channels from bfmtv.com, M6, W
 Découverte and RMC Life from RMC BFM Play, CStar from canalplus.com, plus Equidia, KTO, local stations and a few overseas channels. Every address is found at play time, since most are signed
 and short-lived. France TV's replays come too: its programmes as series, each broadcast as an episode, its films and
 documentaries as movies. So do arte.tv's: its series and magazines as series, its films and documentaries as
-movies, every language version in one stream.
+movies, every language version in one stream. And RMC BFM Play's: the programmes of its eight channels as series, its
+single films and documentaries as movies, played with the same sign-in as its lives.
 
 **Status: 0.3.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
 whose Dailymotion live was off air, and Nouvelle-Calédonie La 1ère, refused from mainland France that evening after
@@ -102,6 +103,8 @@ channel when it is played:
   User-Agent, so the playback carries a browser one.
 - **arte.tv**: its app API lists the series, films and documentaries; a video's player config names a clear HLS
   master with every language version.
+- **RMC BFM Play replays**: each channel's "Tous les programmes" lists the programmes and single videos without an
+  account; a video plays like an RMC BFM Play live, Widevine HLS behind the TV sign-in.
 - **The rest**: Kick, the Equidia racing API, EasyBroadcast, `HDR_VISIO` and Ultimedia players, TV Monaco's API,
   and a few fixed addresses.
 

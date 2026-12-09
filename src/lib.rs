@@ -19,6 +19,7 @@ pub mod model;
 pub mod provider;
 pub mod replays;
 pub mod rmc;
+pub mod rmcreplay;
 pub mod sites;
 pub mod tf1plus;
 
