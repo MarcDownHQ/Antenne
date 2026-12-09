@@ -65,6 +65,28 @@ pub fn resolve(http: &impl Http, storage: &impl Storage, video: &str, embedder: 
     Ok(Playback { url: master, headers: Vec::new(), relay: Some(Relay { browser: Some(BROWSER), filter: true }), drm: None })
 }
 
+/// A video on demand. Its master is signed and refused without the handshake like a live's, but has a single encoder
+/// and a fixed ladder: the first master that answers is the playback, relayed without the filter.
+pub fn resolve_video(http: &impl Http, video: &str, embedder: Option<&str>) -> Result<Playback, Error> {
+    let mut last = Error::BadResponse(format!("Dailymotion {video}: no answer"));
+    for _ in 0..ATTEMPTS {
+        let master = master_url(http, video, embedder)?;
+        match http.send(&Request::get(&master).browser(BROWSER)) {
+            Ok(response) if response.ok() => {
+                return Ok(Playback {
+                    url: master,
+                    headers: Vec::new(),
+                    relay: Some(Relay { browser: Some(BROWSER), filter: false }),
+                    drm: None,
+                });
+            }
+            Ok(response) => last = Error::Http(response.status),
+            Err(e) => last = e,
+        }
+    }
+    Err(last)
+}
+
 fn master_url(http: &impl Http, video: &str, embedder: Option<&str>) -> Result<String, Error> {
     let url = format!("{METADATA}{video}?embedder={}", encode(embedder.unwrap_or_default()));
     let metadata = http.json(&Request::get(url).header("Referer", "https://www.dailymotion.com/").browser(BROWSER))?;
@@ -81,7 +103,7 @@ fn master_url(http: &impl Http, video: &str, embedder: Option<&str>) -> Result<S
     metadata["qualities"]["auto"][0]["url"]
         .as_str()
         .map(str::to_string)
-        .ok_or_else(|| Error::BadResponse(format!("Dailymotion {video}: no live address in the metadata")))
+        .ok_or_else(|| Error::BadResponse(format!("Dailymotion {video}: no address in the metadata")))
 }
 
 #[cfg(test)]
@@ -213,9 +235,26 @@ mod tests {
         let http = FakeHttp::new().on(CNEWS_META, 200, r#"{"protected_delivery":true}"#);
         assert!(matches!(resolve(&http, &FakeStorage::new(), "x3b68jn", None), Err(Error::BadResponse(m)) if m.contains("DRM")));
         let http = FakeHttp::new().on(CNEWS_META, 200, r#"{"qualities":{}}"#);
-        assert!(
-            matches!(resolve(&http, &FakeStorage::new(), "x3b68jn", None), Err(Error::BadResponse(m)) if m.contains("no live address"))
-        );
+        assert!(matches!(resolve(&http, &FakeStorage::new(), "x3b68jn", None), Err(Error::BadResponse(m)) if m.contains("no address")));
+    }
+
+    #[test]
+    fn a_video_is_the_first_master_that_answers_relayed_without_the_filter() {
+        let vod = "https://www.dailymotion.com/player/metadata/video/xc3s1pe?embedder=";
+        let meta: Value = serde_json::from_str(&fixture("dm-metadata-vod.json")).unwrap();
+        let master = meta["qualities"]["auto"][0]["url"].as_str().unwrap();
+        let http = FakeHttp::new()
+            .on(vod, 200, &fixture("dm-metadata-vod.json"))
+            .answer(master, Ok(denied()))
+            .answer(master, Err(Error::Network("reset".into())))
+            .on(master, 200, "#EXTM3U");
+        let playback = resolve_video(&http, "xc3s1pe", None).unwrap();
+        assert_eq!(playback.url, master);
+        assert_eq!(playback.relay, Some(Relay { browser: Some(BROWSER), filter: false }));
+        assert_eq!(http.sent().iter().filter(|r| r.url == master && r.browser == Some(BROWSER)).count(), 3);
+        let refused = FakeHttp::new().on(vod, 200, &fixture("dm-metadata-vod.json")).answer(master, Ok(denied()));
+        assert_eq!(resolve_video(&refused, "xc3s1pe", None), Err(Error::Http(403)));
+        assert_eq!(refused.sent().len(), 2 * ATTEMPTS);
     }
 
     #[test]
