@@ -163,7 +163,6 @@ pub fn resolve(http: &impl Http, storage: &impl Storage, stream: &str) -> Result
     let id = stream.strip_prefix(PREFIX).filter(|id| is_id(id)).ok_or_else(|| bad(&format!("not a video: {stream}")))?;
     let mut answer = entitle(http, &session(http, storage, false)?, id)?;
     if answer.status == 401 {
-        storage.delete(SESSION_KEY);
         answer = entitle(http, &session(http, storage, true)?, id)?;
     }
     let play: Value = serde_json::from_slice(&answer.body).unwrap_or_default();
@@ -191,10 +190,12 @@ pub fn license(http: &impl Http, storage: &impl Storage, request: &LicenseReques
         return Err(bad(&format!("not a Novo19 playback: {}", request.url)));
     };
     let mut response = post(http, url, &request.challenge)?;
-    if matches!(response.status, 400 | 401) {
+    let unreadable = String::from_utf8_lossy(&response.body).contains("SIGNED_MESSAGE");
+    if matches!(response.status, 400 | 401 | 403) && !unreadable {
         let fresh = resolve(http, storage, &format!("{PREFIX}{asset}"))?.drm.map(|d| d.context).unwrap_or_default();
         let fresh: Value = serde_json::from_str(&fresh).unwrap_or_default();
-        response = post(http, fresh["license"].as_str().unwrap_or(url), &request.challenge)?;
+        let fresh = fresh["license"].as_str().ok_or_else(|| bad(&format!("{asset} is no longer protected: play it again")))?;
+        response = post(http, fresh, &request.challenge)?;
     }
     if response.ok() {
         return Ok(response.body);
@@ -506,6 +507,20 @@ mod tests {
         let storage = FakeStorage::new().with(SESSION_KEY, "kept");
         assert_eq!(license(&http, &storage, &license_request(&context)).unwrap(), b"license");
         assert_eq!(http.urls().len(), 3);
+    }
+
+    #[test]
+    fn a_token_refused_with_403_is_renewed_and_a_video_now_clear_says_so() {
+        let context = widevine_context();
+        let http = FakeHttp::new()
+            .on(&format!("{LICENSE}*"), 403, r#"{"httpCode":403,"message":"Expired play token"}"#)
+            .on(&format!("{LICENSE}*"), 200, "license")
+            .on(&entitlement(EPISODE), 200, &fixture("novo19-play-widevine.json"));
+        let storage = FakeStorage::new().with(SESSION_KEY, "kept");
+        assert_eq!(license(&http, &storage, &license_request(&context)).unwrap(), b"license");
+        let clear = FakeHttp::new().on(&format!("{LICENSE}*"), 401, "").on(&entitlement(EPISODE), 200, &fixture("novo19-play-clear.json"));
+        let error = license(&clear, &storage, &license_request(&context)).unwrap_err();
+        assert!(matches!(error, Error::BadResponse(m) if m.contains("no longer protected")));
     }
 
     #[test]
