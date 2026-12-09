@@ -60,9 +60,8 @@ programme instead: its episodes through `provider::episodes`, then its newest br
 `guide` downloads the guide and fails when it lists no programme for a channel of `catalog::EPG_IDS` (84 channels and
 28,328 programmes on 2026-12-05, 82 since INA's went empty and TéléPaese left the catalog).
 
-`replays` loads the catalog and reports the replay listing: its series, movies and groups, the time it took and
-what it keeps (1437 series, 792 movies, 27 groups in 13 s and 32 keys, 1.86 MB in all, on 2026-12-09, arte.tv's
-included). It fails when no France TV page answered.
+`replays` reads France TV's replay listing alone and reports its series, movies and groups, the time it took and
+what it keeps. It fails when no France TV page answered.
 
 `catchup:<channel>` (`catchup:france-2`) asks `provider::catchup_url` for the half hour that started two hours ago,
 passes the master and the playlists through `provider::filter` as the relay would, and fetches the first segment of

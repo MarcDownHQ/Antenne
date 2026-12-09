@@ -15,8 +15,9 @@ as movies. Each plays through the same k7 descriptor and hdfauth signature as th
    France); slash, Okoo (`enfants`), Culturebox (`spectacles-et-culture`) and France TV Sport (`sport`); and the
    category pages (Séries & fictions, Documentaires, Cinéma, Divertissement, Info, Société, Mieux). Every `program`
    item is a series (its `program_path` is the series id), every `unitaire` item a movie (its `si_id` is the
-   movie's id and `stream`), except a `unitaire` numbered as an episode, which its programme lists. A curated
-   programme found there takes the page's poster and description.
+   movie's id and `stream`), numbered or not: most numbered ones carry no programme link and no programme lists
+   them (20 of 22 on 2026-12-09, Public Sénat's and LCP's among them). A curated programme found there takes the
+   page's poster and description.
 
 france.tv has no A-to-Z any more (observed 2026-12-09), so these pages are "all programmes". The category pages have
 sub-category pages (`series-et-fictions_series-policieres` and 54 more) that were left out: 13.6 MB more to read for
@@ -31,8 +32,9 @@ france.tv also hosts, are left out: they are arte.tv's catalogue, which [arte.md
 On 2026-12-09 this gave 1317 programmes and 520 videos (TV5Monde 183 and 122, France 2 109 and 22, Okoo 81 and 7,
 the ten La 1ère groups 339 and 88, ...). Reading the 32 pages takes about 13 s and 30 MB. Each page's trimmed listing
 is kept 6 hours on its own (`ftv:replays:<page>`, on disk): about 1.65 MB in all, none over 210 KB. A page that does
-not answer is not kept and is asked again at the next catalog load; an empty page is not kept either. When no page
-answers, the curated programmes are listed alone: the catalog never fails because of the replays.
+not answer, or answers empty, is kept empty for 10 minutes. After three pages in a row that do not answer, the pages
+not kept are not asked in that load, so a France TV outage costs the catalog three requests rather than 32. When no
+page answers, the curated programmes are listed alone: the catalog never fails because of the replays.
 
 ## Episodes
 
@@ -55,11 +57,10 @@ HLS with `drm` false (LCP, Public Sénat, TV5Monde, France 24, INA, slash, Okoo,
 1ère and its stations, the Cinéma page). k7 asked for no account even for videos france.tv marks `login: true`. A
 video whose descriptor reports `drm` is still an error, as for the lives.
 
-## Not done: catch-up on a live channel
+## Catch-up
 
-Nightglass offers catch-up only from its programme guide, on a past programme of a channel with a `catchup-window`.
-Antenne sends no guide (France TV exposes only what is on now), so `catchup-url` stays an error. The France TV live
-playlists keep the last 4 hours, which is the window catch-up could use once there is a guide.
+Catch-up on the France TV lives cuts a programme out of the live's last 4 hours: see
+[france-tv.md](france-tv.md).
 
 ## Sources
 
