@@ -25,6 +25,7 @@ pub mod rmc;
 pub mod rmcreplay;
 pub mod sites;
 pub mod tf1plus;
+pub mod tv5monde;
 
 #[cfg(test)]
 mod testing;

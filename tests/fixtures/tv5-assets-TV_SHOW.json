@@ -1,0 +1,142 @@
+{
+ "items": [
+  {
+   "assetId": "107626771_74079A",
+   "localized": [
+    {
+     "images": [],
+     "locale": "en",
+     "title": "Pendant que la Terre tourne"
+    },
+    {
+     "description": "Un rendez-vous hebdomadaire pour comprendre ce qui façonne le monde. Avec l'expertise des journalistes de Radio-Canada, l'actualité internationale se décrypte sous tous les angles.\r\rPrésentation : Céline Galipeau",
+     "images": [
+      {
+       "type": "thumbnail",
+       "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107626771_74079A/posters/9965cb916ae02d6b31c96828158f1212/9965cb916ae02d6b31c96828158f1212.jpg"
+      },
+      {
+       "type": "cover",
+       "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107626771_74079A/posters/a7e3433bd86ec2cdcdc4365920260b1e/a7e3433bd86ec2cdcdc4365920260b1e.jpg"
+      },
+      {
+       "type": "poster",
+       "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107626771_74079A/posters/d0058a7d2ff692208096f92923513a47/d0058a7d2ff692208096f92923513a47.jpg"
+      }
+     ],
+     "locale": "fr",
+     "shortDescription": "Un rendez-vous hebdomadaire pour comprendre ce qui façonne le monde. Avec l'expertise des journalistes de Radio-Canada, l'actualité internationale se décrypte sous tous les angles.",
+     "title": "Pendant que la Terre tourne"
+    }
+   ],
+   "publications": [
+    {
+     "fromDate": "2026-12-04T16:47:30Z",
+     "toDate": "2027-06-01T15:48:00Z"
+    },
+    {
+     "fromDate": "2026-12-06T11:17:30Z",
+     "toDate": "2027-06-01T10:18:00Z"
+    }
+   ],
+   "type": "TV_SHOW",
+   "duration": 2880000,
+   "slugs": [
+    "pendant-que-la-terre-tourne-9"
+   ]
+  },
+  {
+   "assetId": "107624700_74079A",
+   "localized": [
+    {
+     "images": [],
+     "locale": "en",
+     "title": "Les Remarquables"
+    },
+    {
+     "description": "Une formidable aventure humaine et musicale ! BJ Scott et Adrien Devyver se sont lancé le défi de mettre en lumière des artistes porteurs de handicap en créant le groupe Les Remarquables.\r\rPrésentation : Beverly-Jo Scott, Adrien Devyver\rRéalisation : Philippe Ricot (Belgique, 2026)",
+     "images": [
+      {
+       "type": "poster",
+       "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107624700_74079A/posters/2c382b95e26ec2ac7c33ea56f40c48cd/2c382b95e26ec2ac7c33ea56f40c48cd.jpg"
+      },
+      {
+       "type": "cover",
+       "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107624700_74079A/posters/5549f77f273e90808c29e7466e43f6be/5549f77f273e90808c29e7466e43f6be.jpg"
+      },
+      {
+       "type": "thumbnail",
+       "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107624700_74079A/posters/03dbe7decf85b2f1fe22f504c7403def/03dbe7decf85b2f1fe22f504c7403def.jpg"
+      }
+     ],
+     "locale": "fr",
+     "shortDescription": "Une formidable aventure humaine et musicale ! BJ Scott et Adrien Devyver se sont lancé le défi de mettre en lumière des artistes porteurs de handicap en créant le groupe Les Remarquables.",
+     "title": "Les Remarquables"
+    }
+   ],
+   "publications": [
+    {
+     "fromDate": "2026-12-01T23:00:00Z",
+     "toDate": "2028-11-29T23:00:00Z"
+    },
+    {
+     "fromDate": "2026-12-01T23:00:00Z",
+     "toDate": "2028-11-29T23:00:00Z"
+    }
+   ],
+   "type": "TV_SHOW",
+   "duration": 2700000,
+   "slugs": [
+    "les-remarquables"
+   ]
+  },
+  {
+   "assetId": "107623905_74079A",
+   "localized": [
+    {
+     "images": [],
+     "locale": "en",
+     "title": "L'heure du conte autochtone"
+    },
+    {
+     "description": "Sept contes autochtones du Canada sont mis en images et en musique. Un voyage au coeur de légendes ancestrales qui célèbrent la nature, les animaux et la richesse des cultures des Premières Nations.\r\rPrésentation : Aïcha Bastien N'Diaye\rD'après le recueil « Contes de la Tortue »",
+     "images": [
+      {
+       "type": "poster",
+       "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107623905_74079A/posters/5886c32f0ff0ae851618fe54e8ec155b/5886c32f0ff0ae851618fe54e8ec155b.jpg"
+      },
+      {
+       "type": "thumbnail",
+       "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107623905_74079A/posters/47530422ba82107a6ef1ebf4340abc90/47530422ba82107a6ef1ebf4340abc90.jpg"
+      },
+      {
+       "type": "cover",
+       "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107623905_74079A/posters/1f6ce8d508ab0baf213ae19910cc2c11/1f6ce8d508ab0baf213ae19910cc2c11.jpg"
+      }
+     ],
+     "locale": "fr",
+     "shortDescription": "Sept contes autochtones du Canada sont mis en images et en musique. Un voyage au coeur de légendes ancestrales qui célèbrent la nature, les animaux et la richesse des cultures des Premières Nations.",
+     "title": "L'heure du conte autochtone"
+    }
+   ],
+   "publications": [
+    {
+     "fromDate": "2026-12-01T23:00:00Z",
+     "toDate": "2029-09-29T22:00:00Z"
+    },
+    {
+     "fromDate": "2026-12-01T23:00:00Z",
+     "toDate": "2029-09-29T22:00:00Z"
+    }
+   ],
+   "type": "TV_SHOW",
+   "duration": 300000,
+   "slugs": [
+    "l-heure-du-conte-autochtone"
+   ]
+  }
+ ],
+ "pageNumber": 1,
+ "pageSize": 100,
+ "totalCount": 724
+}

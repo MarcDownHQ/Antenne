@@ -50,3 +50,10 @@ player metadata; they keep a few videos or playlists each (descriptions cut to 1
 listing's cases: a programme seen twice or once, extracts, generic tags, an old or near-empty playlist, a duplicate
 name. The t18.fr ones (`t18-*`) are from the same day: three cards of the Docs page, a programme's replays API page
 cut to three, and the player tag of a replay's page.
+
+The TV5Monde Plus answers (`tv5-*.json`) were captured on 2026-12-09 from `api.tv5mondeplus.com`: the first page of
+films and of programmes published for France, cut to three items each, their `localized` to French and English
+and their images to the poster, cover, thumbnail and other ones; the seasons with their episodes of a documentary
+series (two seasons), Le journal de France 2 (three seasons sharing `2026`) and a programme with an empty season, two
+episodes a season; a film's play answer, its license addresses' `ls_session` replaced by `JWT`; an anonymous session
+answer with its token replaced.

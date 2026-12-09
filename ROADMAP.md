@@ -66,6 +66,9 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
       Red Bee Media's entitlement with an anonymous session, clear HLS or Widevine DASH with its license relayed.
 - [x] Dailymotion replays of LCP, Public Sénat, L'Équipe, CNews and T18: programmes from the accounts' playlists,
       tags or titles and from t18.fr's pages, kept 6 hours; each video's master through the relay at play time.
+- [x] TV5Monde Plus replays: Red Bee's catalogue as published for France, kept 6 hours; each video's Widevine DASH
+      with an anonymous session, the license relayed with the play's own address. France 24 is left out: its site
+      plays everything from YouTube.
 - [x] Catch-up (`catchup-url`) on the ten France TV lives that keep 4 hours, cut to the guide's programme by the
       relay's filter.
 
@@ -79,5 +82,6 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
 - The other DRM or sign-in channels (the myCanal subscriber channels) for now: each is its own sign-in to build.
   canalplus.com's other free channels (CANAL+ en clair, CNews Prime, Europe 1 TV, Sport+, After Foot TV, CANAL+LIVE
   19, Red Bull TV) are listed in [brain/features/canalplus.md](brain/features/canalplus.md) and not planned.
-- YouTube lives (RTL, TV7 Bordeaux, LMTV, TLC, TV Vendée): getting HLS out of YouTube is its own problem.
+- YouTube lives (RTL, TV7 Bordeaux, LMTV, TLC, TV Vendée) and France 24's replays: getting HLS out of YouTube is its
+  own problem.
 - Twitch (TL7's event channel).

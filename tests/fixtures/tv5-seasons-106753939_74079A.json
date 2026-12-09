@@ -1,0 +1,230 @@
+{
+ "items": [
+  {
+   "episodeCount": 2,
+   "episodes": [
+    {
+     "assetId": "107597814_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "EDITION DU 05/12/2026 - 13H"
+      },
+      {
+       "images": [],
+       "locale": "fr",
+       "title": "EDITION DU 05/12/2026 - 13H"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-12-05T13:15:00Z",
+       "toDate": "2026-12-12T13:15:00Z"
+      }
+     ],
+     "duration": 895640,
+     "episode": "12"
+    },
+    {
+     "assetId": "107597815_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "EDITION DU 06/12/2026 - 13H"
+      },
+      {
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107597815_74079A/posters/f72c6497f9623efef91ee715c477f34c/f72c6497f9623efef91ee715c477f34c.jpg"
+        }
+       ],
+       "locale": "fr",
+       "title": "EDITION DU 06/12/2026 - 13H"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-12-06T13:14:00Z",
+       "toDate": "2026-12-13T13:14:00Z"
+      },
+      {
+       "fromDate": "2026-12-06T15:15:00Z",
+       "toDate": "2026-12-13T15:15:00Z"
+      }
+     ],
+     "duration": 857400,
+     "episode": "13"
+    }
+   ],
+   "localized": [
+    {
+     "description": "Le journal télévisé proposé par la rédaction de France 2 (édition de 13h, heure de Paris).",
+     "images": [],
+     "locale": "fr",
+     "title": "2026-2027"
+    }
+   ],
+   "season": "2026",
+   "seasonId": "107597798_74079A"
+  },
+  {
+   "episodeCount": 4,
+   "episodes": [
+    {
+     "assetId": "107597577_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "EDITION DU 02/12/2026 - 20H"
+      },
+      {
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107597577_74079A/posters/af1005d4d3075fe8de1972785c5c0459/af1005d4d3075fe8de1972785c5c0459.jpg"
+        }
+       ],
+       "locale": "fr",
+       "title": "EDITION DU 02/12/2026 - 20H"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-12-02T20:00:00Z",
+       "toDate": "2026-12-09T20:00:00Z"
+      },
+      {
+       "fromDate": "2026-12-02T20:00:00Z",
+       "toDate": "2026-12-09T20:00:00Z"
+      }
+     ],
+     "duration": 1816760,
+     "episode": "23"
+    },
+    {
+     "assetId": "107597578_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "EDITION DU 03/12/2026 - 20H"
+      },
+      {
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107597578_74079A/posters/493269e8b5855989fc90993035a59640/493269e8b5855989fc90993035a59640.jpg"
+        }
+       ],
+       "locale": "fr",
+       "title": "EDITION DU 03/12/2026 - 20H"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-12-03T20:00:00Z",
+       "toDate": "2026-12-10T20:00:00Z"
+      },
+      {
+       "fromDate": "2026-12-03T20:00:00Z",
+       "toDate": "2026-12-10T20:00:00Z"
+      }
+     ],
+     "duration": 1852120,
+     "episode": "24"
+    }
+   ],
+   "localized": [
+    {
+     "description": "Le journal télévisé proposé par la rédaction de France 2 (édition de 20h, heure de Paris).",
+     "images": [],
+     "locale": "fr",
+     "title": "2026-2027-LUN-JEU"
+    }
+   ],
+   "season": "2026",
+   "seasonId": "107597553_74079A"
+  },
+  {
+   "episodeCount": 3,
+   "episodes": [
+    {
+     "assetId": "107597660_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "EDITION DU 04/12/2026 - 20H"
+      },
+      {
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107597660_74079A/posters/caa89779223e635efc5eaa7c44a64475/caa89779223e635efc5eaa7c44a64475.jpg"
+        }
+       ],
+       "locale": "fr",
+       "title": "EDITION DU 04/12/2026 - 20H"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-12-04T19:56:00Z",
+       "toDate": "2026-12-11T19:56:00Z"
+      },
+      {
+       "fromDate": "2026-12-04T19:56:00Z",
+       "toDate": "2026-12-11T19:56:00Z"
+      }
+     ],
+     "duration": 1494920,
+     "episode": "17"
+    },
+    {
+     "assetId": "107597661_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "EDITION DU 05/12/2026 - 20H"
+      },
+      {
+       "images": [],
+       "locale": "fr",
+       "title": "EDITION DU 05/12/2026 - 20H"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-12-05T19:56:00Z",
+       "toDate": "2026-12-12T19:56:00Z"
+      },
+      {
+       "fromDate": "2026-12-05T22:10:00Z",
+       "toDate": "2026-12-12T22:10:00Z"
+      }
+     ],
+     "duration": 1542080,
+     "episode": "18"
+    }
+   ],
+   "localized": [
+    {
+     "description": "Le journal télévisé proposé par la rédaction de France 2 (édition de 20h, heure de Paris).",
+     "images": [],
+     "locale": "fr",
+     "title": "2026-2027-VEN-DIM"
+    }
+   ],
+   "season": "2026",
+   "seasonId": "107597643_74079A"
+  }
+ ],
+ "pageNumber": 1,
+ "pageSize": 100,
+ "totalCount": 3
+}

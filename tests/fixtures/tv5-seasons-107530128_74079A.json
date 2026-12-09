@@ -1,0 +1,173 @@
+{
+ "items": [
+  {
+   "episodeCount": 6,
+   "episodes": [
+    {
+     "assetId": "107520937_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "Majorca (1)"
+      },
+      {
+       "description": "Majorque (1)\r\rViola et Jan parcourent Majorque à la rencontre d'artistes et de locaux. À Campos, ils visitent une maison historique restaurée, puis une « finca » rénovée par un couple suisse. \r\rPrésentation : Viola Tami, Jan Fitze",
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107520937_74079A/posters/618e21cdb929a9066afdfd764f82c34a/618e21cdb929a9066afdfd764f82c34a.jpg"
+        }
+       ],
+       "locale": "fr",
+       "shortDescription": "Viola et Jan parcourent Majorque à la rencontre d'artistes et de locaux. À Campos, ils visitent une maison historique restaurée, puis une « finca » rénovée par un couple suisse.",
+       "title": "Majorque (1)"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2025-12-02T23:00:00Z",
+       "toDate": "2029-10-31T22:59:59Z"
+      },
+      {
+       "fromDate": "2025-12-02T23:00:00Z",
+       "toDate": "2029-10-31T22:59:59Z"
+      }
+     ],
+     "duration": 1575520,
+     "episode": "1"
+    },
+    {
+     "assetId": "107520938_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "Majorca (2)"
+      },
+      {
+       "description": "Majorque (2)\r\rViola et Jan explorent des lieux uniques à Majorque. À Santanyí, ils découvrent le « Garden of Tolerance ». Puis ils explorent les jardins luxuriants d'Hélène Alice Lindgens.\r\rPrésentation : Viola Tami, Jan Fitze",
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107520938_74079A/posters/24935a8664609e06639fc37b80f7b29c/24935a8664609e06639fc37b80f7b29c.jpg"
+        }
+       ],
+       "locale": "fr",
+       "shortDescription": "Viola et Jan explorent des lieux uniques à Majorque. À Santanyí, ils découvrent le « Garden of Tolerance ». Puis ils explorent les jardins luxuriants d'Hélène Alice Lindgens.",
+       "title": "Majorque (2)"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2025-12-02T23:00:00Z",
+       "toDate": "2029-10-31T22:59:59Z"
+      },
+      {
+       "fromDate": "2025-12-02T23:00:00Z",
+       "toDate": "2029-10-31T22:59:59Z"
+      }
+     ],
+     "duration": 1561200,
+     "episode": "2"
+    }
+   ],
+   "localized": [
+    {
+     "description": "Viola et Jan continuent de vous dénicher des maisons insolites, des formes d'habitat qui interpellent et interrogent, et partent à la rencontre de leurs propriétaires. Mais cette fois, au-delà des frontières de la Suisse. Pour ces émissions spéciales, direction Majorque, la Thaïlande et l'Allemagne !\r\rPrésentation : Viola Tami, Jan Fitze",
+     "images": [],
+     "locale": "fr",
+     "title": "1"
+    }
+   ],
+   "season": "1",
+   "seasonId": "107520829_74079A"
+  },
+  {
+   "episodeCount": 4,
+   "episodes": [
+    {
+     "assetId": "107586375_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "Netherlands (1)"
+      },
+      {
+       "description": "Pays-Bas (1)\r\rViola et Jan continuent de vous dénicher des maisons insolites hors des frontières suisses. Direction Rotterdam, aux Pays-Bas. Au programme des visites : une maison avec un moulin à vent et les maisons cubes de l'architecte Piet Blom.\r\rPrésentation : Viola Tami, Jan Fitze",
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107586375_74079A/posters/c10cc105014ebd9f7e0a68dff72a4497/c10cc105014ebd9f7e0a68dff72a4497.jpg"
+        }
+       ],
+       "locale": "fr",
+       "shortDescription": "Viola et Jan continuent de vous dénicher des maisons insolites hors des frontières suisses. Direction Rotterdam, aux Pays-Bas. Au programme des visites : une maison avec un moulin à vent et les maisons cubes de l'architecte Piet Blom.",
+       "title": "Pays-Bas (1)"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-11-03T23:00:00Z",
+       "toDate": "2030-06-29T22:00:00Z"
+      },
+      {
+       "fromDate": "2026-11-03T23:00:00Z",
+       "toDate": "2030-06-29T22:00:00Z"
+      }
+     ],
+     "duration": 1464600,
+     "episode": "1"
+    },
+    {
+     "assetId": "107586376_74079A",
+     "localized": [
+      {
+       "images": [],
+       "locale": "en",
+       "title": "Netherlands (2)"
+      },
+      {
+       "description": "Pays-Bas (2)\r\rViola et Jan poursuivent leur périple aux Pays-Bas. Au programme : une nuit en forêt, une église transformée, une immersion au centre-ville d'Amsterdam pour la fête du Roi avec la visite d'une maison vieille de 300 ans.\r\rPrésentation : Viola Tami, Jan Fitze",
+       "images": [
+        {
+         "type": "other",
+         "url": "https://assets.tv5mondeplus.com/imagescaler002/tv5monde/tv5mondeplus/assets/107586376_74079A/posters/86541f198bc3f366ccf6373165e5dc21/86541f198bc3f366ccf6373165e5dc21.jpg"
+        }
+       ],
+       "locale": "fr",
+       "shortDescription": "Viola et Jan poursuivent leur périple aux Pays-Bas. Au programme : une nuit en forêt, une église transformée, une immersion au centre-ville d'Amsterdam pour la fête du Roi avec la visite d'une maison vieille de 300 ans.",
+       "title": "Pays-Bas (2)"
+      }
+     ],
+     "publications": [
+      {
+       "fromDate": "2026-11-03T23:00:00Z",
+       "toDate": "2030-06-29T22:00:00Z"
+      },
+      {
+       "fromDate": "2026-11-03T23:00:00Z",
+       "toDate": "2030-06-29T22:00:00Z"
+      }
+     ],
+     "duration": 1679800,
+     "episode": "2"
+    }
+   ],
+   "localized": [
+    {
+     "description": "Viola et Jan continuent de vous dénicher des maisons insolites, des formes d'habitat qui interpellent et interrogent, mais cette fois au-delà des frontières de la Suisse. Pour ces nouvelles émissions spéciales, direction les Pays-Bas et la Californie.\r\rPrésentation : Viola Tami, Jan Fitze",
+     "images": [],
+     "locale": "fr",
+     "title": "2"
+    }
+   ],
+   "season": "2",
+   "seasonId": "107586336_74079A"
+  }
+ ],
+ "pageNumber": 1,
+ "pageSize": 100,
+ "totalCount": 2
+}
