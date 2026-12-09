@@ -1,0 +1,254 @@
+{
+ "value": {
+  "code": "SER",
+  "zones": [
+   {
+    "code": "series",
+    "title": "Séries",
+    "content": {
+     "data": [
+      {
+       "programId": "RC-028049",
+       "title": "Westend Girl",
+       "subtitle": "Le soupçon comme héritage",
+       "kind": {
+        "code": "TV_SERIES",
+        "isCollection": true
+       },
+       "shortDescription": "Le monde de Ronja s’effondre lorsque ses parents sont arrêtés pour trafic de drogue. Jusqu’où ira-t-elle pour les faire libérer ? Inspirée d’une histoire vraie, la série “Westend Girl”  est un mélange décoiffant de thriller et de récit d’apprentissage.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/AzykPRPc7xXceg24i7LT44/__SIZE__"
+       },
+       "duration": null,
+       "availability": null,
+       "episodeInfo": null
+      },
+      {
+       "programId": "RC-028051",
+       "title": "Mix Tape",
+       "subtitle": "Un refrain pour se retrouver",
+       "kind": {
+        "code": "TV_SERIES",
+        "isCollection": true
+       },
+       "shortDescription": "Angleterre, années 1980. Daniel et Alison sont amoureux et fans de musique. Mais la vie va les séparer jusqu’à des retrouvailles vingt-six ans plus tard. Romance nostalgique, rythmée par une formidable BO New Wave, la série “Mix Tape” dépeint aussi avec réalisme un milieu prolétaire miné par la violence et l’alcoolisme.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/T4oyFkGA7YzJHugGPTYRYL/__SIZE__?type=TEXT"
+       },
+       "duration": null,
+       "availability": null,
+       "episodeInfo": null
+      },
+      {
+       "programId": "RC-027966",
+       "title": "Beforeigners",
+       "subtitle": "Le choc des époques",
+       "kind": {
+        "code": "TV_SERIES",
+        "isCollection": true
+       },
+       "shortDescription": "Dans un futur proche, des réfugiés qui ont franchi les frontières du temps affluent dans le monde entier. À Oslo, en enquêtant sur le meurtre d’une de ces \"passétrangères\", un policier dépressif et une jeune recrue, ex-guerrière viking, vont découvrir une vaste conspiration. Entre Nordic Noir et satire SF, l'intégrale d'une ingénieuse dystopie à suspense.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/CxMskfTnb8FF7c5MMCxvc4/__SIZE__?type=TEXT"
+       },
+       "duration": null,
+       "availability": null,
+       "episodeInfo": null
+      },
+      {
+       "programId": null,
+       "title": "La newsletter ARTE",
+       "subtitle": "Les nouveautés séries chaque semaine dans votre boîte mail",
+       "kind": {
+        "code": "EXTERNAL",
+        "isCollection": false
+       },
+       "shortDescription": null,
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/3DrNhZ9AWzprxKsKQpzTp7/__SIZE__"
+       },
+       "duration": null,
+       "availability": null,
+       "episodeInfo": null
+      }
+     ],
+     "pagination": null
+    }
+   },
+   {
+    "code": "magazines",
+    "title": "Émissions",
+    "content": {
+     "data": [
+      {
+       "programId": "RC-014085",
+       "title": "ARTE Journal",
+       "subtitle": "Le JT de l'actualité internationale",
+       "kind": {
+        "code": "MAGAZINE",
+        "isCollection": true
+       },
+       "shortDescription": "Chaque jour à 19h45, la rédaction franco-allemande d’ARTE Journal propose une approche européenne et culturelle de l’actualité. ",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/zbmzU3SBEazoukgWt6yBQa/__SIZE__?type=TEXT"
+       },
+       "duration": null,
+       "availability": null,
+       "episodeInfo": null
+      },
+      {
+       "programId": "RC-014077",
+       "title": "28 minutes",
+       "subtitle": "Vous avez rendez-vous avec l'actualité",
+       "kind": {
+        "code": "MAGAZINE",
+        "isCollection": true
+       },
+       "shortDescription": "\"28 minutes\" est le magazine d’actualité d’ARTE, présenté par Elisabeth Quin du lundi au jeudi à 20h05. Renaud Dély est aux commandes de l'émission le vendredi et le samedi. ",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/EZ7fhi7F9KPw9gxaQSLDWf/__SIZE__?type=TEXT"
+       },
+       "duration": null,
+       "availability": null,
+       "episodeInfo": null
+      },
+      {
+       "programId": "RC-015945",
+       "title": "Dans le Club",
+       "subtitle": "Le rendez-vous rap d'ARTE Concert",
+       "kind": {
+        "code": "TOPIC",
+        "isCollection": true
+       },
+       "shortDescription": "ARTE Dans le Club, c'est le rendez-vous rap d'ARTE Concert. Le concept ? Fédérer les scènes rap d'hier et d'aujourd'hui, de France et d'ailleurs.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/eqjvFdhM9MfivWFdJVTKEc/__SIZE__?type=TEXT"
+       },
+       "duration": null,
+       "availability": null,
+       "episodeInfo": null
+      }
+     ],
+     "pagination": null
+    }
+   },
+   {
+    "code": "films",
+    "title": "Films",
+    "content": {
+     "data": [
+      {
+       "programId": "132608-000-A",
+       "title": "Shanghai Blues",
+       "subtitle": "Un film où les femmes sont reines",
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "Durant la guerre sino-japonaise, Gwok-man et Aak-suk se promettent de se revoir après la fin du conflit. Dix ans plus tard, chacun vit sa vie à Shanghai... Avec cette comédie romantique et burlesque autour d'un triangle amoureux, Tsui Hark signe un hommage plein de charme au cinéma de Shanghai des années 1930.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/M5Hf38453fGPoCukT46NGL/__SIZE__"
+       },
+       "duration": 5900,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-12-05T04:00:00Z",
+        "end": "2027-12-01T04:00:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": null
+      },
+      {
+       "programId": "044534-000-A",
+       "title": "Le choix des armes",
+       "subtitle": "Un polar signé Alain Corneau ",
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "Un fugitif incontrôlable se réfugie chez un truand repenti... Orchestré par Alain Corneau, un polar sec et tragique interprété par des solistes virtuoses : Catherine Deneuve, Yves Montand, Gérard Depardieu, Gérard Lanvin et Michel Galabru.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/6oM69br2uom9YCjCqDTjPQ/__SIZE__?type=TEXT"
+       },
+       "duration": 7775,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-12-07T04:00:00Z",
+        "end": "2026-12-22T04:00:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": null
+      },
+      {
+       "programId": "127960-000-A",
+       "title": "Flow",
+       "subtitle": "Le chat qui n’avait plus peur de l’eau",
+       "kind": {
+        "code": "SHOW",
+        "isCollection": false
+       },
+       "shortDescription": "Dans un monde où les humains ont disparu, un petit matou noir, fuyant des inondations dévastatrices, se retrouve sur une embarcation de fortune peuplée d’animaux avec lesquels il va devoir collaborer pour survivre… Merveille d’animation, une odyssée sensorielle qui a remporté l’Oscar du meilleur film d’animation et un immense succès public.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/QfaDfM4WAgSvLz3mhhM6kH/__SIZE__?type=TEXT"
+       },
+       "duration": 4878,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-11-23T04:00:00Z",
+        "end": "2027-01-28T04:00:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": null
+      },
+      {
+       "programId": "136745-000-A",
+       "title": "Les humanitaires, des cibles en zones de conflit ?",
+       "subtitle": null,
+       "kind": {
+        "code": "BONUS",
+        "isCollection": false
+       },
+       "shortDescription": "Le 28 novembre 2026, deux employés de Médecins sans frontières ont été tués dans la bande de Gaza lors d'une frappe israélienne. Sur le terrain, les ONG dénoncent des conditions de plus en plus dangereuses pour mener à bien leurs missions, alors que l'on compte plus de 130 conflits en cours aujourd'hui. A l'occasion de la Conférence internationale de haut niveau sur l'humanité en période de guerre, en Jordanie, ces organisations appellent à renforcer le droit international humanitaire.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/vo4i9PgMQZhEJj4xEfnpq/__SIZE__?type=TEXT"
+       },
+       "duration": 118,
+       "availability": {
+        "type": "VOD",
+        "start": "2026-12-07T18:59:00Z",
+        "end": "2026-12-14T19:00:00Z",
+        "hasVideoStreams": true
+       },
+       "episodeInfo": null
+      },
+      {
+       "programId": "RC-028049",
+       "title": "Westend Girl",
+       "subtitle": "Le soupçon comme héritage",
+       "kind": {
+        "code": "TV_SERIES",
+        "isCollection": true
+       },
+       "shortDescription": "Le monde de Ronja s’effondre lorsque ses parents sont arrêtés pour trafic de drogue. Jusqu’où ira-t-elle pour les faire libérer ? Inspirée d’une histoire vraie, la série “Westend Girl”  est un mélange décoiffant de thriller et de récit d’apprentissage.",
+       "mainImage": {
+        "url": "https://api-cdn.arte.tv/img/v2/image/AzykPRPc7xXceg24i7LT44/__SIZE__"
+       },
+       "duration": null,
+       "availability": null,
+       "episodeInfo": null
+      }
+     ],
+     "pagination": null
+    }
+   },
+   {
+    "code": "favorites",
+    "title": "Ma liste",
+    "content": {
+     "data": [],
+     "pagination": null
+    }
+   }
+  ]
+ }
+}

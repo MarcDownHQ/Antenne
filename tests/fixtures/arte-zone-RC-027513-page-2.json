@@ -1,0 +1,67 @@
+{
+ "data": [
+  {
+   "programId": "044639-029-A",
+   "title": "Twin Peaks - Saison 2 (21/22)",
+   "subtitle": "Miss Twin Peaks",
+   "kind": {
+    "code": "SHOW",
+    "isCollection": false
+   },
+   "shortDescription": "Ayant résolu le meurtre de Laura Palmer, l'agent Cooper doit faire face à une nouvelle menace en la personne de Windom Earle, son ancien coéquipier et mentor, devenu tueur en série… Vingt-et-unième épisode : Cooper confie à Truman qu’il a “vu” Bob au moment du décès de Josie ; le concours de Miss Twin Peaks bascule dans la terreur.",
+   "mainImage": {
+    "url": "https://api-cdn.arte.tv/img/v2/image/Q3SNK2bBCfMJD5Na6LBmZU/__SIZE__"
+   },
+   "duration": 2664,
+   "availability": {
+    "type": "VOD",
+    "start": "2026-01-07T23:01:00Z",
+    "end": "2026-12-19T22:59:00Z",
+    "hasVideoStreams": true
+   },
+   "episodeInfo": {
+    "season": 2,
+    "episode": 21,
+    "absoluteEpisode": 29,
+    "totalEpisodes": 22
+   }
+  },
+  {
+   "programId": "044639-030-A",
+   "title": "Twin Peaks - Saison 2 (22/22)",
+   "subtitle": "Au-delà de la vie et de la mort",
+   "kind": {
+    "code": "SHOW",
+    "isCollection": false
+   },
+   "shortDescription": "Ayant résolu le meurtre de Laura Palmer, l'agent Cooper doit faire face à une nouvelle menace en la personne de Windom Earle, son ancien coéquipier et mentor, devenu tueur en série… Dernier épisode de la saison 2 : pour sauver celle qu'il aime, l'agent Cooper suit Windom Earle dans les profondeurs de la Loge noire.",
+   "mainImage": {
+    "url": "https://api-cdn.arte.tv/img/v2/image/XRXPL8XWuf3xvWaY5xzvd4/__SIZE__"
+   },
+   "duration": 2901,
+   "availability": {
+    "type": "VOD",
+    "start": "2026-01-07T23:01:00Z",
+    "end": "2026-12-19T22:59:00Z",
+    "hasVideoStreams": true
+   },
+   "episodeInfo": {
+    "season": 2,
+    "episode": 22,
+    "absoluteEpisode": 30,
+    "totalEpisodes": 22
+   }
+  }
+ ],
+ "pagination": {
+  "links": {
+   "first": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/b9e66f89-9337-4d4c-b9ee-965083d8e013/content?authorizedCountry=FR&collectionId=RC-027513&page=1&pageId=collection&subCollectionId=RC-027515&type=collection",
+   "last": "https://api-cdn.arte.tv/api/emac/v4/fr/app/zones/b9e66f89-9337-4d4c-b9ee-965083d8e013/content?authorizedCountry=FR&collectionId=RC-027513&page=2&pageId=collection&subCollectionId=RC-027515&type=collection",
+   "next": null
+  },
+  "page": 2,
+  "pages": 2,
+  "totalCount": 22,
+  "maxPages": 10
+ }
+}
