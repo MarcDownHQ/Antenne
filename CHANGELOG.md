@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-09
+
 ### Added
 
 - RMC BFM Play replays: the programmes of RMC Story, RMC Découverte, RMC Life, BFMTV, BFM Business, Tech & Co, RMC
