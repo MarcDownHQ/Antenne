@@ -1,4 +1,4 @@
-//! The records of `wit/provider.wit` the plugin produces, as plain Rust.
+//! The records of the Nightglass contract the plugin produces, as plain Rust.
 
 pub type Config = Vec<(String, String)>;
 

@@ -1,4 +1,4 @@
-//! What the plugin needs from its host: `http` and `storage` of `wit/provider.wit`, as traits, so the logic runs
+//! What the plugin needs from its host: `http` and `storage` of the Nightglass contract, as traits, so the logic runs
 //! natively against fakes and recorded answers.
 
 use crate::model::{Browser, Error};
