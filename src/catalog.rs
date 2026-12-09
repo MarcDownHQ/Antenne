@@ -498,8 +498,10 @@ pub fn find(id: &str) -> Option<&'static Entry> {
 }
 
 pub fn load() -> Catalog {
-    let channels = CHANNELS
-        .iter()
+    let mut entries: Vec<&Entry> = CHANNELS.iter().collect();
+    entries.sort_by_key(|e| e.number.unwrap_or(i64::MAX));
+    let channels = entries
+        .into_iter()
         .map(|e| Channel {
             id: e.id.into(),
             name: e.name.into(),
