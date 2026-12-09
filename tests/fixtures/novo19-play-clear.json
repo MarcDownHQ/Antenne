@@ -1,0 +1,26 @@
+{
+ "assetId": "OF-00000778-00-0000_565BFFb",
+ "durationInMilliseconds": 2831120,
+ "productId": "anonymous_product_565BFFb",
+ "streamInfo": {
+  "static": true,
+  "live": false,
+  "event": false,
+  "persistent": false,
+  "ssai": false
+ },
+ "formats": [
+  {
+   "format": "DASH",
+   "mediaLocator": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/ouestfrance/novoplus/assets/OF-00000778-00-0000_565BFFb/materials/iJ3jrCozhB_565BFFb/vod-idx.ism/.mpd"
+  },
+  {
+   "format": "HLS",
+   "mediaLocator": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/ouestfrance/novoplus/assets/OF-00000778-00-0000_565BFFb/materials/iJ3jrCozhB_565BFFb/vod-idx.ism/.m3u8"
+  },
+  {
+   "format": "SMOOTHSTREAMING",
+   "mediaLocator": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/ouestfrance/novoplus/assets/OF-00000778-00-0000_565BFFb/materials/iJ3jrCozhB_565BFFb/vod-idx.ism/Manifest"
+  }
+ ]
+}

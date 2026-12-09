@@ -1,0 +1,32 @@
+{
+ "page": {
+  "type": "RAILS",
+  "id": "sport",
+  "title": " Sport",
+  "rails": [
+   {
+    "id": "6d8b6aee-0fdc-44af-b685-59635f001ff1",
+    "type": "CAROUSEL",
+    "title": "Tous les programmes Sport",
+    "src": "/api/1/public/frontends/web/pages/sport/sections/6d8b6aee-0fdc-44af-b685-59635f001ff1/tiles"
+   },
+   {
+    "id": "cb7bdfea-0cd9-4298-9682-6404368cf916",
+    "type": "CAROUSEL",
+    "title": "Cyclisme - FDJ United Series",
+    "src": "/api/1/public/frontends/web/pages/sport/sections/cb7bdfea-0cd9-4298-9682-6404368cf916/tiles"
+   },
+   {
+    "id": "99f5f78d-f8cf-4ba6-bed7-10eb9c069c45",
+    "type": "CAROUSEL",
+    "title": "Dans les coulisses de la FDJ United Series",
+    "src": "/api/1/public/frontends/web/pages/sport/sections/99f5f78d-f8cf-4ba6-bed7-10eb9c069c45/tiles"
+   },
+   {
+    "id": "f6a789ee-7e88-49c4-89ff-d4ef6ab044ce",
+    "type": "CAROUSEL",
+    "src": "/api/1/public/frontends/web/pages/sport/sections/f6a789ee-7e88-49c4-89ff-d4ef6ab044ce/tiles"
+   }
+  ]
+ }
+}

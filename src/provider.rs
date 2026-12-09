@@ -3,7 +3,7 @@
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
 use crate::model::{Catalog, Config, Episode, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo, Relay};
-use crate::{arte, bfm, canalplus, catchup, dailymotion, francetv, hls, m6plus, m6replay, replays, rmc, rmcreplay, sites, tf1plus};
+use crate::{arte, bfm, canalplus, catchup, dailymotion, francetv, hls, m6plus, m6replay, novo19, replays, rmc, rmcreplay, sites, tf1plus};
 
 pub const ID: &str = "antenne";
 pub const NAME: &str = "Antenne";
@@ -17,7 +17,7 @@ pub fn describe() -> ProviderInfo {
     }
 }
 
-/// The compiled-in channels, then the France TV, arte.tv, RMC BFM Play and M6+ replays their listings give.
+/// The compiled-in channels, then the France TV, arte.tv, RMC BFM Play, M6+ and Novo19 replays their listings give.
 pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) -> Result<Catalog, Error> {
     let (mut series, mut movies) = replays::listing(http, storage);
     let (arte_series, arte_movies) = arte::listing(http, storage);
@@ -29,6 +29,9 @@ pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) 
     let (m6_series, m6_movies) = m6replay::listing(http, storage, now());
     series.extend(m6_series);
     movies.extend(m6_movies);
+    let (novo19_series, novo19_movies) = novo19::listing(http, storage);
+    series.extend(novo19_series);
+    movies.extend(novo19_movies);
     Ok(Catalog { movies, series, ..catalog::load() })
 }
 
@@ -82,7 +85,7 @@ fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i6
     Ok(Playback { url: catchup::mark(&live.url, start, end), relay: Some(Relay { browser: None, filter: true }), ..live })
 }
 
-/// The broadcasts of a France TV programme, or the videos of an arte.tv, RMC BFM Play or M6+ one, listed as a series.
+/// The broadcasts of a France TV programme, or the videos of an arte.tv, RMC BFM Play, M6+ or Novo19 one, listed as a series.
 pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     if arte::owns(series) {
         return arte::episodes(http, series);
@@ -92,6 +95,9 @@ pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     }
     if m6replay::owns(series) {
         return m6replay::episodes(http, series);
+    }
+    if novo19::owns(series) {
+        return novo19::episodes(http, series);
     }
     replays::episodes(http, series)
 }
@@ -107,6 +113,9 @@ pub fn video_url(http: &impl Http, storage: &impl Storage, video: &str) -> Resul
     if m6replay::owns(video) {
         return m6replay::resolve(http, storage, video, now());
     }
+    if novo19::owns(video) {
+        return novo19::resolve(http, storage, video);
+    }
     if !replays::is_video(video) {
         return Err(Error::BadResponse(format!("not a France TV video: {video}")));
     }
@@ -120,6 +129,8 @@ pub fn license(http: &impl Http, storage: &impl Storage, _config: &Config, reque
         rmc::license(http, storage, request, now())
     } else if context["service"] == canalplus::SERVICE {
         canalplus::license(http, request, now_ms())
+    } else if context["service"] == novo19::SERVICE {
+        novo19::license(http, storage, request)
     } else {
         m6plus::license(http, storage, request, now())
     }
@@ -329,6 +340,30 @@ mod tests {
         assert_eq!(license(&http, &storage, &Vec::new(), &request), Ok(vec![8, 2]));
         assert!(http.urls().last().is_some_and(|u| u.ends_with("/providers/Widevine/jobs/GetLicence")));
         assert!(storage.values.borrow().is_empty());
+    }
+
+    #[test]
+    fn a_novo19_video_resolves_to_a_widevine_dash_and_gets_its_license() {
+        let http = FakeHttp::new()
+            .on(
+                "https://exposure.api.redbee.live/v2/customer/OuestFrance/businessunit/novoplus/auth/*",
+                200,
+                &fixture("novo19-anonymous.json"),
+            )
+            .on("https://exposure.api.redbee.live/v2/customer/*", 200, &fixture("novo19-play-widevine.json"))
+            .on("https://exposure.api.redbee.live/v2/license/*", 200, "license");
+        let storage = FakeStorage::new();
+        let playback = video_url(&http, &storage, "novo19:OF-00001954-05-0014_565BFFb").unwrap();
+        let drm = playback.drm.unwrap();
+        let request =
+            LicenseRequest { kind: crate::model::LicenseKind::Request, challenge: vec![8, 4], url: playback.url, context: drm.context };
+        assert_eq!(license(&http, &storage, &Vec::new(), &request), Ok(b"license".to_vec()));
+        assert!(http.urls().last().is_some_and(|u| u.contains("/novoplus/widevine?")));
+    }
+
+    #[test]
+    fn a_novo19_series_lists_its_videos() {
+        assert!(matches!(episodes(&FakeHttp::new(), "novo19:x"), Err(Error::Network(u)) if u.contains("novo19-bff.ouest-france.fr")));
     }
 
     #[test]

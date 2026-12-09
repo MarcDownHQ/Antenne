@@ -1,0 +1,19 @@
+{
+ "tiles": [
+  {
+   "id": "le-royaume-des-contes_565BFFb",
+   "type": "SERIE",
+   "title": "Le royaume des contes",
+   "description": "Bienvenue au royaume des contes !  Le château des histoires audio enchantées .  \nSur la route des vacances, à la plage ou au moment de dormir, Ouest-France invite  petits et grands à se replonger dans ces grands classiques. Découvrez ou redécouvrez en podcast, l’univers merveilleux des Frères Grimm, de Charles Perrault d’Andersen et pleins d'autres ! \n\n\nEcouter des histoires audio peut aider à développer l'imagination et la créativité de vos enfants, tout en les aidant à rester concentrés et détendus! \n\n\nSi certains datent de plusieurs siècles, les contes sont toujours aussi populaires. La Belle au bois dormant, le Petit Poucet, le Chat Botté… Ces histoires sont connues de toutes et tous, transmises de génération en génération.",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/le-royaume-des-contes_565BFFb/posters/3fc5406c22976bdaa5bf563adb4944c1/3fc5406c22976bdaa5bf563adb4944c1.jpg?w=1500&h=1500&crop=smart"
+   },
+   "href": "/details/le-royaume-des-contes",
+   "source": {
+    "provider": "redbee",
+    "type": "PODCAST",
+    "id": "le-royaume-des-contes_565BFFb"
+   }
+  }
+ ]
+}

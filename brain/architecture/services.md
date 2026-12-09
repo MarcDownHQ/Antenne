@@ -433,6 +433,47 @@ Observed 2026-12-09, from France, with no account and a browser User-Agent.
   (VF, VOSTF, German, audio description) as an audio rendition, up to 1080p. No DRM seen. An unknown id answers
   404 `{"code":404,"message":"Not Found"}`.
 
+## Novo19
+
+Observed 2026-12-09, from France, with no account; the pages through curl, the site's own calls through a headless
+Chromium (no Widevine in it, so its player stops before asking for a stream).
+
+- **The site**: `novo19.fr`, `novo19.tv` and their `www.` redirect to `novo19.ouest-france.fr`, a Next.js site
+  ("StepInTV" backend, signature `core-26.6.2_redbee-26.6.2_novoplus-1.2.4`) on Red Bee Media: customer
+  `OuestFrance`, business unit `novoplus`, Exposure at `https://exposure.api.redbee.live`.
+- **Pages**: `https://novo19-bff.ouest-france.fr/api/1/public/frontends/web/pages/by-path/<path>` (`categories`,
+  `series`, `films`, `sport`, `details/<slug or asset id>`...) answers `{page: {type, id, title, rails, content}}`. A
+  rail has `id`, `type` (`CAROUSEL`, `BANNER`), `title` and `src`, its tiles' address, which answers
+  `{tiles: [...], more?}` with at most ten tiles; `more.href` (`/voir-plus/rail/<page>/<rail id>`) leads to a
+  `MOSAIC` page whose `src`, `.../pages/BFF%7Crail-see-more,rail,<page>,<rail id>/sections/mosaic/tiles`, lists the
+  whole rail (180 tiles for documentaries and magazines). A tile has `id`, `type` (`SERIE`, `VOD`, `EPISODE`,
+  `COLLECTION`, `STATIC`), `title`, `subtitle`, `description`, `thumbnail.src`, `duration` (seconds), `href` and
+  `source: {provider: redbee, type, id}` (`TV_SHOW`, `MOVIE`, `EPISODE`, `PODCAST`, `COLLECTION`); no availability
+  dates. Answers are cached a minute (`cache-control: public, max-age=60`). An unknown path answers 404
+  `CONTENT_NOT_FOUND`.
+- **A series**: `details/<asset id>` works like the slug; `content.type` is `SERIE`, one rail per season ("Saison N",
+  or "Les épisodes") plus `reco`. A season's own mosaic,
+  `.../pages/BFF%7Cseason-see-more,serie,<series id>,<rail id>/sections/mosaic/tiles`, lists it whole (C Jamy's 33
+  episodes); its tiles are `EPISODE` with a subtitle `S<season>E<episode>`, newest first. A season out of its rights
+  window is still a rail, with no tile.
+- **Anonymous session**: `POST /v2/customer/OuestFrance/businessunit/novoplus/auth/anonymous` with
+  `{"device":{"name":"Browser","type":"WEB"},"deviceId":"<uuid>"}` (the `deviceId` is required) answers
+  `{sessionToken, expirationDateTime}`, valid 30 days.
+- **Entitlement**: `GET .../novoplus/entitlement/<asset id>/play` with `Authorization: Bearer <sessionToken>` answers
+  `formats`: `DASH`, `HLS`, `SMOOTHSTREAMING`, each a `mediaLocator` on
+  `5eb46ec-az-westeurope-fsly.cdn.redbee.live/ouestfrance/novoplus/assets/<asset>/materials/<id>/vod-idx.ism/`
+  (Unified Streaming, unsigned) and a `drm` map. A protected video's DASH has `com.widevine.alpha` (license URL, empty
+  `certificateUrl`) and `com.microsoft.playready`; its HLS lists FairPlay, PlayReady and Widevine. A clear video has no `drm`
+  on any format: fMP4 HLS, five variants up to 1080p 25 fps, one AAC 128k rendition. Also `playToken` (an hour),
+  `ads.adMarkers` (a VMAP tag, client-side ads, not stitched), `productId` `anonymous_product_565BFFb`. Without a
+  header 400; a bad session 401 `INVALID_SESSION_TOKEN`; an unknown asset 404 `UNKNOWN_ASSET`. All 172 movies of the
+  catalogue answered an anonymous session: 36 clear, 136 Widevine.
+- **License**: `POST https://exposure.api.redbee.live/v2/license/customer/OuestFrance/businessunit/novoplus/widevine?contentId=<asset>&ls_session=<play token>`
+  with `Content-Type: application/octet-stream` (415 without): a service certificate request (`08 04`) answers 200
+  (702 bytes), a bogus challenge 403 `SIGNED_MESSAGE_PARSE_ERROR`, a forged `ls_session` 400 "Invalid play token". The
+  manifest names Widevine's system id in upper case and carries its PSSH.
+- **Live**: the site's `/player/novo19` is Red Bee's Widevine live, the one TF1+ makes unnecessary.
+
 ## xmltvfr.fr
 
 Observed 2026-12-05. `https://xmltvfr.fr/xmltv.php` lists three guides, each as `.xml`, `.xml.gz`, `.zip` and `.xz`:

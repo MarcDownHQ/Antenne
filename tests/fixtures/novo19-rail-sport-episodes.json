@@ -1,0 +1,21 @@
+{
+ "tiles": [
+  {
+   "id": "OF-00000925-__-0005_565BFFb",
+   "type": "EPISODE",
+   "title": "Cholet Agglo Tour",
+   "subtitle": "S2026E13",
+   "description": "La FDJ United Series, nouveau label de la Coupe de France de cyclisme, réunit 14 grandes courses à travers toute la France, de février à octobre. Une compétition révélatrice de talents, au cœur des territoires, mêlant passion, spectacle et cyclisme de haut niveau.",
+   "thumbnail": {
+    "src": "https://5EB46Ec-az-westeurope-fsly.cdn.redbee.live/imagescaler002/ouestfrance/novoplus/assets/OF-00000925-__-0005_565BFFb/posters/38965b597337a8b5cbeb382d8227c336/38965b597337a8b5cbeb382d8227c336.jpg?w=1920&h=1080&crop=smart"
+   },
+   "duration": 6720,
+   "href": "/details/cyclisme-fdj-united-series-cholet-agglo-tour",
+   "source": {
+    "provider": "redbee",
+    "type": "EPISODE",
+    "id": "OF-00000925-__-0005_565BFFb"
+   }
+  }
+ ]
+}

@@ -16,12 +16,13 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | --- | --- |
 | `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Movie`, `Series`, `Episode`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
 | `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent, random bytes, hex and v4 UUIDs |
-| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play and M6+ replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
+| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play, M6+ and Novo19 replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
 | `catalog` | The compiled-in channel table, its `Source` for each channel, the guide address and the guide id of each channel it covers |
 | `dailymotion` | Metadata, master checks, retries, the ladder memory |
 | `hls` | Master parsing: the one-encoder filter, the tallest variant |
 | `francetv` | Country, k7, hdfauth, the kept signature |
 | `arte` | The arte.tv replay listing, a series' videos by season, a video's HLS master |
+| `novo19` | The Novo19 replay listing, a series' videos by season, a video's clear HLS or Widevine DASH, its license relay |
 | `rmcreplay` | The RMC BFM Play replay listing, a programme's videos, a video played through `rmc` |
 | `replays` | The France TV replay listing (curated, then every france.tv page), a programme's broadcasts, the video ids accepted back |
 | `catchup` | The channels with catch-up, the window mark, cutting a live playlist to a programme |
@@ -64,6 +65,8 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 | `arte:listing` | The trimmed arte.tv listing of six pages | 6 h (10 min when partial), on disk | Six pages of up to 550 KB |
 | `rmc:listing` | The trimmed RMC BFM Play listing of eight channels | 6 h (10 min when partial), on disk | 19 requests, about 370 KB kept |
 | `m6:listing` | The trimmed M6+ replay listing of the four channel pages | 6 h (10 min when partial), on disk | Twelve layout pages, about 3 MB |
+| `novo19:listing` | The trimmed Novo19 listing of its catalogue rails | 6 h (10 min when partial), on disk | Twelve requests |
+| `novo19:session` | Red Bee Media's anonymous session token | 1 day, on disk | Every video needs one; it lasts 30 days |
 | `ftv:country` | The country France TV sees | 6 h, memory | k7 wants it on every call |
 | `bfm:<path>` | The master named by a BFM page | 1 day, on disk | The masters are static; the pages are heavy |
 | `m6:device` | The device id Antenne registers with M6+ | No expiry, on disk | The pairing belongs to it |
@@ -84,6 +87,7 @@ canalplus.com keeps nothing: each play asks for a new anonymous token.
 - [src/model.rs](../../src/model.rs)
 - [src/arte.rs](../../src/arte.rs)
 - [src/m6replay.rs](../../src/m6replay.rs)
+- [src/novo19.rs](../../src/novo19.rs)
 - [src/replays.rs](../../src/replays.rs)
 - [src/rmcreplay.rs](../../src/rmcreplay.rs)
 - [src/host.rs](../../src/host.rs)

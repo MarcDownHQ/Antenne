@@ -1,0 +1,56 @@
+{
+ "page": {
+  "type": "RAILS",
+  "id": "categories",
+  "title": "Catégories",
+  "rails": [
+   {
+    "id": "f6a789ee-7e88-49c4-89ff-d4ef6ab044ce",
+    "type": "CAROUSEL",
+    "src": "/api/1/public/frontends/web/pages/categories/sections/f6a789ee-7e88-49c4-89ff-d4ef6ab044ce/tiles"
+   },
+   {
+    "id": "d9a2e10e-1fe8-44e5-b351-e7820fed634e",
+    "type": "CAROUSEL",
+    "title": "Nos documentaires et magazines",
+    "src": "/api/1/public/frontends/web/pages/categories/sections/d9a2e10e-1fe8-44e5-b351-e7820fed634e/tiles"
+   },
+   {
+    "id": "e2de508e-b99d-43e3-972d-5fe743a14cdf",
+    "type": "CAROUSEL",
+    "title": "Nos séries",
+    "src": "/api/1/public/frontends/web/pages/categories/sections/e2de508e-b99d-43e3-972d-5fe743a14cdf/tiles"
+   },
+   {
+    "id": "f6fe2633-407e-4ebf-8e5b-cf3f883de4a8",
+    "type": "CAROUSEL",
+    "title": "Nos divertissements",
+    "src": "/api/1/public/frontends/web/pages/categories/sections/f6fe2633-407e-4ebf-8e5b-cf3f883de4a8/tiles"
+   },
+   {
+    "id": "6f96ecbf-a71a-48e5-8ad7-013f459f2fa2",
+    "type": "BANNER",
+    "title": "On a de l'info",
+    "src": "/api/1/public/frontends/web/pages/categories/sections/6f96ecbf-a71a-48e5-8ad7-013f459f2fa2/tiles"
+   },
+   {
+    "id": "c3a3337e-7de1-4999-bed9-522aa70b172b",
+    "type": "CAROUSEL",
+    "title": "Nos films",
+    "src": "/api/1/public/frontends/web/pages/categories/sections/c3a3337e-7de1-4999-bed9-522aa70b172b/tiles"
+   },
+   {
+    "id": "61ab6391-408b-42f2-9448-bc409196a2a7",
+    "type": "CAROUSEL",
+    "title": "Nos podcasts",
+    "src": "/api/1/public/frontends/web/pages/categories/sections/61ab6391-408b-42f2-9448-bc409196a2a7/tiles"
+   },
+   {
+    "id": "6d666a9f-0363-4e36-ab0b-13cc3ed02edf",
+    "type": "CAROUSEL",
+    "title": "La sélection Brut",
+    "src": "/api/1/public/frontends/web/pages/categories/sections/6d666a9f-0363-4e36-ab0b-13cc3ed02edf/tiles"
+   }
+  ]
+ }
+}

@@ -62,6 +62,8 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
       as movies; each video played as the lives are, Widevine behind the TV sign-in (playback not yet seen signed in).
 - [x] M6+ replays: the four channel pages' programmes by channel, kept 6 hours; a programme's free videos from the
       TV middleware; Widevine DASH through the lives' pairing and DRMtoday.
+- [x] Novo19 replays: its own platform's catalogue rails, kept 6 hours; seasons whole and in order; each video from
+      Red Bee Media's entitlement with an anonymous session, clear HLS or Widevine DASH with its license relayed.
 - [x] Catch-up (`catchup-url`) on the ten France TV lives that keep 4 hours, cut to the guide's programme by the
       relay's filter.
 

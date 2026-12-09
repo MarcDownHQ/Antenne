@@ -3,9 +3,10 @@
 //! rendition. With the clients the Nightglass host uses: reqwest, or wreq with a browser's handshake when asked.
 //! `replay:<series>` plays the first video of a replay series instead of a channel: a France TV programme
 //! (`replay:france-2_journal-20h00`), an arte.tv one (`replay:arte:RC-014085`), an RMC BFM Play one
-//! (`replay:rmc:default:fip-edito-les-grandes-gueules`) or an M6+ one (`replay:m6:1252`). A replay that needs an
-//! account stops at the sign-in prompt and reports its videos, which counts as a pass: the listing and the prompt
-//! are what can be checked without one.
+//! (`replay:rmc:default:fip-edito-les-grandes-gueules`), an M6+ one (`replay:m6:1252`) or a Novo19 one
+//! (`replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb`). A replay that needs an account stops at the sign-in
+//! prompt and reports its videos, which counts as a pass: the listing and the prompt are what can be checked without
+//! one.
 //! `replays` loads the catalog and reports the replay listing: its programmes, videos and groups, and what it keeps.
 //! `m6-listing` lists the M6+ channel pages, as the catalog does, and fails when they give no programme.
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
@@ -189,7 +190,7 @@ fn dash(text: &str) -> Result<String, String> {
         return Err("the manifest is not DASH".into());
     }
     let count = |needle: &str| text.matches(needle).count();
-    let widevine = text.contains("edef8ba9-79d6-4ace-a3c8-27dcd51d21ed");
+    let widevine = text.to_ascii_lowercase().contains("edef8ba9-79d6-4ace-a3c8-27dcd51d21ed");
     let report =
         format!("DASH, {} adaptation sets, {} representations, Widevine: {widevine}", count("<AdaptationSet"), count("<Representation"));
     if count("<Representation") == 0 { Err(format!("no representations: {report}")) } else { Ok(report) }
@@ -244,6 +245,7 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     picks.push(("francetv-replays", Some("replays")));
     picks.push(("m6-replay", Some("replay:m6:1252")));
     picks.push(("m6-listing", Some("m6-listing")));
+    picks.push(("novo19-replay", Some("replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb")));
     picks.push(("guide", Some("guide")));
     picks.push(("catchup", Some("catchup:france-2")));
     picks
@@ -405,6 +407,7 @@ mod tests {
         assert!(picks.contains(&("francetv-replays", Some("replays"))));
         assert!(picks.contains(&("m6-replay", Some("replay:m6:1252"))));
         assert!(picks.contains(&("m6-listing", Some("m6-listing"))));
+        assert!(picks.contains(&("novo19-replay", Some("replay:novo19:5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb"))));
         assert!(picks.contains(&("guide", Some("guide"))));
         assert!(picks.contains(&("catchup", Some("catchup:france-2"))));
     }

@@ -1,0 +1,38 @@
+{
+ "page": {
+  "type": "DETAILS",
+  "id": "5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb",
+  "title": "Enquête Chrono",
+  "rails": [
+   {
+    "id": "f6201569-748e-42f2-82aa-7821f29d76a4_565BFFb",
+    "type": "CAROUSEL",
+    "title": "Saison 3",
+    "src": "/api/1/public/frontends/web/pages/BFF%7Casset-details-serie,enquete-chrono/sections/f6201569-748e-42f2-82aa-7821f29d76a4_565BFFb/tiles"
+   },
+   {
+    "id": "f62094b9-20c6-461d-b16c-5e88f219e0c0_565BFFb",
+    "type": "CAROUSEL",
+    "title": "Saison 2",
+    "src": "/api/1/public/frontends/web/pages/BFF%7Casset-details-serie,enquete-chrono/sections/f62094b9-20c6-461d-b16c-5e88f219e0c0_565BFFb/tiles"
+   },
+   {
+    "id": "5bb2306c-d122-4093-8c59-5efc95941396_565BFFb",
+    "type": "CAROUSEL",
+    "title": "Saison 1",
+    "src": "/api/1/public/frontends/web/pages/BFF%7Casset-details-serie,enquete-chrono/sections/5bb2306c-d122-4093-8c59-5efc95941396_565BFFb/tiles"
+   },
+   {
+    "id": "reco",
+    "type": "CAROUSEL",
+    "title": "Vous aimerez aussi",
+    "src": "/api/1/public/frontends/web/pages/BFF%7Casset-details-serie,enquete-chrono/sections/reco/tiles"
+   }
+  ],
+  "content": {
+   "id": "5bb49c40-d48a-44de-8256-48fa259ad8b3_565BFFb",
+   "title": "Enquête Chrono",
+   "type": "SERIE"
+  }
+ }
+}

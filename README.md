@@ -2,7 +2,7 @@
 
 # Antenne
 
-French live TV and France TV, arte.tv, RMC BFM Play and M6+ replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
+French live TV and France TV, arte.tv, RMC BFM Play, M6+ and Novo19 replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
 Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 107 French live channels. The national
 public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and
@@ -15,7 +15,8 @@ episode, its films and documentaries as movies. So do arte.tv's: its series and 
 documentaries as movies, every language version in one stream. And RMC BFM Play's: the programmes of its eight channels
 as series, its single films and documentaries as movies, played with the same sign-in as its lives. And M6+'s: the
 programmes of M6, W9, 6ter and Gulli as series and their films as movies, played through the same M6+ pairing as the
-lives.
+lives. And Novo19's, from its own platform: its series and magazines as series, its films and documentaries as movies,
+some clear, most Widevine.
 
 **Status: 0.3.0.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes,
 whose Dailymotion live was off air, and Nouvelle-Calédonie La 1ère, refused from mainland France that evening after
@@ -112,6 +113,8 @@ channel when it is played:
   account; a video plays like an RMC BFM Play live, Widevine HLS behind the TV sign-in.
 - **M6+ replays**: the TV layout of each channel page lists its programmes, the TV middleware their free videos;
   playing one takes the M6+ pairing, the video's Widevine DASH manifest and a DRMtoday token for that video.
+- **Novo19**: its site's backend lists the catalogue; Red Bee Media's API, with an anonymous session, gives a clear
+  HLS or a Widevine DASH whose licenses Antenne relays to Red Bee.
 - **The rest**: Kick, the Equidia racing API, EasyBroadcast, `HDR_VISIO` and Ultimedia players, TV Monaco's API,
   and a few fixed addresses.
 
