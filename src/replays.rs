@@ -11,6 +11,7 @@ const CHANNELS: &[(&str, &str)] =
     &[("france-2", "France 2"), ("france-3", "France 3"), ("france-4", "France 4"), ("france-5", "France 5"), ("franceinfo", "franceinfo")];
 const LISTING_KEY: &str = "ftv:replays";
 const LISTING_FOR: u32 = 6 * 3600;
+const PARTIAL_FOR: u32 = 10 * 60;
 
 /// Listed even when France TV's channel pages don't answer: `(path, name, channel)`.
 pub const CURATED: &[(&str, &str, &str)] = &[
@@ -27,12 +28,14 @@ pub const CURATED: &[(&str, &str, &str)] = &[
 ];
 
 /// The programmes and standalone videos to list: the curated programmes first, then what the channel pages show,
-/// kept for six hours. Without any channel page, the curated programmes alone.
+/// kept for six hours, or ten minutes when a channel page did not answer. Without any channel page, the curated
+/// programmes alone.
 pub fn listing(http: &impl Http, storage: &impl Storage) -> (Vec<Series>, Vec<Movie>) {
     let fetched = storage.get(LISTING_KEY).and_then(|kept| serde_json::from_str::<Vec<Value>>(&kept).ok()).unwrap_or_else(|| {
-        let fetched = fetch(http);
+        let (fetched, complete) = fetch(http);
         if !fetched.is_empty() {
-            let _ = storage.set(LISTING_KEY, &Value::Array(fetched.clone()).to_string(), Some(LISTING_FOR), true);
+            let ttl = if complete { LISTING_FOR } else { PARTIAL_FOR };
+            let _ = storage.set(LISTING_KEY, &Value::Array(fetched.clone()).to_string(), Some(ttl), true);
         }
         fetched
     });
@@ -73,11 +76,16 @@ pub fn listing(http: &impl Http, storage: &impl Storage) -> (Vec<Series>, Vec<Mo
     (series, movies)
 }
 
-/// The programmes and standalone videos of every channel page that answers, trimmed to what the catalog shows.
-fn fetch(http: &impl Http) -> Vec<Value> {
+/// The programmes and standalone videos of every channel page that answers, trimmed to what the catalog shows, and
+/// whether every page answered.
+fn fetch(http: &impl Http) -> (Vec<Value>, bool) {
     let mut found = Vec::new();
+    let mut complete = true;
     for (channel, label) in CHANNELS {
-        let Ok(page) = http.json(&request(&format!("{API}channels/{channel}?platform=apps"))) else { continue };
+        let Ok(page) = http.json(&request(&format!("{API}channels/{channel}?platform=apps"))) else {
+            complete = false;
+            continue;
+        };
         for item in page["collections"].as_array().into_iter().flatten().flat_map(|c| c["items"].as_array().into_iter().flatten()) {
             let poster = image(item, "vignette_3x4");
             let plot = plain(item["description"].as_str());
@@ -99,7 +107,7 @@ fn fetch(http: &impl Http) -> Vec<Value> {
             }
         }
     }
-    found
+    (found, complete)
 }
 
 /// The full broadcasts of a programme, as France TV orders them; its extracts are left out.
@@ -209,7 +217,16 @@ mod tests {
         assert_eq!(movies[0].duration, Some(5378));
         assert!(movies[0].plot.as_deref().unwrap().starts_with("Camille est professeure"));
         let (_, ttl, persist) = storage.value(LISTING_KEY).unwrap();
-        assert_eq!((ttl, persist), (Some(LISTING_FOR), true));
+        assert_eq!((ttl, persist), (Some(PARTIAL_FOR), true));
+    }
+
+    #[test]
+    fn a_complete_listing_is_kept_six_hours() {
+        let storage = FakeStorage::new();
+        let http = CHANNELS.iter().fold(FakeHttp::new(), |http, (c, _)| http.on(&channel(c), 200, &fixture("ftv-channel-france-2.json")));
+        listing(&http, &storage);
+        let (_, ttl, _) = storage.value(LISTING_KEY).unwrap();
+        assert_eq!(ttl, Some(LISTING_FOR));
     }
 
     #[test]
