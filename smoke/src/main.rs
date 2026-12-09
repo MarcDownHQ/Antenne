@@ -7,6 +7,7 @@
 //! account stops at the sign-in prompt and reports its videos, which counts as a pass: the listing and the prompt
 //! are what can be checked without one.
 //! `replays` loads the catalog and reports the replay listing: its programmes, videos and groups, and what it keeps.
+//! `m6-listing` lists the M6+ channel pages, as the catalog does, and fails when they give no programme.
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
 //! `catchup:<channel>` plays the half hour that started two hours ago on a France TV live instead.
 //! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, one replay
@@ -242,6 +243,7 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     picks.push(("francetv-partner-replay", Some("replay:lcp_questions-au-gouvernement")));
     picks.push(("francetv-replays", Some("replays")));
     picks.push(("m6-replay", Some("replay:m6:1252")));
+    picks.push(("m6-listing", Some("m6-listing")));
     picks.push(("guide", Some("guide")));
     picks.push(("catchup", Some("catchup:france-2")));
     picks
@@ -317,6 +319,14 @@ fn run(client: &Client, storage: &Memory, id: &str) -> Result<String, String> {
     }
     if id == "replays" {
         return replays(client);
+    }
+    if id == "m6-listing" {
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+        let (series, movies) = antenne::m6replay::listing(client, storage, now);
+        if series.is_empty() {
+            return Err("the M6+ channel pages gave no programme".into());
+        }
+        return Ok(format!("{} series, {} movies", series.len(), movies.len()));
     }
     if let Some(channel) = id.strip_prefix("catchup:") {
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs().cast_signed());
@@ -394,6 +404,7 @@ mod tests {
         assert!(picks.contains(&("francetv-partner-replay", Some("replay:lcp_questions-au-gouvernement"))));
         assert!(picks.contains(&("francetv-replays", Some("replays"))));
         assert!(picks.contains(&("m6-replay", Some("replay:m6:1252"))));
+        assert!(picks.contains(&("m6-listing", Some("m6-listing"))));
         assert!(picks.contains(&("guide", Some("guide"))));
         assert!(picks.contains(&("catchup", Some("catchup:france-2"))));
     }
