@@ -3,7 +3,7 @@
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
 use crate::model::{Catalog, Config, Episode, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo, Relay};
-use crate::{arte, bfm, canalplus, catchup, dailymotion, francetv, hls, m6plus, replays, rmc, rmcreplay, sites, tf1plus};
+use crate::{arte, bfm, canalplus, catchup, dailymotion, francetv, hls, m6plus, m6replay, replays, rmc, rmcreplay, sites, tf1plus};
 
 pub const ID: &str = "antenne";
 pub const NAME: &str = "Antenne";
@@ -17,7 +17,7 @@ pub fn describe() -> ProviderInfo {
     }
 }
 
-/// The compiled-in channels, then the France TV, arte.tv and RMC BFM Play replays their listings give.
+/// The compiled-in channels, then the France TV, arte.tv, RMC BFM Play and M6+ replays their listings give.
 pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) -> Result<Catalog, Error> {
     let (mut series, mut movies) = replays::listing(http, storage);
     let (arte_series, arte_movies) = arte::listing(http, storage);
@@ -26,6 +26,9 @@ pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) 
     let (rmc_series, rmc_movies) = rmcreplay::listing(http, storage);
     series.extend(rmc_series);
     movies.extend(rmc_movies);
+    let (m6_series, m6_movies) = m6replay::listing(http, storage, now());
+    series.extend(m6_series);
+    movies.extend(m6_movies);
     Ok(Catalog { movies, series, ..catalog::load() })
 }
 
@@ -79,13 +82,16 @@ fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i6
     Ok(Playback { url: catchup::mark(&live.url, start, end), relay: Some(Relay { browser: None, filter: true }), ..live })
 }
 
-/// The broadcasts of a France TV programme, or the videos of an arte.tv or RMC BFM Play one, listed as a series.
+/// The broadcasts of a France TV programme, or the videos of an arte.tv, RMC BFM Play or M6+ one, listed as a series.
 pub fn episodes(http: &impl Http, series: &str) -> Result<Vec<Episode>, Error> {
     if arte::owns(series) {
         return arte::episodes(http, series);
     }
     if rmcreplay::owns(series) {
         return rmcreplay::episodes(http, series);
+    }
+    if m6replay::owns(series) {
+        return m6replay::episodes(http, series);
     }
     replays::episodes(http, series)
 }
@@ -97,6 +103,9 @@ pub fn video_url(http: &impl Http, storage: &impl Storage, video: &str) -> Resul
     }
     if rmcreplay::owns(video) {
         return rmcreplay::resolve(http, storage, video, now());
+    }
+    if m6replay::owns(video) {
+        return m6replay::resolve(http, storage, video, now());
     }
     if !replays::is_video(video) {
         return Err(Error::BadResponse(format!("not a France TV video: {video}")));
@@ -208,6 +217,30 @@ mod tests {
         assert!(catalog.movies.iter().all(|m| m.stream.starts_with("rmc:")));
         assert_eq!(episodes(&http, "rmc:fip:938451661527").unwrap().len(), 3);
         let playback = video_url(&http, &crate::rmc::tests::signed_in(), "rmc:1020991127658").unwrap();
+        assert!(playback.drm.is_some());
+    }
+
+    #[test]
+    fn m6_replays_join_the_catalog_and_resolve_by_their_prefix() {
+        use crate::m6plus::tests::{JWT, paired};
+        let http = FakeHttp::new()
+            .on(JWT, 200, r#"{"token":"anon"}"#)
+            .on("https://layout.6cloud.fr/*", 200, &fixture("m6-layout-m6replay-4.json"))
+            .on(
+                "https://hbbtv.middleware.6play.fr/6play/v2/platforms/smarttv/services/6play/programs/1252/*",
+                200,
+                &fixture("m6-videos-1252.json"),
+            )
+            .on(
+                "https://hbbtv.middleware.6play.fr/6play/v2/platforms/smarttv/services/6play/videos/*",
+                200,
+                &fixture("m6-video-clip_13198583.json"),
+            )
+            .on("https://drm.6cloud.fr/*", 200, r#"{"token":"up"}"#);
+        let catalog = load_catalog(&http, &FakeStorage::new(), &Vec::new()).unwrap();
+        assert_eq!(catalog.movies.iter().filter(|m| m.stream.starts_with("m6:")).count(), 3);
+        assert_eq!(episodes(&http, "m6:1252").unwrap().len(), 2);
+        let playback = video_url(&http, &paired().with(m6plus::TOKEN, "box"), "m6:clip_13198583").unwrap();
         assert!(playback.drm.is_some());
     }
 

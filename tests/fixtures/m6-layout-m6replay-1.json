@@ -1,0 +1,664 @@
+{
+ "entity": {
+  "type": "service",
+  "id": "m6replay",
+  "metadata": {
+   "code": "m6",
+   "title": "M6"
+  },
+  "ucid": "2vs9s11h7"
+ },
+ "blocks": [
+  {
+   "id": "page_6b191c8f95f794.49824110--ecf7b6ed-9d1f-41fa-ba6c-913d090caaa4",
+   "type": "bffPaginated",
+   "content": {
+    "items": [
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "L'heure du bilan a sonné !",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Divertissement | Dating",
+       "image": {
+        "id": "5063802",
+        "ratio": "16:9"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "M6"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir la vidéo",
+        "target": {
+         "type": "lock",
+         "value_lock": {
+          "originalTarget": {
+           "type": "layout",
+           "value_layout": {
+            "section": "main",
+            "type": "video",
+            "id": "clip_13206758",
+            "seo": "episode-16-partie-1",
+            "parent": {
+             "id": "857",
+             "type": "program",
+             "seo": "l-amour-est-dans-le-pre"
+            }
+           }
+          },
+          "reason": "requireConsent"
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Un réveillon mouvementé !",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Film | Comédie",
+       "image": {
+        "id": "5057880",
+        "ratio": "16:9"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "M6"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir la vidéo",
+        "target": {
+         "type": "lock",
+         "value_lock": {
+          "originalTarget": {
+           "type": "layout",
+           "value_layout": {
+            "section": "main",
+            "type": "video",
+            "id": "clip_13206525",
+            "seo": "un-noel-en-famille",
+            "parent": {
+             "id": "28652",
+             "type": "program",
+             "seo": "un-noel-en-famille"
+            }
+           }
+          },
+          "reason": "requireConsent"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "pagination": {
+     "itemsPerPage": 10,
+     "nextPage": null,
+     "totalItems": 5
+    }
+   }
+  },
+  {
+   "id": "page_6b191c8f95f794.49824110--7e33c39b-23e8-4e65-a8b1-7ad22a727ec7",
+   "type": "bffPaginated",
+   "content": {
+    "items": [
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": null,
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Jeunesse | Film jeunesse animation | Film jeunesse",
+       "image": {
+        "id": "5044397",
+        "ratio": "3:1"
+       },
+       "pictos": [
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "28640",
+          "seo": "les-douze-travaux-dasterix",
+          "parent": null
+         }
+        }
+       }
+      }
+     }
+    ],
+    "pagination": {
+     "itemsPerPage": 1,
+     "nextPage": null,
+     "totalItems": 1
+    }
+   }
+  },
+  {
+   "id": "page_6b191c8f95f794.49824110--fff0d9d0-3841-46e7-9795-bc41a89795c9",
+   "type": "bffPaginated",
+   "content": {
+    "items": [
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "La France a un incroyable talent",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Divertissement | Spectacle | Compétition",
+       "image": {
+        "id": "5026432",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "m6replay"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "900",
+          "seo": "la-france-a-un-incroyable-talent",
+          "parent": null
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "The Rookie - le flic de Los Angeles",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Série | Policier | Action",
+       "image": {
+        "id": "4999044",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "m6replay"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "14355",
+          "seo": "the-rookie-le-flic-de-los-angeles",
+          "parent": null
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Cauchemar en cuisine",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Divertissement | Cuisine",
+       "image": {
+        "id": "4550165",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "m6replay"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "841",
+          "seo": "cauchemar-en-cuisine-avec-philippe-etchebest",
+          "parent": null
+         }
+        }
+       }
+      }
+     }
+    ],
+    "pagination": {
+     "itemsPerPage": 6,
+     "nextPage": null,
+     "totalItems": 16
+    }
+   }
+  },
+  {
+   "id": "page_6b191c8f95f794.49824110--7e8d0f8d-afda-4e8d-b9bf-19761200bef2",
+   "type": "parallax",
+   "content": {
+    "items": [],
+    "pagination": null
+   }
+  },
+  {
+   "id": "page_6b191c8f95f794.49824110--49a250ff-0c8b-49c2-8472-bddda3c2b88b",
+   "type": "bffPaginated",
+   "content": {
+    "items": [
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "",
+       "extraTitle": "Top 1 - M6+",
+       "description": null,
+       "extraDetails": null,
+       "image": {
+        "id": "5062919",
+        "ratio": "2:3"
+       },
+       "pictos": [
+        null
+       ],
+       "action": {
+        "label": null,
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "857",
+          "seo": "l-amour-est-dans-le-pre",
+          "parent": null
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Top 2 - M6+",
+       "extraTitle": "Top 2 - M6+",
+       "description": null,
+       "extraDetails": null,
+       "image": {
+        "id": "5062787",
+        "ratio": "2:3"
+       },
+       "pictos": [
+        null
+       ],
+       "action": {
+        "label": null,
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "900",
+          "seo": "la-france-a-un-incroyable-talent",
+          "parent": null
+         }
+        }
+       }
+      }
+     }
+    ],
+    "pagination": {
+     "itemsPerPage": 8,
+     "nextPage": null,
+     "totalItems": 10
+    }
+   }
+  },
+  {
+   "id": "page_6b191c8f95f794.49824110--bc915f24-b0a3-4f83-9d4d-d83b21d467f7",
+   "type": "bffPaginated",
+   "content": {
+    "items": [
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Un Noël plein d'étincelles",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Téléfilm | Romance",
+       "image": {
+        "id": "5055492",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "m6replay"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "15819",
+          "seo": "un-noel-plein-d-etincelles",
+          "parent": null
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Noël au chalet",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Téléfilm | Romance",
+       "image": {
+        "id": "5055476",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "m6replay"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "25010",
+          "seo": "noel-au-chalet",
+          "parent": null
+         }
+        }
+       }
+      }
+     }
+    ],
+    "pagination": {
+     "itemsPerPage": 6,
+     "nextPage": null,
+     "totalItems": 13
+    }
+   }
+  },
+  {
+   "id": "page_6b191c8f95f794.49824110--aa756b28-e9bb-4426-8853-6f8bba718284",
+   "type": "bffPaginated",
+   "content": {
+    "items": [
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Gordon Ramsay : bataille de chefs",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Divertissement | Cuisine | Série documentaire",
+       "image": {
+        "id": "4256686",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "6play",
+         "type": "service-icon",
+         "caption": "6play"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "22189",
+          "seo": "gordon-ramsey-bataille-de-chefs",
+          "parent": null
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Cauchemar en cuisine US",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Divertissement | Cuisine",
+       "image": {
+        "id": "5045349",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "6play",
+         "type": "service-icon",
+         "caption": "6play"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "923",
+          "seo": "cauchemar-en-cuisine-avec-gordon-ramsay",
+          "parent": null
+         }
+        }
+       }
+      }
+     }
+    ],
+    "pagination": {
+     "itemsPerPage": 6,
+     "nextPage": null,
+     "totalItems": 9
+    }
+   }
+  },
+  {
+   "id": "page_6b191c8f95f794.49824110--22a76597-59fe-44f8-a0f1-8ecb3441b02e",
+   "type": "bffPaginated",
+   "content": {
+    "items": [
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Mune, le gardien de la Lune",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Film | Animation | Aventure",
+       "image": {
+        "id": "5055516",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "m6replay"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "28670",
+          "seo": "mune-le-gardien-de-la-lune",
+          "parent": null
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "L'âge de glace : les lois de l'univers",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Jeunesse | Comédie | Film jeunesse animation",
+       "image": {
+        "id": "5060150",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "gulli",
+         "type": "service-icon",
+         "caption": "gulli"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "28681",
+          "seo": "lage-de-glace-les-lois-de-lunivers",
+          "parent": null
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Un Noël en famille",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Film | Comédie",
+       "image": {
+        "id": "5054617",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "m6replay"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "28652",
+          "seo": "un-noel-en-famille",
+          "parent": null
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "L'âge de glace 4 : la dérive des continents",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Jeunesse | Film jeunesse | Film jeunesse animation",
+       "image": {
+        "id": "5054584",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "gulli",
+         "type": "service-icon",
+         "caption": "gulli"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "28664",
+          "seo": "lage-de-glace-4-la-derive-des-continents",
+          "parent": null
+         }
+        }
+       }
+      }
+     }
+    ],
+    "pagination": {
+     "itemsPerPage": 6,
+     "nextPage": null,
+     "totalItems": 15
+    }
+   }
+  }
+ ],
+ "pagination": {
+  "nextPage": 2
+ }
+}

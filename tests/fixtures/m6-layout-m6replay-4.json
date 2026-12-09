@@ -1,0 +1,131 @@
+{
+ "entity": {
+  "type": "service",
+  "id": "m6replay",
+  "metadata": {
+   "code": "m6",
+   "title": "M6"
+  },
+  "ucid": "2vs9s11h7"
+ },
+ "blocks": [
+  {
+   "id": "page_6b191cf20afd56.95692163--eda87b7c-bc3f-4050-8848-93f28f539cd2",
+   "type": "bffPaginated",
+   "content": {
+    "items": [
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Here - les plus belles années de notre vie",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Film | Drame | SF & Fantastique",
+       "image": {
+        "id": "5057592",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "m6replay"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "28665",
+          "seo": "here-les-plus-belles-annees-de-notre-vie",
+          "parent": null
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Un Noël en famille",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Film | Comédie",
+       "image": {
+        "id": "5054617",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "m6replay"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "28652",
+          "seo": "un-noel-en-famille",
+          "parent": null
+         }
+        }
+       }
+      }
+     },
+     {
+      "itemType": "classic",
+      "itemContent": {
+       "title": "Triple je",
+       "extraTitle": null,
+       "description": null,
+       "extraDetails": "Film | Comédie",
+       "image": {
+        "id": "5044512",
+        "ratio": "3:4"
+       },
+       "pictos": [
+        {
+         "name": "m6replay",
+         "type": "service-icon",
+         "caption": "m6replay"
+        },
+        null
+       ],
+       "action": {
+        "label": "Voir le programme",
+        "target": {
+         "type": "layout",
+         "value_layout": {
+          "section": "main",
+          "type": "program",
+          "id": "28630",
+          "seo": "triple-je",
+          "parent": null
+         }
+        }
+       }
+      }
+     }
+    ],
+    "pagination": {
+     "itemsPerPage": 6,
+     "nextPage": null,
+     "totalItems": 8
+    }
+   }
+  }
+ ],
+ "pagination": {
+  "nextPage": null
+ }
+}

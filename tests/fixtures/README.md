@@ -31,3 +31,9 @@ Affaire Suivante's (two replays, an empty Cold Case rail and that rail's own pag
 The France TV pages of TV5Monde, Guadeloupe La 1ère and Cinéma (`ftv-channel-tv5-monde.json`,
 `ftv-channel-la1ere-guadeloupe.json`, `ftv-channel-films.json`) were captured on 2026-12-09 and trimmed the same way;
 the Cinéma page has an Arte programme from the Séries & fictions page added.
+
+The M6+ replay answers (`m6-layout-*.json`, `m6-videos-*.json`, `m6-video-*.json`) were captured on 2026-12-09 with
+an anonymous TV box token, and trimmed to the fields Antenne reads: the first page of rows of the M6 channel page (a
+few tiles a row, the video and ranking rows included) and its last page, a few videos of Lost (out of order, as the
+middleware lists them) and of Patron incognito, and Lost's first episode with its DASH, Smooth and subtitle assets,
+the CDN tokens in the addresses replaced by `t`.
