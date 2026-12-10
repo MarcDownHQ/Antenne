@@ -231,7 +231,8 @@ then the body's fields sorted by name as `key=value` URL-encoded and joined by `
 **Pairing** (box id `deviceid-<device id>`, box type `smarttv`):
 
 - Start: `POST /v2/platforms/smarttv/box` with JSON `{"boxType":"smarttv","boxId":…}` gives `{"token":"<5 letters>"}`.
-  The viewer enters it at `https://www.m6.fr/device-pairing`.
+  The viewer enters it at `https://www.m6.fr/mon-compte/synchroniser-mon-compte` (since 2026-12-10:
+  `/device-pairing` now redirects to the M6+ home page).
 - Poll: `GET /v2/platforms/smarttv/boxTypes/smarttv/boxIds/<box id>/tokens/<code>/status`: `{"status":"waiting",
   "uid":null}`, then `{"status":"paired","uid":"<account>"}` once entered (and still `paired` minutes later); 404 for
   an unknown or expired code.

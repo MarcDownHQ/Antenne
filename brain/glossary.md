@@ -46,8 +46,8 @@ into keys. Antenne only relays its messages.
 **License token**: DRMtoday's "upfront" token for one account and one M6+ channel, sent as `x-dt-auth-token` with
 every license request.
 
-**Pairing code**: the five letters M6+ gives a TV, which the viewer enters at m6.fr/device-pairing to link that TV to
-their account.
+**Pairing code**: the five letters M6+ gives a TV, which the viewer enters at
+m6.fr/mon-compte/synchroniser-mon-compte to link that TV to their account.
 
 **Box token**: the 30-minute JWT M6+ gives a paired TV (`getJwt`), sent as a bearer token to its other services.
 

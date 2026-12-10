@@ -58,8 +58,8 @@ These four are Widevine and need a free M6+ account:
 
 1. In Nightglass's Settings, turn on protected content (Widevine). Nightglass downloads Google's module; until then
    the four channels are greyed out.
-2. Play one of them. Nightglass shows a five-letter code: open [m6.fr/device-pairing](https://www.m6.fr/device-pairing)
-   on a phone or a computer, sign in to M6+ and enter it within five minutes.
+2. Play one of them. Nightglass shows a five-letter code: open
+   [m6.fr/mon-compte/synchroniser-mon-compte](https://www.m6.fr/mon-compte/synchroniser-mon-compte) on a phone or a computer, sign in to M6+ and enter it within five minutes.
 3. Play the channel again. Antenne is now paired as a TV of that account; it keeps a device id and the account id,
    never a password. Removing the device from the M6+ account brings the code back on the next play.
 
