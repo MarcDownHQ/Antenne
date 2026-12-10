@@ -13,10 +13,10 @@ Antenne registers as an M6+ smart TV and never sees a password. `m6plus::session
 
 1. The device id: a random UUID kept on disk (`m6:device`), made on the first play.
 2. The account: kept on disk (`m6:account`) once paired. Without it, Antenne asks M6+ for a pairing code and fails
-   with `action-required`: "Sign in to M6+ with this code", `https://www.m6.fr/device-pairing`, the code, and
-   `retry-in` 3 (the TV apps poll every 3 s). The code is kept 300 s, on disk, so a code entered while the app was
-   closed still counts. Each later call asks M6+ about that code: still waiting, the same prompt; forgotten (404), a
-   new code; paired, the account it names.
+   with `action-required`: "Sign in to M6+ with this code", `https://www.m6.fr/mon-compte/synchroniser-mon-compte`,
+   the code, and `retry-in` 3 (the TV apps poll every 3 s). The code is kept 300 s, on disk, so a code entered while
+   the app was closed still counts. Each later call asks M6+ about that code: still waiting, the same prompt;
+   forgotten (404), a new code; paired, the account it names.
 3. The box token: a JWT for the device and the account, kept in memory until a minute before it expires (30 minutes).
    A new one comes from `getJwt`; there is no refresh token. Before asking, Antenne checks the account is still among
    the device's paired users: M6+ keeps handing out tokens, and license tokens, after the viewer removed the pairing,
