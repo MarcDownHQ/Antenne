@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-10
+
 ### Fixed
 
 - The M6+ sign-in prompt links to m6.fr's account sync page: the old pairing link now lands on the M6+ home page.
