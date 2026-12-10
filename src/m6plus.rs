@@ -11,7 +11,7 @@ use crate::drmtoday::{self, LICENSE};
 use crate::host::{Http, Request, Storage, encode, hex, random_uuid};
 use crate::model::{Drm, Error, LicenseRequest, Manifest, Playback, Prompt};
 
-pub const PAIRING_URL: &str = "https://www.m6.fr/device-pairing";
+pub const PAIRING_URL: &str = "https://www.m6.fr/mon-compte/synchroniser-mon-compte";
 const USERS: &str = "https://6play-users.6play.fr";
 const AUTH: &str = "https://front-auth.6cloud.fr";
 const LIVES: &str = "https://hbbtv.middleware.6play.fr/6play/v2/platforms/smarttv/services/6play/live";
