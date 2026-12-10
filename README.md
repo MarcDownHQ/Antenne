@@ -22,12 +22,12 @@ channel's programmes as series, their films and TV films as movies, played as Wi
 the time, TF1's news need no account, the others the same TF1+ sign-in as the lives. And the replays LCP, Public Sénat,
 L'Équipe, CNews and T18 put on Dailymotion, each channel's programmes as series.
 
-**Status: 0.4.1.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes, whose
+**Status: 0.4.2.** A live check over the clear channels on 2026-12-09 played every one end to end but TéléNantes, whose
 Dailymotion live was off air, along with a replay from every source that plays one without an account (France TV and its
 partners, arte.tv, Novo19, TV5Monde Plus, TF1+ on LCI, LCP, CNews and T18 on Dailymotion), the guide and catch-up on
 France 2; the RMC BFM Play and M6+ replays were listed and stopped at their sign-in prompt, as expected without an
-account. The Widevine replays (TF1+, M6+, RMC BFM Play, Novo19, TV5Monde Plus) returned a Widevine manifest but have not
-been played through Nightglass's CDM yet. A Dailymotion master is refused about once in twenty fetches; the Nightglass
+account; on 2026-12-10 the M6+ prompt gave m6.fr's new sync page. The Widevine replays (TF1+, M6+, RMC BFM Play,
+Novo19, TV5Monde Plus) returned a Widevine manifest but have not been played through Nightglass's CDM yet. A Dailymotion master is refused about once in twenty fetches; the Nightglass
 relay asks it again since [PR #44](https://github.com/MarcDownHQ/nightglass/pull/44) (see [TODO.md](TODO.md)). Antenne
 speaks the plugin contract 0.6.0, so it needs Nightglass 0.7.0 or later; an older Nightglass does not load it. The M6+
 channels played at 1080p on 2026-11-26 once two Nightglass decryption bugs were worked around outside Antenne, both
