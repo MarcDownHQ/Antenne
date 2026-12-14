@@ -165,6 +165,17 @@ fn episode(e: model::Episode) -> Episode {
     }
 }
 
+fn to_catalog(catalog: model::Catalog) -> Catalog {
+    Catalog {
+        channels: catalog.channels.into_iter().map(channel).collect(),
+        movies: catalog.movies.into_iter().map(movie).collect(),
+        series: catalog.series.into_iter().map(series).collect(),
+        epg_url: catalog.epg_url,
+        account: None,
+        programmes: Vec::new(),
+    }
+}
+
 impl Guest for Antenne {
     fn describe() -> ProviderInfo {
         let info: model::ProviderInfo = crate::provider::describe();
@@ -183,14 +194,7 @@ impl Guest for Antenne {
 
     fn load_catalog(config: Config) -> Result<Catalog, Error> {
         let catalog = crate::provider::load_catalog(&HostHttp, &HostStorage, &config).map_err(error)?;
-        Ok(Catalog {
-            channels: catalog.channels.into_iter().map(channel).collect(),
-            movies: catalog.movies.into_iter().map(movie).collect(),
-            series: catalog.series.into_iter().map(series).collect(),
-            epg_url: catalog.epg_url,
-            account: None,
-            programmes: Vec::new(),
-        })
+        Ok(to_catalog(catalog))
     }
 
     fn stream_url(config: Config, channel: Channel) -> Result<Playback, Error> {
