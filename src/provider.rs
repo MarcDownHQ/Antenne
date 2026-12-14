@@ -197,6 +197,25 @@ mod tests {
     }
 
     #[test]
+    fn replay_services_are_separate_from_the_live_lineup() {
+        let http = FakeHttp::new();
+        let storage = FakeStorage::new();
+        let mut combined = catalog::load();
+        assert_eq!(combined.channels.len(), catalog::CHANNELS.len());
+        assert!(combined.epg_url.is_some() && combined.movies.is_empty() && combined.series.is_empty());
+        assert_eq!(SERVICES.len(), 8);
+        for (index, service) in SERVICES.iter().enumerate() {
+            assert_ne!(*service, "");
+            let (series, movies) = load_batch(&http, &storage, index).unwrap();
+            combined.series.extend(series);
+            combined.movies.extend(movies);
+        }
+        let legacy = load_catalog(&FakeHttp::new(), &FakeStorage::new(), &Vec::new()).unwrap();
+        assert_eq!(combined, legacy);
+        assert!(load_batch(&http, &storage, SERVICES.len()).is_err());
+    }
+
+    #[test]
     fn the_catalog_needs_no_setting() {
         let catalog = load_catalog(&FakeHttp::new(), &FakeStorage::new(), &Vec::new()).unwrap();
         assert_eq!(catalog.channels.len(), catalog::CHANNELS.len());
