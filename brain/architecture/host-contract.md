@@ -1,8 +1,8 @@
 # The host contract
 
-The contract is Nightglass's `contract/wit/provider.wit` (package `nightglass:provider@0.6.0`, world `provider`), taken
-through the `nightglass-plugin` crate at the `contract-v0.6.0` tag (`Cargo.toml`). Nightglass is MIT. Antenne exports
-both optional interfaces, `filter` and `license` (`export!(Antenne, filter, license)` in `src/wasm.rs`). Nightglass
+The contract is Nightglass's `contract/wit/provider.wit` (package `nightglass:provider@0.6.2`, world `provider`), taken
+through the `nightglass-plugin` crate at the `contract-v0.6.2` tag (`Cargo.toml`). Antenne exports
+the optional `progressive`, `filter` and `license` interfaces in `src/wasm.rs`. Nightglass
 0.7.0 is the first release that loads a 0.6.0 plugin; Nightglass 0.6.0 binds contract 0.5.0 only.
 
 ## Exports
@@ -10,6 +10,8 @@ both optional interfaces, `filter` and `license` (`export!(Antenne, filter, lice
 | Export | Antenne |
 | --- | --- |
 | `describe` | Id `antenne`, name "Antenne", no fields, `resolves-streams: true`, one preset ("French live TV") with an empty config |
+| `progressive.load-live` | The local channel list, guide URL and eight service names, before any network request |
+| `progressive.load-batch` | Movies and series for one service by index in `provider::SERVICES` |
 | `load-catalog` | The compiled-in channels, each with its `epg-id` when the guide covers it, and xmltvfr.fr's guide as `epg-url`, then the France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus, TF1+ and Dailymotion replays as series and movies (see [replays](../features/replays.md), [arte](../features/arte.md), [rmc-replays](../features/rmc-replays.md), [m6replay](../features/m6replay.md), [novo19](../features/novo19.md), [tv5monde](../features/tv5monde.md), [tf1-replay](../features/tf1-replay.md), [dmsites](../features/dmsites.md)) |
 | `stream-url` | Resolves the channel's live now (see the features); `action-required` while M6+, RMC BFM Play or TF1+ waits for its sign-in code |
 | `catchup-url` | The France TV live's last 4 hours cut to the programme, for the ten channels with a `catchup-window` (see [France TV](../features/france-tv.md)) |

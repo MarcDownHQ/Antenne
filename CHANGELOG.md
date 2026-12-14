@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- On compatible Nightglass versions, Antenne shows live channels immediately and loads replays from eight services in the background.
+
 ## [0.4.2] - 2026-12-10
 
 ### Fixed
