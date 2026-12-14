@@ -216,6 +216,28 @@ mod tests {
     }
 
     #[test]
+    fn each_batch_contacts_the_service_named_in_the_progress_report() {
+        let expected = [
+            ("France TV", "api-mobile.yatta.francetv.fr"),
+            ("Arte", "api-cdn.arte.tv"),
+            ("RMC BFM Play", "bff.rmcplus.fr"),
+            ("M6+", "front-auth.6cloud.fr"),
+            ("Novo19", "novo19-bff.ouest-france.fr"),
+            ("Dailymotion", "api.dailymotion.com"),
+            ("TV5MONDEplus", "api.tv5mondeplus.com"),
+            ("TF1+", "www.tf1.fr"),
+        ];
+        assert_eq!(SERVICES.len(), expected.len());
+        for (index, (name, host)) in expected.into_iter().enumerate() {
+            assert_eq!(SERVICES[index], name);
+            let http = FakeHttp::new();
+            load_batch(&http, &FakeStorage::new(), index).unwrap();
+            let prefix = format!("https://{host}/");
+            assert!(http.urls().iter().any(|url| url.starts_with(&prefix)), "{name}");
+        }
+    }
+
+    #[test]
     fn the_catalog_needs_no_setting() {
         let catalog = load_catalog(&FakeHttp::new(), &FakeStorage::new(), &Vec::new()).unwrap();
         assert_eq!(catalog.channels.len(), catalog::CHANNELS.len());
