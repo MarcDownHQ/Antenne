@@ -1098,8 +1098,8 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "nightglass-plugin"
-version = "0.6.0"
-source = "git+https://github.com/MarcDownHQ/nightglass?tag=contract-v0.6.0#55f12c105dd5406080cef2f9f89488ed49ddd8b6"
+version = "0.6.2"
+source = "git+https://github.com/MarcDownHQ/nightglass?tag=contract-v0.6.2#79b27c7e80ec3b724732c76722a805318da994f2"
 dependencies = [
  "wit-bindgen",
 ]

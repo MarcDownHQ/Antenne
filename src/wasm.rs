@@ -176,6 +176,17 @@ fn to_catalog(catalog: model::Catalog) -> Catalog {
     }
 }
 
+impl nightglass_plugin::progressive::Guest for Antenne {
+    fn load_live(_config: Config) -> Result<(Catalog, Vec<String>), Error> {
+        Ok((to_catalog(crate::catalog::load()), crate::provider::SERVICES.map(String::from).into()))
+    }
+
+    fn load_batch(_config: Config, index: u32) -> Result<(Vec<Movie>, Vec<Series>), Error> {
+        let (shows, movies) = crate::provider::load_batch(&HostHttp, &HostStorage, index as usize).map_err(error)?;
+        Ok((movies.into_iter().map(movie).collect(), shows.into_iter().map(series).collect()))
+    }
+}
+
 impl Guest for Antenne {
     fn describe() -> ProviderInfo {
         let info: model::ProviderInfo = crate::provider::describe();
@@ -232,4 +243,4 @@ impl nightglass_plugin::license::Guest for Antenne {
     }
 }
 
-export!(Antenne, filter, license);
+export!(Antenne, filter, license, progressive);
