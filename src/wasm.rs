@@ -165,6 +165,28 @@ fn episode(e: model::Episode) -> Episode {
     }
 }
 
+fn to_catalog(catalog: model::Catalog) -> Catalog {
+    Catalog {
+        channels: catalog.channels.into_iter().map(channel).collect(),
+        movies: catalog.movies.into_iter().map(movie).collect(),
+        series: catalog.series.into_iter().map(series).collect(),
+        epg_url: catalog.epg_url,
+        account: None,
+        programmes: Vec::new(),
+    }
+}
+
+impl nightglass_plugin::progressive::Guest for Antenne {
+    fn load_live(_config: Config) -> Result<(Catalog, Vec<String>), Error> {
+        Ok((to_catalog(crate::catalog::load()), crate::provider::SERVICES.map(String::from).into()))
+    }
+
+    fn load_batch(_config: Config, index: u32) -> Result<(Vec<Movie>, Vec<Series>), Error> {
+        let (shows, movies) = crate::provider::load_batch(&HostHttp, &HostStorage, index as usize).map_err(error)?;
+        Ok((movies.into_iter().map(movie).collect(), shows.into_iter().map(series).collect()))
+    }
+}
+
 impl Guest for Antenne {
     fn describe() -> ProviderInfo {
         let info: model::ProviderInfo = crate::provider::describe();
@@ -183,14 +205,7 @@ impl Guest for Antenne {
 
     fn load_catalog(config: Config) -> Result<Catalog, Error> {
         let catalog = crate::provider::load_catalog(&HostHttp, &HostStorage, &config).map_err(error)?;
-        Ok(Catalog {
-            channels: catalog.channels.into_iter().map(channel).collect(),
-            movies: catalog.movies.into_iter().map(movie).collect(),
-            series: catalog.series.into_iter().map(series).collect(),
-            epg_url: catalog.epg_url,
-            account: None,
-            programmes: Vec::new(),
-        })
+        Ok(to_catalog(catalog))
     }
 
     fn stream_url(config: Config, channel: Channel) -> Result<Playback, Error> {
@@ -228,4 +243,4 @@ impl nightglass_plugin::license::Guest for Antenne {
     }
 }
 
-export!(Antenne, filter, license);
+export!(Antenne, filter, license, progressive);

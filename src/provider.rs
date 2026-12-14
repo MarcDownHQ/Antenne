@@ -2,7 +2,7 @@
 
 use crate::catalog::{self, Source};
 use crate::host::{Http, Storage};
-use crate::model::{Catalog, Config, Episode, Error, LicenseRequest, Media, Playback, Preset, ProviderInfo, Relay};
+use crate::model::{Catalog, Config, Episode, Error, LicenseRequest, Media, Movie, Playback, Preset, ProviderInfo, Relay, Series};
 use crate::{
     arte, bfm, canalplus, catchup, dailymotion, dmsites, francetv, hls, m6plus, m6replay, novo19, replays, rmc, rmcreplay, sites, tf1plus,
     tf1replay, tv5monde,
@@ -20,32 +20,30 @@ pub fn describe() -> ProviderInfo {
     }
 }
 
-/// The compiled-in channels, then the France TV, arte.tv, RMC BFM Play, M6+, Novo19, Dailymotion, TV5Monde Plus and
-/// TF1+ replays their listings give.
+pub const SERVICES: [&str; 8] = ["France TV", "Arte", "RMC BFM Play", "M6+", "Novo19", "Dailymotion", "TV5MONDEplus", "TF1+"];
+
+pub fn load_batch(http: &impl Http, storage: &impl Storage, index: usize) -> Result<(Vec<Series>, Vec<Movie>), Error> {
+    Ok(match index {
+        0 => replays::listing(http, storage),
+        1 => arte::listing(http, storage),
+        2 => rmcreplay::listing(http, storage),
+        3 => m6replay::listing(http, storage, now()),
+        4 => novo19::listing(http, storage),
+        5 => dmsites::listing(http, storage, now_secs()),
+        6 => tv5monde::listing(http, storage),
+        7 => tf1replay::listing(http, storage),
+        _ => return Err(Error::BadResponse("unknown replay service".into())),
+    })
+}
+
 pub fn load_catalog(http: &impl Http, storage: &impl Storage, _config: &Config) -> Result<Catalog, Error> {
-    let (mut series, mut movies) = replays::listing(http, storage);
-    let (arte_series, arte_movies) = arte::listing(http, storage);
-    series.extend(arte_series);
-    movies.extend(arte_movies);
-    let (rmc_series, rmc_movies) = rmcreplay::listing(http, storage);
-    series.extend(rmc_series);
-    movies.extend(rmc_movies);
-    let (m6_series, m6_movies) = m6replay::listing(http, storage, now());
-    series.extend(m6_series);
-    movies.extend(m6_movies);
-    let (novo19_series, novo19_movies) = novo19::listing(http, storage);
-    series.extend(novo19_series);
-    movies.extend(novo19_movies);
-    let (dm_series, dm_movies) = dmsites::listing(http, storage, now_secs());
-    series.extend(dm_series);
-    movies.extend(dm_movies);
-    let (tv5_series, tv5_movies) = tv5monde::listing(http, storage);
-    series.extend(tv5_series);
-    movies.extend(tv5_movies);
-    let (tf1plus_series, tf1plus_movies) = tf1replay::listing(http, storage);
-    series.extend(tf1plus_series);
-    movies.extend(tf1plus_movies);
-    Ok(Catalog { movies, series, ..catalog::load() })
+    let mut catalog = catalog::load();
+    for index in 0..SERVICES.len() {
+        let (series, movies) = load_batch(http, storage, index)?;
+        catalog.series.extend(series);
+        catalog.movies.extend(movies);
+    }
+    Ok(catalog)
 }
 
 /// The live of the channel with this id, resolved now: most addresses are signed and short-lived.
@@ -196,6 +194,47 @@ mod tests {
         assert!(info.resolves_streams);
         assert_eq!(info.presets.len(), 1);
         assert_eq!(info.presets[0].config, Vec::new());
+    }
+
+    #[test]
+    fn replay_services_are_separate_from_the_live_lineup() {
+        let http = FakeHttp::new();
+        let storage = FakeStorage::new();
+        let mut combined = catalog::load();
+        assert_eq!(combined.channels.len(), catalog::CHANNELS.len());
+        assert!(combined.epg_url.is_some() && combined.movies.is_empty() && combined.series.is_empty());
+        assert_eq!(SERVICES.len(), 8);
+        for (index, service) in SERVICES.iter().enumerate() {
+            assert_ne!(*service, "");
+            let (series, movies) = load_batch(&http, &storage, index).unwrap();
+            combined.series.extend(series);
+            combined.movies.extend(movies);
+        }
+        let legacy = load_catalog(&FakeHttp::new(), &FakeStorage::new(), &Vec::new()).unwrap();
+        assert_eq!(combined, legacy);
+        assert!(load_batch(&http, &storage, SERVICES.len()).is_err());
+    }
+
+    #[test]
+    fn each_batch_contacts_the_service_named_in_the_progress_report() {
+        let expected = [
+            ("France TV", "api-mobile.yatta.francetv.fr"),
+            ("Arte", "api-cdn.arte.tv"),
+            ("RMC BFM Play", "bff.rmcplus.fr"),
+            ("M6+", "front-auth.6cloud.fr"),
+            ("Novo19", "novo19-bff.ouest-france.fr"),
+            ("Dailymotion", "api.dailymotion.com"),
+            ("TV5MONDEplus", "api.tv5mondeplus.com"),
+            ("TF1+", "www.tf1.fr"),
+        ];
+        assert_eq!(SERVICES.len(), expected.len());
+        for (index, (name, host)) in expected.into_iter().enumerate() {
+            assert_eq!(SERVICES[index], name);
+            let http = FakeHttp::new();
+            load_batch(&http, &FakeStorage::new(), index).unwrap();
+            let prefix = format!("https://{host}/");
+            assert!(http.urls().iter().any(|url| url.starts_with(&prefix)), "{name}");
+        }
     }
 
     #[test]

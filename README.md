@@ -29,7 +29,7 @@ France 2; the RMC BFM Play and M6+ replays were listed and stopped at their sign
 account; on 2026-12-10 the M6+ prompt gave m6.fr's new sync page. The Widevine replays (TF1+, M6+, RMC BFM Play,
 Novo19, TV5Monde Plus) returned a Widevine manifest but have not been played through Nightglass's CDM yet. A Dailymotion master is refused about once in twenty fetches; the Nightglass
 relay asks it again since [PR #44](https://github.com/MarcDownHQ/nightglass/pull/44) (see [TODO.md](TODO.md)). Antenne
-speaks the plugin contract 0.6.0, so it needs Nightglass 0.7.0 or later; an older Nightglass does not load it. The M6+
+0.4.2 uses plugin contract 0.6.0 and requires Nightglass 0.7.0 or later; an older Nightglass does not load it. The M6+
 channels played at 1080p on 2026-11-26 once two Nightglass decryption bugs were worked around outside Antenne, both
 fixed since in Nightglass 0.6.0; the RMC BFM Play channels played at 1080p through Nightglass [PR
 #48](https://github.com/MarcDownHQ/nightglass/pull/48) on 2026-11-30, with a short A-V drift at the stream's splices;
@@ -50,7 +50,13 @@ plugin folder:
 - macOS: `~/Library/Application Support/com.marcdownhq.nightglass/plugins`
 - Linux: `~/.local/share/com.marcdownhq.nightglass/plugins`
 
-Restart Nightglass, then add a source of type Antenne (one click, from its preset). It has no settings.
+If you copied the file manually, reload plugins and add Antenne under **Sources**. Installing from
+**Sources → Plugins** in Nightglass versions with automatic setup adds Antenne without a second step,
+including Antenne 0.4.2.
+
+The development build uses contract 0.6.2. With a Nightglass version that supports progressive
+catalogues, you can watch live TV while the eight replay services load. Antenne 0.4.2 and older
+hosts still load the entire catalogue before showing channels.
 
 ### M6, W9, Gulli and 6ter
 
@@ -92,9 +98,11 @@ These five are clear but need a free TF1+ account; LCI plays without one.
 
 ## How it works
 
-`load-catalog` returns a channel table compiled into the plugin, grouped (National, News, Sport, Thematic,
-International, Radio, Regional, Overseas, Local), with the national TNT numbers and logos. `stream-url` resolves the
-channel when it is played:
+The plugin includes a channel table with national TNT numbers and logos, grouped by category
+(National, News, Sport, Thematic, International, Radio, Regional, Overseas, Local).
+`load-live` returns this table and the guide URL immediately. Nightglass calls `load-batch` for each
+replay service. Earlier hosts call `load-catalog` for everything at once.
+`stream-url` resolves each channel when it is played.
 
 - **France Télévisions**: the k7 descriptor names the live's HLS master, hdfauth signs it. The replays are listed
   from every france.tv page (channels, La 1ère stations, partners, Okoo, Culturebox, Sport, categories) and played

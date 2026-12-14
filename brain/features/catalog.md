@@ -1,6 +1,7 @@
 # The catalog
 
-`load-catalog` returns `catalog::CHANNELS`, compiled in: no network call, no settings. Each entry has an id (the
+`load-live` returns the compiled-in `catalog::CHANNELS` without any settings or network calls.
+The compatibility export `load-catalog` also fetches the replay listings. Each entry has an id (the
 channel id Nightglass hands back to `stream-url`), a name, a group, an optional TNT number, an optional logo and a
 `Source`, which says how to find its live.
 

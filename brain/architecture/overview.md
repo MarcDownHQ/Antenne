@@ -5,8 +5,8 @@ One crate, `antenne`, built two ways:
 - for `wasm32-wasip2` as a `cdylib`: the component Nightglass loads, `antenne.wasm`;
 - natively as an `rlib`: what the tests, the coverage and the smoke check run.
 
-Only `src/wasm.rs` is wasm-specific (`#[cfg(target_family = "wasm")]`). It implements the `Guest`, `filter::Guest` and
-`license::Guest` traits of the `nightglass-plugin` crate (the contract's bindings) by calling `provider`, and adapts
+Only `src/wasm.rs` is wasm-specific (`#[cfg(target_family = "wasm")]`). It implements `Guest`, `progressive::Guest`,
+`filter::Guest` and `license::Guest` of the `nightglass-plugin` crate (the contract's bindings) by calling `provider`, and adapts
 the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `HostStorage` implements `Storage` with
 `storage`. Everything else is plain Rust over those traits, so it builds and is tested on the host.
 
@@ -16,8 +16,8 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | --- | --- |
 | `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Movie`, `Series`, `Episode`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
 | `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent, random bytes, hex and v4 UUIDs |
-| `provider` | The exports: `describe`, `load_catalog`, `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus, TF1+ and Dailymotion replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
-| `catalog` | The compiled-in channel table, its `Source` for each channel, the guide address and the guide id of each channel it covers |
+| `provider` | The exports: `describe`, `load_catalog`, `load_batch` (one replay service), `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus, TF1+ and Dailymotion replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
+| `catalog` | The compiled-in channel table returned by `load-live`, its `Source` for each channel, the guide address and the guide id of each channel it covers |
 | `dailymotion` | Metadata, master checks, retries, the ladder memory, a video on demand's master |
 | `hls` | Master parsing: the one-encoder filter, the tallest variant |
 | `francetv` | Country, k7, hdfauth, the kept signature |

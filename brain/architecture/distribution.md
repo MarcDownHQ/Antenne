@@ -20,7 +20,9 @@ skill drives the whole thing.
 
 ## Install
 
-The user drops `antenne.wasm` in Nightglass's `plugins` folder and restarts it; see the README.
+Nightglass versions with automatic source setup add Antenne on first installation through **Sources → Plugins**.
+For a manual copy into the plugins folder, reload plugins and add the source. When both the host and the plugin
+support progressive loading, channels appear before the replay catalogue is complete.
 
 ## Sources
 
