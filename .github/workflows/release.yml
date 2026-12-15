@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.event.inputs.tag || github.ref }}
+  group: release
 
 env:
   TAG: ${{ github.event.inputs.tag || github.ref_name }}
@@ -66,6 +66,16 @@ jobs:
           ' CHANGELOG.md >release-notes.md
           if [[ ! -s release-notes.md ]]; then
             echo "::error::CHANGELOG.md has no section for $version"
+            exit 1
+          fi
+
+      - name: Prevent rolling back the public update feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || ! printf '%s\n' "$latest" "$TAG" | sort -VC; then
+            echo "::error::Cannot promote $TAG over $latest"
             exit 1
           fi
 
