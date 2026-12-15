@@ -15,6 +15,7 @@ permissions:
 
 concurrency:
   group: release
+  queue: max
 
 env:
   TAG: ${{ github.event.inputs.tag || github.ref_name }}
@@ -72,8 +73,10 @@ jobs:
       - name: Prevent rolling back the public update feed
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          latest=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases \
+            --json tagName --jq '.[].tagName' | sort -V | tail -1)
           if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || ! printf '%s\n' "$latest" "$TAG" | sort -VC; then
             echo "::error::Cannot promote $TAG over $latest"
             exit 1
