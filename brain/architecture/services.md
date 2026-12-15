@@ -196,8 +196,10 @@ address (`?bpkio_sessionid=…`); 4 variants up to 540p, muxed audio, TS.
   whose `files.auto` is a DASH manifest on `*.live-kd.com`; `playlist.m3u8` in place of `manifest.mpd` serves HLS.
   viàVosges (`/Direct.html`, `habillage=2`) and TV7 Colmar (home page, `habillage=0`).
 - **Ultimedia (Digiteka)**: the player page has `<script id="dtkplayer-conf" type="application/json">`, the live
-  at `video.src.live.src`. 20 Minutes TV's player is
+  at `video.src.live.src`. 20 Minutes TV's former player is
   `https://www.ultimedia.com/deliver/generic/iframe/mdtk/01521514/zone/1/showtitle/1/src/qvrlxxf`.
+  On 2026-12-16 its live address still pointed to a CDN hostname that returned NXDOMAIN.
+  Antenne dropped the source after [the end of its terrestrial licence](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054979994).
 - **TV Monaco**: `GET https://videos.tvmonaco.com/api/media/v7/media/le-direct` with
   `Referer: https://videos.tvmonaco.com/content/le-direct` gives `external_stream.url` (an okast master) and
   `external_stream.epg_url` (an XMLTV file).
@@ -616,7 +618,7 @@ RSS feeds carry images only. No other video address was found.
 ## xmltvfr.fr
 
 Observed 2026-12-05. `https://xmltvfr.fr/xmltv.php` lists three guides, each as `.xml`, `.xml.gz`, `.zip` and `.xz`:
-complete (782 channels, 17 MB gzipped), TNT and France (401 channels, 9.3 MB gzipped, 68 MB raw). The files are
+complete (781 channels, 17 MB gzipped), TNT and France (401 channels, 9.3 MB gzipped, 68 MB raw). The files are
 rebuilt about 04:38 Paris time (`last-modified`), served behind Cloudflare with `cache-control: max-age=14400`. The
 France file ran from about 38 hours back to 8 days ahead, 111,476 programmes. Channel ids are CamelCase with a country
 suffix (`France2.fr`, `LEquipe21.fr`), some keeping a channel's former name (`NT1.fr` for TFX, `Numero23.fr` for RMC

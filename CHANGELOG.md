@@ -10,6 +10,10 @@
 
 - On compatible Nightglass versions, Antenne shows live channels immediately and loads replays from eight services in the background.
 
+### Removed
+
+- 20 Minutes TV Île-de-France no longer has a working live stream. The catalogue now has 106 live channels.
+
 ## [0.4.2] - 2026-12-10
 
 ### Fixed

@@ -31,7 +31,7 @@ was sent, and `testing::FakeStorage`, which records each value's lifetime and ca
 `tests/fixtures/` holds real answers captured with curl on 2026-11-20, trimmed to what the tests read, with signed
 tokens shortened or replaced: Dailymotion metadata and five masters (one per shape), France TV k7 (a live and a geo
 refusal), geo and hdfauth, a BFM page fragment, the Kick, Equidia, EasyBroadcast and TV Monaco answers, `HDR_VISIO`
-pages and viewer JSON, an Ultimedia player, an RMC BFM Play live page captured signed in on 2026-11-30 (its
+pages and viewer JSON, an RMC BFM Play live page captured signed in on 2026-11-30 (its
 play token replaced), and three TF1+ mediainfo answers captured on 2026-12-01 (LCI without an account, TF1 signed
 in with its fallback, TFX refused; the delivery tokens replaced by `JWT`). The TF1+ sign-in tests use answers
 written inline in `src/tf1plus.rs`, shaped on those observed the same day. The M6+ tests use answers written inline in `src/m6plus.rs`, shaped on
@@ -67,7 +67,7 @@ writes it in capitals.
 CNews, T18) lists a programme (LCP 24, Public Sénat 21, L'Équipe 17, CNews 30, T18 25 on 2026-12-09).
 
 `guide` downloads the guide and fails when it lists no programme for a channel of `catalog::EPG_IDS` (84 channels and
-28,328 programmes on 2026-12-05, 82 since INA's went empty and TéléPaese left the catalog).
+28,328 programmes on 2026-12-05, 81 since INA's went empty and TéléPaese and 20 Minutes TV left the catalog).
 
 `replays` reads France TV's replay listing alone and reports its series, movies and groups, the time it took and
 what it keeps. It fails when no France TV page answered.
