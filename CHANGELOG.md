@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+
 ### Added
 
 - **Install this version manually once** if you have Antenne 0.4.2 or earlier. Nightglass 0.19.0 and later can then check for updates under **Sources → Plugins** and install them after confirmation.
