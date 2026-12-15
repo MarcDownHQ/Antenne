@@ -29,7 +29,7 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | `replays` | The France TV replay listing (curated, then every france.tv page), a programme's broadcasts, the video ids accepted back |
 | `catchup` | The channels with catch-up, the window mark, cutting a live playlist to a programme |
 | `bfm` | The BFM live pages |
-| `sites` | Kick, Equidia, EasyBroadcast, `HDR_VISIO`, Ultimedia, TV Monaco |
+| `sites` | Kick, Equidia, EasyBroadcast, `HDR_VISIO`, TV Monaco |
 | `m6plus` | The M6+ pairing, its signed calls and box token, the lives, DRMtoday's license token and licenses |
 | `m6replay` | The M6+ replay listing of the channel pages, a programme's free videos, a video's Widevine DASH manifest |
 | `rmc` | The RMC BFM Play TV code sign-in, its refresh and access tokens, the lives and their play token, licenses |

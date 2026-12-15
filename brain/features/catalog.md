@@ -7,7 +7,7 @@ channel id Nightglass hands back to `stream-url`), a name, a group, an optional 
 
 ## Channels
 
-107 channels in nine groups:
+106 channels in nine groups:
 
 | Group | Count | Channels |
 | --- | --- | --- |
@@ -19,10 +19,10 @@ channel id Nightglass hands back to `stream-url`), a name, a group, an optional 
 | Radio | 5 | France Inter, Europe 1, RTL2, Fun Radio, Sud Radio |
 | Regional | 35 | The 25 France 3 editions, 10 BFM local channels |
 | Overseas | 2 | Nouvelle-Calédonie La 1ère, Antenne Réunion |
-| Local | 13 | viàMaTélé, viàVosges, TV7 Colmar, 8 Mont-Blanc, Moselle TV, TéléNantes, BIP TV, Figaro TV Île-de-France, 20 Minutes TV Île-de-France, Tébéo, TG+, TVR, TV Monaco |
+| Local | 12 | viàMaTélé, viàVosges, TV7 Colmar, 8 Mont-Blanc, Moselle TV, TéléNantes, BIP TV, Figaro TV Île-de-France, Tébéo, TG+, TVR, TV Monaco |
 
 By source: 42 France TV, 14 Dailymotion, 13 BFM, 12 Equidia, 8 fixed addresses, 6 TF1+, 4 M6+, 3 RMC BFM Play, 2 `HDR_VISIO`, 1 each
-canalplus.com, Kick, EasyBroadcast, Ultimedia and TV Monaco.
+canalplus.com, Kick, EasyBroadcast and TV Monaco.
 
 The four M6+ channels, the three RMC BFM Play ones and CStar are `protected`: their lives are Widevine, which
 Nightglass plays only once the viewer turns on protected content. The M6+ and RMC BFM Play ones need an account signed
@@ -40,7 +40,7 @@ none. The numbers come from ARCOM's current numbering (see [services.md](../arch
 the catalog's order, so a grouped order would put BFM TV (13) after RMC Life (25).
 
 Logos, in order of preference: France TV's square (`carre`) images, Dailymotion account avatars, Télérama's
-500x500 icons, Kick's profile picture for TG+. The France 3 editions use the France 3 logo. 38 channels have none.
+500x500 icons, Kick's profile picture for TG+. The France 3 editions use the France 3 logo. 37 channels have none.
 
 The catalog's `stream` is `https://antenne.invalid/<id>`, a stand-in: the host drops a channel whose stream is not
 a network address, and the real one is only known at play time.
@@ -49,7 +49,7 @@ a network address, and the real one is only known at play time.
 
 The catalog's `epg-url` is xmltvfr.fr's guide of the channels receivable in France
 (`https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz`); Nightglass downloads it itself, gzip and all, and matches each channel
-by its `epg-id`. `catalog::EPG_IDS` gives the guide's id for 82 channels, checked by hand against the guide's display
+by its `epg-id`. `catalog::EPG_IDS` gives the guide's id for 81 channels, checked by hand against the guide's display
 names and programmes on 2026-12-05: the national, TNT and France TV channels, the 25 France 3 editions (France 3
 NoA is `France3NouvelleAquitaine.fr`, whose programmes are NoA's), BFM and its local channels (under their former
 ids: BFM Lyon is `TeleLyonMetropole.fr`), and most local stations.

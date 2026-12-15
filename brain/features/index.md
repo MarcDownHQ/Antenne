@@ -17,4 +17,4 @@
 | [canalplus.md](canalplus.md) | canalplus.com lives (CStar): the anonymous Pass token, Widevine DASH, the CNews comparison |
 | [tf1plus.md](tf1plus.md) | TF1+ lives: LCI without an account, the TV device code, the rotating refresh token, the CDN's User-Agent |
 | [tf1-replay.md](tf1-replay.md) | TF1+ replays: each channel's programmes from tf1.fr's flight data, free replays, Widevine DASH and its signed license address |
-| [players.md](players.md) | BFM, Kick, Equidia, EasyBroadcast, `HDR_VISIO`, Ultimedia, TV Monaco, fixed addresses |
+| [players.md](players.md) | BFM, Kick, Equidia, EasyBroadcast, `HDR_VISIO`, TV Monaco, fixed addresses |

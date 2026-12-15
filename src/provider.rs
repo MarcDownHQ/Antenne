@@ -57,7 +57,6 @@ pub fn stream_url(http: &impl Http, storage: &impl Storage, _config: &Config, ch
         Source::Equidia { name } => sites::equidia(http, name),
         Source::EasyBroadcast { tenant, event } => sites::easybroadcast(http, tenant, event),
         Source::HdrVisio { page } => sites::hdr_visio(http, page),
-        Source::Digiteka { iframe } => sites::digiteka(http, iframe),
         Source::TvMonaco => sites::tv_monaco(http),
         Source::M6plus { code } => m6plus::resolve(http, storage, code, now()),
         Source::Rmc { page } => rmc::resolve(http, storage, page, now()),
@@ -400,7 +399,6 @@ mod tests {
             .on("https://captaprod.player.easybroadcast.io/*", 200, r#"{"stream":"https://eb.test/a.m3u8"}"#)
             .on("https://www.tv7.fr/", 200, &fixture("tv7-home.html"))
             .on("https://www.tv7.fr/visionneuse/*", 200, r#"{"files":{"auto":"https://kd.test/manifest.mpd"}}"#)
-            .on("https://www.ultimedia.com/*", 200, &fixture("ultimedia-iframe.html"))
             .on("https://videos.tvmonaco.com/*", 200, r#"{"external_stream":{"url":"https://m.test/a.m3u8"}}"#);
         let storage = FakeStorage::new().with("bfm:lyon/en-direct/", "https://b.test/lyon.m3u8");
         let url = |id: &str| stream_url(&http, &storage, &Vec::new(), id).unwrap().url;
@@ -409,7 +407,6 @@ mod tests {
         assert_eq!(url("equidia"), "https://e.test/a.m3u8");
         assert_eq!(url("tvr"), "https://eb.test/a.m3u8");
         assert_eq!(url("tv7-colmar"), "https://kd.test/playlist.m3u8");
-        assert_eq!(url("20-minutes-tv-idf"), "https://live-20minutestv.digiteka.com/1961167769/index.m3u8");
         assert_eq!(url("tv-monaco"), "https://m.test/a.m3u8");
         assert_eq!(url("kto"), "https://livekto.akamaized.net/hls/live/20000018/ktotv/master.m3u8");
     }

@@ -4,7 +4,7 @@
 
 French live TV and France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus, TF1+ and Dailymotion replays for [Nightglass](https://github.com/MarcDownHQ/nightglass).
 
-Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 107 French live channels. The national
+Antenne is a Nightglass plugin: a WebAssembly component that adds a source of 106 French live channels. The national
 public channels and the France 3 editions come from France Télévisions, TF1, TMC, TFX, TF1 Séries Films, LCI and Novo19
 from TF1+, CNews, L'Équipe, T18 and the radios with a video live from Dailymotion, BFM TV and its local channels from
 bfmtv.com, M6, W9, Gulli and 6ter from M6+, RMC Story, RMC Découverte and RMC Life from RMC BFM Play, CStar from
@@ -37,7 +37,7 @@ the six TF1+ channels played in Nightglass on 2026-12-01 (Novo19 at 1080p, the o
 through Nightglass's CDM decoder on 2026-12-01; canalplus.com licenses its 720p and 1080p only to stronger devices, and
 since [PR #49](https://github.com/MarcDownHQ/nightglass/pull/49) Nightglass only picks the qualities the license gives a
 key for. These fixes have not been checked live on a 0.6.0 build yet (see [TODO.md](TODO.md)). The programme guide comes
-from [xmltvfr.fr](https://xmltvfr.fr/) for 82 channels. Catch-up covers the last 4 hours of France 2, 3, 4, 5,
+from [xmltvfr.fr](https://xmltvfr.fr/) for 81 channels. Catch-up covers the last 4 hours of France 2, 3, 4, 5,
 franceinfo, LCP, Arte, TV5Monde, Mieux and France 24 (see [ROADMAP.md](ROADMAP.md)).
 
 ## Install
@@ -46,13 +46,17 @@ Antenne needs Nightglass 0.7.0 or later (Antenne 0.1.0 is the last that loads in
 `antenne.wasm` from the latest [GitHub release](https://github.com/MarcDownHQ/Antenne/releases) into Nightglass's
 plugin folder:
 
-- Windows: `%APPDATA%\com.marcdownhq.nightglass\plugins`
-- macOS: `~/Library/Application Support/com.marcdownhq.nightglass/plugins`
-- Linux: `~/.local/share/com.marcdownhq.nightglass/plugins`
+- Windows: `%APPDATA%\dev.marcdown.nightglass\plugins`
+- macOS: `~/Library/Application Support/dev.marcdown.nightglass/plugins`
+- Linux: `~/.local/share/dev.marcdown.nightglass/plugins`
 
 If you copied the file manually, reload plugins and add Antenne under **Sources**. Installing from
 **Sources → Plugins** in Nightglass versions with automatic setup adds Antenne without a second step,
 including Antenne 0.4.2.
+
+New Nightglass versions also accept a drop on the desktop window. The development build declares
+a public update feed. Install a release containing that declaration once, then use **Sources → Plugins →
+Check for updates** to check for later versions. Antenne 0.4.2 and earlier need a manual upgrade.
 
 The development build uses contract 0.6.2. With a Nightglass version that supports progressive
 catalogues, you can watch live TV while the eight replay services load. Antenne 0.4.2 and older
@@ -138,7 +142,7 @@ replay service. Earlier hosts call `load-catalog` for everything at once.
 - **TF1+ replays**: each channel's tf1.fr programmes page lists its programmes, a programme's replay page its free
   replays; mediainfo hands out a Widevine DASH manifest and a signed license address, to which Antenne relays the
   CDM's messages.
-- **The rest**: Kick, the Equidia racing API, EasyBroadcast, `HDR_VISIO` and Ultimedia players, TV Monaco's API,
+- **The rest**: Kick, the Equidia racing API, EasyBroadcast, `HDR_VISIO` players, TV Monaco's API,
   and a few fixed addresses.
 
 Details live in [brain/](brain/BRAIN.md). Everything Antenne knows about these services comes from observing them.

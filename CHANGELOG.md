@@ -2,9 +2,17 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Install this version manually once** if you have Antenne 0.4.2 or earlier. Nightglass 0.19.0 and later can then check for updates under **Sources → Plugins** and install them after confirmation.
+
 ### Changed
 
 - On compatible Nightglass versions, Antenne shows live channels immediately and loads replays from eight services in the background.
+
+### Removed
+
+- 20 Minutes TV Île-de-France no longer has a working live stream. The catalogue now has 106 live channels.
 
 ## [0.4.2] - 2026-12-10
 

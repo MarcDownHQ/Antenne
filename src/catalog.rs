@@ -32,10 +32,6 @@ pub enum Source {
     HdrVisio {
         page: &'static str,
     },
-    /// An Ultimedia (Digiteka) player page.
-    Digiteka {
-        iframe: &'static str,
-    },
     TvMonaco,
     /// An M6+ live, by its M6+ channel code: Widevine, behind a pairing with the viewer's account.
     M6plus {
@@ -376,13 +372,6 @@ pub const CHANNELS: &[Entry] = &[
     ch("telenantes", "TéléNantes", "Local", Some("https://s1.dmcdn.net/u/H9UA1gyps20lwK_B/720x720"), dm("x5so98l")),
     ch("bip-tv", "BIP TV", "Local", None, fixed("https://hls-biptv.archistream.live/hls/master.m3u8")),
     ch("figaro-tv-idf", "Figaro TV Île-de-France", "Local", None, fixed("https://static.lefigaro.fr/secom/tnt.m3u8")),
-    ch(
-        "20-minutes-tv-idf",
-        "20 Minutes TV Île-de-France",
-        "Local",
-        None,
-        Source::Digiteka { iframe: "https://www.ultimedia.com/deliver/generic/iframe/mdtk/01521514/zone/1/showtitle/1/src/qvrlxxf" },
-    ),
     ch("tebeo", "Tébéo", "Local", None, fixed("https://tebeo.streamakaci.tv/tebeo/tebeo-multi/playlist.m3u8")),
     ch(
         "tg-plus",
@@ -484,7 +473,6 @@ pub const EPG_IDS: &[(&str, &str)] = &[
     ("telenantes", "Telenantes.fr"),
     ("bip-tv", "BipTV.fr"),
     ("figaro-tv-idf", "ViaGrandParis.fr"),
-    ("20-minutes-tv-idf", "IDF1.fr"),
     ("tebeo", "Tebeo.fr"),
     ("tvr", "TVRennes35Bretagne.fr"),
 ];
