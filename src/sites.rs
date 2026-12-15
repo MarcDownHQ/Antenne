@@ -3,7 +3,7 @@
 use serde_json::Value;
 
 use crate::host::{BROWSER_UA, Http, Request, encode};
-use crate::html::{attribute, between, origin};
+use crate::html::{attribute, origin};
 use crate::model::{Error, Playback};
 
 fn https(url: Option<&str>, what: &str) -> Result<Playback, Error> {
@@ -60,15 +60,6 @@ pub fn hdr_visio(http: &impl Http, page: &str) -> Result<Playback, Error> {
     let config = http.json(&Request::get(format!("{site}{viewer}&mode=html")).header("User-Agent", BROWSER_UA))?;
     let manifest = config["files"]["auto"].as_str().map(|u| u.replace("/manifest.mpd", "/playlist.m3u8"));
     https(manifest.as_deref(), page)
-}
-
-/// Ultimedia (Digiteka) players: the page carries its configuration as JSON.
-pub fn digiteka(http: &impl Http, iframe: &str) -> Result<Playback, Error> {
-    let html = http.text(&Request::get(iframe).header("User-Agent", BROWSER_UA))?;
-    let config: Value = between(&html, r#"<script id="dtkplayer-conf" type="application/json">"#, "</script>")
-        .and_then(|json| serde_json::from_str(json).ok())
-        .ok_or_else(|| Error::BadResponse(format!("no Digiteka player on {iframe}")))?;
-    https(config["video"]["src"]["live"]["src"].as_str(), iframe)
 }
 
 pub fn tv_monaco(http: &impl Http) -> Result<Playback, Error> {
@@ -158,15 +149,6 @@ mod tests {
         assert_eq!(hdr_visio(&http, "https://www.tv7.fr/").unwrap().url, "https://tv7.live-kd.com/live/tv7/ngrp:tv7_Wifi/playlist.m3u8");
         let bare = FakeHttp::new().on("https://www.tv7.fr/", 200, "<html></html>");
         assert!(matches!(hdr_visio(&bare, "https://www.tv7.fr/"), Err(Error::BadResponse(m)) if m.contains("no HDR_VISIO")));
-    }
-
-    #[test]
-    fn digiteka_reads_the_player_configuration() {
-        let iframe = "https://www.ultimedia.com/deliver/generic/iframe/mdtk/01521514/zone/1/showtitle/1/src/qvrlxxf";
-        let http = FakeHttp::new().on(iframe, 200, &fixture("ultimedia-iframe.html"));
-        assert_eq!(digiteka(&http, iframe), Ok(Playback::direct("https://live-20minutestv.digiteka.com/1961167769/index.m3u8")));
-        let old = FakeHttp::new().on(iframe, 200, "<script>DtkPlayer.init({})</script>");
-        assert!(matches!(digiteka(&old, iframe), Err(Error::BadResponse(m)) if m.contains("no Digiteka")));
     }
 
     #[test]

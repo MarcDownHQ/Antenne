@@ -209,7 +209,6 @@ fn kind(source: &Source) -> &'static str {
         Source::Equidia { .. } => "equidia",
         Source::EasyBroadcast { .. } => "easybroadcast",
         Source::HdrVisio { .. } => "hdrvisio",
-        Source::Digiteka { .. } => "digiteka",
         Source::TvMonaco => "tvmonaco",
         Source::M6plus { .. } => "m6plus",
         Source::Rmc { .. } => "rmc",
