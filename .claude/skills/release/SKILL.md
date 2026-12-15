@@ -10,7 +10,7 @@ publishes the release, so there is no undo once step 4 runs: a bad tag means a n
 
 ## 0. What a release publishes
 
-A GitHub release on `MarcDownHQ/Antenne` with `antenne.wasm` and `antenne.wasm.sha256`, its notes taken from the
+A GitHub release on `MarcDownHQ/Antenne` with `antenne.wasm`, `antenne.wasm.sha256` and `update.json`, its notes taken from the
 version's `CHANGELOG.md` section. The pipeline is in `brain/architecture/distribution.md`.
 
 ## 1. Pre-flight
@@ -87,5 +87,5 @@ d=$(mktemp -d) && gh release download v<x.y.z> -R MarcDownHQ/Antenne -D "$d" \
 
 ## Done when
 
-The tag is pushed, the GitHub release has `antenne.wasm` and its checksum, the checksum verifies, and
+The tag is pushed, the GitHub release has `antenne.wasm`, its checksum and the matching update manifest, the checksum verifies, and
 `CHANGELOG.md` has a dated section for it. Report the version and the release URL.
