@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Compatible Nightglass versions can check for Antenne releases under **Sources → Plugins** and install a newer version after confirmation.
+
 ### Changed
 
 - On compatible Nightglass versions, Antenne shows live channels immediately and loads replays from eight services in the background.

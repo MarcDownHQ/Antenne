@@ -46,13 +46,17 @@ Antenne needs Nightglass 0.7.0 or later (Antenne 0.1.0 is the last that loads in
 `antenne.wasm` from the latest [GitHub release](https://github.com/MarcDownHQ/Antenne/releases) into Nightglass's
 plugin folder:
 
-- Windows: `%APPDATA%\com.marcdownhq.nightglass\plugins`
-- macOS: `~/Library/Application Support/com.marcdownhq.nightglass/plugins`
-- Linux: `~/.local/share/com.marcdownhq.nightglass/plugins`
+- Windows: `%APPDATA%\dev.marcdown.nightglass\plugins`
+- macOS: `~/Library/Application Support/dev.marcdown.nightglass/plugins`
+- Linux: `~/.local/share/dev.marcdown.nightglass/plugins`
 
 If you copied the file manually, reload plugins and add Antenne under **Sources**. Installing from
 **Sources → Plugins** in Nightglass versions with automatic setup adds Antenne without a second step,
 including Antenne 0.4.2.
+
+New Nightglass versions also accept a drop on the desktop window. The development build declares
+a public update feed. Install a release containing that declaration once, then use **Sources → Plugins →
+Check for updates** to check for later versions. Antenne 0.4.2 and earlier need a manual upgrade.
 
 The development build uses contract 0.6.2. With a Nightglass version that supports progressive
 catalogues, you can watch live TV while the eight replay services load. Antenne 0.4.2 and older
