@@ -4,7 +4,7 @@
 
 ### Added
 
-- Compatible Nightglass versions can check for Antenne releases under **Sources → Plugins** and install a newer version after confirmation.
+- **Install this version manually once** if you have Antenne 0.4.2 or earlier. Nightglass 0.19.0 and later can then check for updates under **Sources → Plugins** and install them after confirmation.
 
 ### Changed
 
