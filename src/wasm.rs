@@ -6,6 +6,16 @@ use crate::{host, model};
 use nightglass_plugin::types::{Catalog, Channel, Config, Episode, Error, LicenseRequest, Media, Movie, Playback, ProviderInfo, Series};
 use nightglass_plugin::{Guest, export};
 
+const UPDATE: &str = concat!(
+    r#"{"version":""#,
+    env!("CARGO_PKG_VERSION"),
+    r#"","manifest":"https://github.com/MarcDownHQ/Antenne/releases/latest/download/update.json"}"#,
+);
+
+#[used]
+#[unsafe(link_section = "nightglass.update")]
+static UPDATE_SECTION: [u8; UPDATE.len()] = *UPDATE.as_bytes().first_chunk().unwrap();
+
 struct Antenne;
 
 fn error(e: model::Error) -> Error {

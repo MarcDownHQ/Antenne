@@ -51,6 +51,10 @@ jobs:
           mkdir dist
           cp target/wasm32-wasip2/release/antenne.wasm dist/antenne.wasm
           (cd dist && sha256sum antenne.wasm >antenne.wasm.sha256)
+          jq -n --arg version "${TAG#v}" \
+            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$TAG/antenne.wasm" \
+            --arg sha256 "$(cut -d' ' -f1 dist/antenne.wasm.sha256)" \
+            '{version: $version, url: $url, sha256: $sha256}' >dist/update.json
 
       - name: Release notes from the changelog
         run: |
@@ -73,5 +77,6 @@ jobs:
           files: |
             dist/antenne.wasm
             dist/antenne.wasm.sha256
+            dist/update.json
           fail_on_unmatched_files: true
           make_latest: true
