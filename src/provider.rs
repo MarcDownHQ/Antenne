@@ -85,7 +85,7 @@ pub fn catchup_url(http: &impl Http, storage: &impl Storage, channel: &str, star
 
 fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i64, end: i64, now: i64) -> Result<Playback, Error> {
     let entry = catalog::find(channel).ok_or_else(|| Error::BadResponse(format!("unknown channel: {channel}")))?;
-    let (Source::FranceTv { si_id }, Some(window)) = (entry.source, catchup::window_of(channel)) else {
+    let Some(window) = catchup::window_of(channel) else {
         return Err(Error::BadResponse(format!("no catch-up on {}", entry.name)));
     };
     if start >= end || start > now {
@@ -94,7 +94,11 @@ fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i6
     if start < now - i64::from(window) {
         return Err(Error::BadResponse(format!("{} is kept for the last {} hours", entry.name, window / 3600)));
     }
-    let live = francetv::resolve(http, storage, si_id)?;
+    let live = match entry.source {
+        Source::FranceTv { si_id } => francetv::resolve(http, storage, si_id)?,
+        Source::Canalplus { epg } => canalplus::resolve(http, epg, now_ms())?,
+        _ => return Err(Error::BadResponse(format!("no catch-up on {}", entry.name))),
+    };
     Ok(Playback { url: catchup::mark(&live.url, start, end), relay: Some(Relay { browser: None, filter: true }), ..live })
 }
 
@@ -520,6 +524,17 @@ mod tests {
         assert!(refused("france-2", 21_000, 22_000).contains("not aired"));
         assert!(refused("france-2", 1000, 2000).contains("last 4 hours"));
         assert!(refused("tf1-x", 1, 2).contains("unknown channel"));
+    }
+
+    #[test]
+    fn a_past_programme_of_cstar_is_its_marked_manifest_through_a_filtering_relay() {
+        let now = 1_796_106_609;
+        let playback = catchup_at(&crate::canalplus::fake_cstar(), &FakeStorage::new(), "cstar", now - 7200, now - 5400, now).unwrap();
+        assert!(playback.url.ends_with(&format!("/cstar-hd.mpd?antenne_window={}-{}", now - 7200, now - 5400)), "{}", playback.url);
+        assert_eq!(playback.relay, Some(Relay { browser: None, filter: true }));
+        assert!(playback.drm.is_some_and(|d| d.manifest == crate::model::Manifest::Dash));
+        let refused = catchup_at(&FakeHttp::new(), &FakeStorage::new(), "cstar", now - 9 * 3600, now - 8 * 3600, now);
+        assert!(matches!(refused, Err(Error::BadResponse(m)) if m.contains("last 8 hours")));
     }
 
     #[test]

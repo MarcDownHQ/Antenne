@@ -6,7 +6,7 @@
 const FRANCE_TV: u32 = 4 * 3600;
 
 /// The lives that keep their last hours with one clock and no splice, and how far back they reach: France TV's as
-/// observed on 2026-12-05.
+/// observed on 2026-12-05, canalplus.com's CStar on 2026-12-18.
 pub const CHANNELS: &[(&str, u32)] = &[
     ("france-2", FRANCE_TV),
     ("france-3", FRANCE_TV),
@@ -18,6 +18,7 @@ pub const CHANNELS: &[(&str, u32)] = &[
     ("tv5monde", FRANCE_TV),
     ("mieux", FRANCE_TV),
     ("france-24", FRANCE_TV),
+    ("cstar", 8 * 3600),
 ];
 
 /// How far back `channel`'s catch-up reaches, in seconds; none for a channel without one.
