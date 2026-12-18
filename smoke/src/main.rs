@@ -13,7 +13,9 @@
 //! `m6-listing` lists the M6+ channel pages, as the catalog does, and fails when they give no programme.
 //! `guide` checks that the XMLTV guide still lists a programme for every channel mapped to it.
 //! `dm-listing` checks that the listing of the channels' replays on Dailymotion has a programme in every group.
-//! `catchup:<channel>` plays the half hour that started two hours ago on a France TV live instead.
+//! `catchup:<channel>` plays the half hour that started two hours ago on a live that keeps its last hours instead.
+//! `window:<channel>` reports how far back a live's playlist or manifest reaches; `--windows` does it for every channel
+//! that plays without an account.
 //! `--canary` checks one channel per kind of source instead, skipping the kinds that need an account, one replay
 //! per platform, one catch-up and the guide. Only the picks in `SIGN_IN_PICKS`, whose videos all need an account,
 //! pass at the sign-in prompt; it fails any other.
@@ -195,8 +197,17 @@ fn dash(text: &str) -> Result<String, String> {
     }
     let count = |needle: &str| text.matches(needle).count();
     let widevine = text.to_ascii_lowercase().contains("edef8ba9-79d6-4ace-a3c8-27dcd51d21ed");
-    let report =
-        format!("DASH, {} adaptation sets, {} representations, Widevine: {widevine}", count("<AdaptationSet"), count("<Representation"));
+    let attr = |name: &str| {
+        let key = format!(" {name}=\"");
+        text.find(&key).map_or("-", |i| text[i + key.len()..].split('"').next().unwrap_or("-"))
+    };
+    let report = format!(
+        "DASH {}, {} adaptation sets, {} representations, Widevine: {widevine}, duration {}",
+        attr("type"),
+        count("<AdaptationSet"),
+        count("<Representation"),
+        attr("mediaPresentationDuration")
+    );
     if count("<Representation") == 0 { Err(format!("no representations: {report}")) } else { Ok(report) }
 }
 
@@ -259,6 +270,7 @@ fn canaries() -> Vec<(&'static str, Option<&'static str>)> {
     picks.push(("tf1-replay", Some("replay:tf1:lci/20h-rochebin")));
     picks.push(("guide", Some("guide")));
     picks.push(("catchup", Some("catchup:france-2")));
+    picks.push(("catchup-dash", Some("catchup:cstar")));
     picks
 }
 
@@ -342,7 +354,73 @@ fn replays(client: &Client) -> Result<String, String> {
     ))
 }
 
+/// How far back a live's playlist or manifest reaches, and whether one clock dates it all.
+fn probe_window(client: &Client, storage: &Memory, playback: &Playback) -> Result<String, String> {
+    let browser = playback.relay.as_ref().and_then(|r| r.browser);
+    let filtered = playback.relay.as_ref().is_some_and(|r| r.filter);
+    let get = |url: &str| -> Result<(String, String, u16), String> {
+        let mut request = Request::get(url);
+        request.headers.clone_from(&playback.headers);
+        request.browser = browser;
+        let (r, at) = client.fetch(&request).map_err(|e| format!("{e:?}"))?;
+        let mut body = r.body;
+        if filtered {
+            body = provider::filter(storage, &Vec::new(), &at, Media { content_type: None, body }).body;
+        }
+        Ok((String::from_utf8_lossy(&body).into_owned(), at, r.status))
+    };
+    let (text, at, status) = get(&playback.url)?;
+    if text.contains("<MPD") {
+        let attr = |name: &str| {
+            text.find(&format!("{name}=\"")).map(|i| {
+                let s = &text[i + name.len() + 2..];
+                s[..s.find('"').unwrap_or(0)].to_string()
+            })
+        };
+        return Ok(format!(
+            "DASH type={:?} timeShiftBufferDepth={:?} periods={} SegmentTimeline={} availabilityStartTime={:?}",
+            attr("type"),
+            attr("timeShiftBufferDepth"),
+            text.matches("<Period").count(),
+            text.contains("<SegmentTimeline"),
+            attr("availabilityStartTime")
+        ));
+    }
+    if !text.starts_with("#EXTM3U") {
+        return Err(format!("master answered {status}, not a playlist"));
+    }
+    let media = if text.contains("#EXTINF:") {
+        (text.clone(), at.clone())
+    } else {
+        let first = uris(&text).first().copied().ok_or("no variant")?;
+        let url = Url::parse(&at).map_err(|e| e.to_string())?.join(first).map_err(|e| e.to_string())?;
+        let (t, a, _) = get(url.as_str())?;
+        (t, a)
+    };
+    let t = &media.0;
+    let seconds: f64 = t.lines().filter_map(|l| l.strip_prefix("#EXTINF:")).filter_map(|l| l.split(',').next()?.parse::<f64>().ok()).sum();
+    let pdt: Vec<&str> = t.lines().filter_map(|l| l.strip_prefix("#EXT-X-PROGRAM-DATE-TIME:")).collect();
+    let target = t.lines().find_map(|l| l.strip_prefix("#EXT-X-TARGETDURATION:")).unwrap_or("?");
+    let kind = t.lines().find_map(|l| l.strip_prefix("#EXT-X-PLAYLIST-TYPE:")).unwrap_or("-");
+    Ok(format!(
+        "HLS {} segments, {:.0} s ({:.1} h), target {target}, type {kind}, PDT {} (first {:?}), discontinuities {}, endlist {}, host {}",
+        uris(t).len(),
+        seconds,
+        seconds / 3600.0,
+        pdt.len(),
+        pdt.first(),
+        t.matches("#EXT-X-DISCONTINUITY\n").count() + t.matches("#EXT-X-DISCONTINUITY\r").count(),
+        t.contains("#EXT-X-ENDLIST"),
+        Url::parse(&media.1).ok().and_then(|u| u.host_str().map(String::from)).unwrap_or_default()
+    ))
+}
+
 fn run(client: &Client, storage: &Memory, id: &str, free: bool) -> Result<String, String> {
+    if let Some(channel) = id.strip_prefix("window:") {
+        return provider::stream_url(client, storage, &Vec::new(), channel)
+            .map_err(|e| format!("{e:?}"))
+            .and_then(|p| probe_window(client, storage, &p));
+    }
     if id == "guide" {
         return guide(client);
     }
@@ -363,7 +441,11 @@ fn run(client: &Client, storage: &Memory, id: &str, free: bool) -> Result<String
     if let Some(channel) = id.strip_prefix("catchup:") {
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs().cast_signed());
         let playback = provider::catchup_url(client, storage, channel, now - 7200, now - 5400).map_err(|e| format!("{e:?}"))?;
-        return check(client, storage, &playback);
+        let report = check(client, storage, &playback)?;
+        if report.starts_with("DASH") && !report.starts_with("DASH static") {
+            return Err(format!("the manifest was not cut: {report}"));
+        }
+        return Ok(report);
     }
     if let Some(stream) = id.strip_prefix("video:") {
         return match provider::video_url(client, storage, stream) {
@@ -409,6 +491,9 @@ fn main() -> ExitCode {
             }
         }
         return if failed { ExitCode::FAILURE } else { ExitCode::SUCCESS };
+    }
+    if args.first().is_some_and(|a| a == "--windows") {
+        args = CHANNELS.iter().filter(|e| !needs_account(e)).map(|e| format!("window:{}", e.id)).collect();
     }
     if args.is_empty() {
         args = ["cnews", "france-2", "bfmtv"].map(String::from).to_vec();
