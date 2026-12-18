@@ -70,7 +70,10 @@ pub fn stream_url(http: &impl Http, storage: &impl Storage, _config: &Config, ch
 pub fn filter(storage: &impl Storage, _config: &Config, url: &str, media: Media) -> Media {
     if catchup::window(url).is_some() {
         let cut = catchup::filter(url, &String::from_utf8_lossy(&media.body), now_secs());
-        return cut.map_or(media, |body| Media { content_type: Some("application/vnd.apple.mpegurl".into()), body: body.into_bytes() });
+        return cut.map_or(media, |body| {
+            let kind = if body.starts_with("#EXTM3U") { "application/vnd.apple.mpegurl" } else { "application/dash+xml" };
+            Media { content_type: Some(kind.into()), body: body.into_bytes() }
+        });
     }
     hls::filter(storage, url, media)
 }
@@ -528,6 +531,11 @@ mod tests {
         assert!(String::from_utf8(cut.body).unwrap().ends_with("#EXT-X-ENDLIST\n"));
         let segment = Media { content_type: None, body: b"ts".to_vec() };
         assert_eq!(filter(&FakeStorage::new(), &Vec::new(), &url, segment.clone()), segment);
+        let mpd = fixture("canalplus-dvr-cstar.mpd");
+        let url = catchup::mark("https://a.test/cstar.mpd", 1_797_571_110, 1_797_571_140);
+        let cut = filter(&FakeStorage::new(), &Vec::new(), &url, Media { content_type: None, body: mpd.into_bytes() });
+        assert_eq!(cut.content_type.as_deref(), Some("application/dash+xml"));
+        assert!(String::from_utf8(cut.body).unwrap().contains(r#"type="static""#));
     }
 
     #[test]

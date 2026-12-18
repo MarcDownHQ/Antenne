@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:mpeg:dash:schema:mpd:2011 DASH-MPD.xsd" xmlns:cenc="urn:mpeg:cenc:2013" xmlns:mspr="urn:microsoft:playready" profiles="urn:mpeg:dash:profile:isoff-live:2011" type="dynamic" availabilityStartTime="2015-01-01T00:00:00Z" publishTime="2026-12-18T13:16:35.044993Z" minimumUpdatePeriod="PT2S" minBufferTime="PT2S" timeShiftBufferDepth="PT8H" maxSegmentDuration="PT4S">
+  <Period id="period_348229869000000" start="PT96730H31M9S">
+    <BaseURL>../_shared_d0e0068dcbd52196f7943a92a903ebca/</BaseURL>
+        <AdaptationSet id="4" group="1" mimeType="audio/mp4" lang="fr" contentType="audio" segmentAlignment="true">
+
+      <ContentProtection schemeIdUri="urn:mpeg:dash:mp4protection:2011" value="cenc" cenc:default_KID="e88160c1-fc93-4697-b5f0-f3a5b927cb2e"/>
+      <ContentProtection schemeIdUri="urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed" value="Widevine Content Protection"><cenc:pssh>AAAAW3Bzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAADsIARIQ6IFgwfyTRpe18POluSfLLhoIV2lkZXZpbmUiFTUxM180MDI0XzIwMjYwMTEzMTExN0jj3JWbBg==</cenc:pssh></ContentProtection>      <Role schemeIdUri="urn:mpeg:dash:role:2011" value="main" />
+      <SegmentTemplate timescale="10000000" presentationTimeOffset="3482298690000000" initialization="cstar-hd-$RepresentationID$-p=348229869000000-init.mp4" media="cstar-hd-$RepresentationID$-p=348229869000000-$Time$.mp4">
+        <SegmentTimeline>
+          <S t="3775007038000000" d="19200000" r="4" />
+          <S d="19626667" />
+          <S d="37973333" />
+          <S d="19200000" r="4" />
+          <S d="20906667" />
+          <S d="36693333" />
+          <S d="19200000" r="8" />
+          <S d="21333334" />
+          <S d="29866666" />
+          <S d="25600000" />
+          <S d="19200000" r="98" />
+          <S d="28160000" />
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="mp4a_96000_fra=20000" bandwidth="96000" audioSamplingRate="48000" codecs="mp4a.40.2">
+        <AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="2" />
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="9" group="2" mimeType="video/mp4" startWithSAP="1" contentType="video" par="16:9" minBandwidth="190000" maxBandwidth="2100000" minWidth="416" maxWidth="1920" minHeight="234" maxHeight="1080" maxFrameRate="50" segmentAlignment="true">
+
+      <ContentProtection schemeIdUri="urn:mpeg:dash:mp4protection:2011" value="cenc" cenc:default_KID="4956b081-31f3-448a-9ab6-2f48cddf670a"/>
+      <ContentProtection schemeIdUri="urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed" value="Widevine Content Protection"><cenc:pssh>AAAAW3Bzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAADsIARIQSVawgTHzRIqati9Izd9nChoIV2lkZXZpbmUiFTUxM180MDI0XzIwMjYwMTEzMTExN0jj3JWbBg==</cenc:pssh></ContentProtection>      <SupplementalProperty schemeIdUri="urn:mpeg:dash:adaptation-set-switching:2016" value="10,11,9" />
+      <Role schemeIdUri="urn:mpeg:dash:role:2011" value="main" />
+      <SegmentTemplate timescale="10000000" presentationTimeOffset="3482298690000000" initialization="cstar-hd-$RepresentationID$-p=348229869000000-init.mp4" media="cstar-hd-$RepresentationID$-p=348229869000000-$Time$.mp4">
+        <SegmentTimeline>
+          <S t="3775007038000000" d="19200000" r="4" />
+          <S d="19600000" />
+          <S d="38000000" />
+          <S d="19200000" r="4" />
+          <S d="20800000" />
+          <S d="36800000" />
+          <S d="19200000" r="8" />
+          <S d="21200000" />
+          <S d="30000000" />
+          <S d="25600000" />
+          <S d="19200000" r="98" />
+          <S d="28000000" />
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation id="avc1_190000=10000" bandwidth="190000" width="416" height="234" sar="1:1" frameRate="25" codecs="avc1.4d401e" />
+      <Representation id="avc1_750000=10001" bandwidth="750000" width="480" height="270" sar="1:1" frameRate="25" codecs="avc1.4d401e" />
+    </AdaptationSet>
+  </Period>
+</MPD>

@@ -1,6 +1,7 @@
 //! Catch-up on a live that keeps its last hours, which `filter` cuts to the programme asked for.
 //! The master is marked with the window; `filter` passes the mark on to every playlist the master names, then cuts
-//! each one to the segments of the window, closed like a VOD once the programme has ended.
+//! each one to the segments of the window, closed like a VOD once the programme has ended. A DASH manifest is cut
+//! by [`crate::mpd::cut`].
 
 const FRANCE_TV: u32 = 4 * 3600;
 
@@ -41,9 +42,12 @@ pub fn window(url: &str) -> Option<(i64, i64)> {
     Some((start.parse().ok()?, end.parse().ok()?))
 }
 
-/// A playlist of a marked catch-up, cut to its window; anything else as it came.
+/// A playlist or DASH manifest of a marked catch-up, cut to its window; anything else as it came.
 pub fn filter(url: &str, body: &str, now: i64) -> Option<String> {
     let (start, end) = window(url)?;
+    if body.trim_start().starts_with('<') {
+        return crate::mpd::cut(body, start, end);
+    }
     if !body.starts_with("#EXTM3U") {
         return None;
     }

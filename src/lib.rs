@@ -18,6 +18,7 @@ mod html;
 pub mod m6plus;
 pub mod m6replay;
 pub mod model;
+pub mod mpd;
 pub mod novo19;
 pub mod provider;
 pub mod replays;
