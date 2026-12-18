@@ -75,21 +75,21 @@ pub fn filter(storage: &impl Storage, _config: &Config, url: &str, media: Media)
     hls::filter(storage, url, media)
 }
 
-/// The programme of `channel` from `start` to `end` (Unix seconds), cut out of the France TV live's last 4 hours.
+/// The programme of `channel` from `start` to `end` (Unix seconds), cut out of the last hours its live keeps.
 pub fn catchup_url(http: &impl Http, storage: &impl Storage, channel: &str, start: i64, end: i64) -> Result<Playback, Error> {
     catchup_at(http, storage, channel, start, end, now_secs())
 }
 
 fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i64, end: i64, now: i64) -> Result<Playback, Error> {
     let entry = catalog::find(channel).ok_or_else(|| Error::BadResponse(format!("unknown channel: {channel}")))?;
-    let (Source::FranceTv { si_id }, true) = (entry.source, catchup::CHANNELS.contains(&channel)) else {
+    let (Source::FranceTv { si_id }, Some(window)) = (entry.source, catchup::window_of(channel)) else {
         return Err(Error::BadResponse(format!("no catch-up on {}", entry.name)));
     };
     if start >= end || start > now {
         return Err(Error::BadResponse(format!("{} has not aired that programme yet", entry.name)));
     }
-    if start < now - i64::from(catchup::WINDOW) {
-        return Err(Error::BadResponse(format!("France TV keeps the last 4 hours of {}", entry.name)));
+    if start < now - i64::from(window) {
+        return Err(Error::BadResponse(format!("{} is kept for the last {} hours", entry.name, window / 3600)));
     }
     let live = francetv::resolve(http, storage, si_id)?;
     Ok(Playback { url: catchup::mark(&live.url, start, end), relay: Some(Relay { browser: None, filter: true }), ..live })
