@@ -22,11 +22,12 @@ channel's programmes as series, their films and TV films as movies, played as Wi
 the time, TF1's news need no account, the others the same TF1+ sign-in as the lives. And the replays LCP, Public Sénat,
 L'Équipe, CNews and T18 put on Dailymotion, each channel's programmes as series.
 
-**Status 0.5.0.** On 2026-12-16, 93 live channels played in the smoke check, 12 reached the
-expected sign-in prompts and TéléNantes was off air. The Widevine replays (TF1+, M6+, RMC BFM Play,
+**Status 0.6.0.** On 2026-12-18, 93 live channels played in the smoke check, 12 reached the
+expected sign-in prompts and TéléNantes was off air. CStar's catch-up returned a static manifest of the half hour
+asked for but has not been played in Nightglass yet. The Widevine replays (TF1+, M6+, RMC BFM Play,
 Novo19, TV5Monde Plus) returned a Widevine manifest but have not been played through Nightglass's CDM yet. A Dailymotion master is refused about once in twenty fetches; the Nightglass
 relay asks it again since [PR #44](https://github.com/MarcDownHQ/nightglass/pull/44) (see [TODO.md](TODO.md)). Antenne
-0.5.0 uses plugin contract 0.6.2 and requires Nightglass 0.7.0 or later; an older Nightglass does not load it. The M6+
+0.6.0 uses plugin contract 0.6.2 and requires Nightglass 0.7.0 or later; an older Nightglass does not load it. The M6+
 channels played at 1080p on 2026-11-26 once two Nightglass decryption bugs were worked around outside Antenne, both
 fixed since in Nightglass 0.6.0; the RMC BFM Play channels played at 1080p through Nightglass [PR
 #48](https://github.com/MarcDownHQ/nightglass/pull/48) on 2026-11-30, with a short A-V drift at the stream's splices;
