@@ -44,7 +44,7 @@ TF1+ replays, which are Widevine, Nightglass also calls it for each license.
 | Where do the LCP, Public Sénat, L'Équipe, CNews and T18 replays come from? | [features/dmsites.md](features/dmsites.md) |
 | Which TV5Monde Plus replays are listed, how do they play, and why is France 24 not a source? | [features/tv5monde.md](features/tv5monde.md) |
 | Which TF1+ replays are listed, which need an account, and how is their license asked for? | [features/tf1-replay.md](features/tf1-replay.md) |
-| Which channels have catch-up, and how is a programme cut out of the live? | [features/france-tv.md](features/france-tv.md) |
+| Which channels have catch-up, and how is a programme cut out of the live? | [features/france-tv.md](features/france-tv.md), [features/canalplus.md](features/canalplus.md) |
 | What happens with DRM? | [features/m6plus.md](features/m6plus.md), [features/rmc.md](features/rmc.md), [features/canalplus.md](features/canalplus.md), [features/novo19.md](features/novo19.md), [decisions.md](decisions.md), [features/france-tv.md](features/france-tv.md), [features/dailymotion.md](features/dailymotion.md) |
 | How does M6+ sign in, and what happens when the viewer removes the device? | [features/m6plus.md](features/m6plus.md) |
 | How does RMC BFM Play sign in, and what happens when the viewer signs the TV out? | [features/rmc.md](features/rmc.md) |

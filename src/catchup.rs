@@ -1,13 +1,30 @@
-//! Catch-up on a France TV live: its playlists keep the last 4 hours, which `filter` cuts to the programme asked for.
+//! Catch-up on a live that keeps its last hours, which `filter` cuts to the programme asked for.
 //! The master is marked with the window; `filter` passes the mark on to every playlist the master names, then cuts
-//! each one to the segments of the window, closed like a VOD once the programme has ended.
+//! each one to the segments of the window, closed like a VOD once the programme has ended. A DASH manifest is cut
+//! by [`crate::mpd::cut`].
 
-/// How far back the playlists of [`CHANNELS`] reach.
-pub const WINDOW: u32 = 4 * 3600;
+const FRANCE_TV: u32 = 4 * 3600;
 
-/// The France TV lives whose playlists keep [`WINDOW`] with one clock and no splice, as observed on 2026-12-05.
-pub const CHANNELS: &[&str] =
-    &["france-2", "france-3", "france-4", "france-5", "franceinfo", "lcp", "arte", "tv5monde", "mieux", "france-24"];
+/// The lives that keep their last hours with one clock and no splice, and how far back they reach: France TV's as
+/// observed on 2026-12-05, canalplus.com's CStar on 2026-12-18.
+pub const CHANNELS: &[(&str, u32)] = &[
+    ("france-2", FRANCE_TV),
+    ("france-3", FRANCE_TV),
+    ("france-4", FRANCE_TV),
+    ("france-5", FRANCE_TV),
+    ("franceinfo", FRANCE_TV),
+    ("lcp", FRANCE_TV),
+    ("arte", FRANCE_TV),
+    ("tv5monde", FRANCE_TV),
+    ("mieux", FRANCE_TV),
+    ("france-24", FRANCE_TV),
+    ("cstar", 8 * 3600),
+];
+
+/// How far back `channel`'s catch-up reaches, in seconds; none for a channel without one.
+pub fn window_of(channel: &str) -> Option<u32> {
+    CHANNELS.iter().find(|(id, _)| *id == channel).map(|(_, seconds)| *seconds)
+}
 
 use std::fmt::Write;
 
@@ -26,9 +43,12 @@ pub fn window(url: &str) -> Option<(i64, i64)> {
     Some((start.parse().ok()?, end.parse().ok()?))
 }
 
-/// A playlist of a marked catch-up, cut to its window; anything else as it came.
+/// A playlist or DASH manifest of a marked catch-up, cut to its window; anything else as it came.
 pub fn filter(url: &str, body: &str, now: i64) -> Option<String> {
     let (start, end) = window(url)?;
+    if body.trim_start().starts_with('<') {
+        return crate::mpd::cut(body, start, end);
+    }
     if !body.starts_with("#EXTM3U") {
         return None;
     }

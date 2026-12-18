@@ -70,28 +70,35 @@ pub fn stream_url(http: &impl Http, storage: &impl Storage, _config: &Config, ch
 pub fn filter(storage: &impl Storage, _config: &Config, url: &str, media: Media) -> Media {
     if catchup::window(url).is_some() {
         let cut = catchup::filter(url, &String::from_utf8_lossy(&media.body), now_secs());
-        return cut.map_or(media, |body| Media { content_type: Some("application/vnd.apple.mpegurl".into()), body: body.into_bytes() });
+        return cut.map_or(media, |body| {
+            let kind = if body.starts_with("#EXTM3U") { "application/vnd.apple.mpegurl" } else { "application/dash+xml" };
+            Media { content_type: Some(kind.into()), body: body.into_bytes() }
+        });
     }
     hls::filter(storage, url, media)
 }
 
-/// The programme of `channel` from `start` to `end` (Unix seconds), cut out of the France TV live's last 4 hours.
+/// The programme of `channel` from `start` to `end` (Unix seconds), cut out of the last hours its live keeps.
 pub fn catchup_url(http: &impl Http, storage: &impl Storage, channel: &str, start: i64, end: i64) -> Result<Playback, Error> {
     catchup_at(http, storage, channel, start, end, now_secs())
 }
 
 fn catchup_at(http: &impl Http, storage: &impl Storage, channel: &str, start: i64, end: i64, now: i64) -> Result<Playback, Error> {
     let entry = catalog::find(channel).ok_or_else(|| Error::BadResponse(format!("unknown channel: {channel}")))?;
-    let (Source::FranceTv { si_id }, true) = (entry.source, catchup::CHANNELS.contains(&channel)) else {
+    let Some(window) = catchup::window_of(channel) else {
         return Err(Error::BadResponse(format!("no catch-up on {}", entry.name)));
     };
     if start >= end || start > now {
         return Err(Error::BadResponse(format!("{} has not aired that programme yet", entry.name)));
     }
-    if start < now - i64::from(catchup::WINDOW) {
-        return Err(Error::BadResponse(format!("France TV keeps the last 4 hours of {}", entry.name)));
+    if start < now - i64::from(window) {
+        return Err(Error::BadResponse(format!("{} is kept for the last {} hours", entry.name, window / 3600)));
     }
-    let live = francetv::resolve(http, storage, si_id)?;
+    let live = match entry.source {
+        Source::FranceTv { si_id } => francetv::resolve(http, storage, si_id)?,
+        Source::Canalplus { epg } => canalplus::resolve(http, epg, now_ms())?,
+        _ => return Err(Error::BadResponse(format!("no catch-up on {}", entry.name))),
+    };
     Ok(Playback { url: catchup::mark(&live.url, start, end), relay: Some(Relay { browser: None, filter: true }), ..live })
 }
 
@@ -520,6 +527,17 @@ mod tests {
     }
 
     #[test]
+    fn a_past_programme_of_cstar_is_its_marked_manifest_through_a_filtering_relay() {
+        let now = 1_796_106_609;
+        let playback = catchup_at(&crate::canalplus::fake_cstar(), &FakeStorage::new(), "cstar", now - 7200, now - 5400, now).unwrap();
+        assert!(playback.url.ends_with(&format!("/cstar-hd.mpd?antenne_window={}-{}", now - 7200, now - 5400)), "{}", playback.url);
+        assert_eq!(playback.relay, Some(Relay { browser: None, filter: true }));
+        assert!(playback.drm.is_some_and(|d| d.manifest == crate::model::Manifest::Dash));
+        let refused = catchup_at(&FakeHttp::new(), &FakeStorage::new(), "cstar", now - 9 * 3600, now - 8 * 3600, now);
+        assert!(matches!(refused, Err(Error::BadResponse(m)) if m.contains("last 8 hours")));
+    }
+
+    #[test]
     fn a_marked_playlist_is_cut_and_anything_else_passes() {
         let variant = fixture("ftv-live-variant-france-2.m3u8");
         let url = catchup::mark("https://a.test/v.m3u8", 1_796_311_535, 1_796_311_555);
@@ -528,6 +546,11 @@ mod tests {
         assert!(String::from_utf8(cut.body).unwrap().ends_with("#EXT-X-ENDLIST\n"));
         let segment = Media { content_type: None, body: b"ts".to_vec() };
         assert_eq!(filter(&FakeStorage::new(), &Vec::new(), &url, segment.clone()), segment);
+        let mpd = fixture("canalplus-dvr-cstar.mpd");
+        let url = catchup::mark("https://a.test/cstar.mpd", 1_797_571_110, 1_797_571_140);
+        let cut = filter(&FakeStorage::new(), &Vec::new(), &url, Media { content_type: None, body: mpd.into_bytes() });
+        assert_eq!(cut.content_type.as_deref(), Some("application/dash+xml"));
+        assert!(String::from_utf8(cut.body).unwrap().contains(r#"type="static""#));
     }
 
     #[test]

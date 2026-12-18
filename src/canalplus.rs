@@ -94,6 +94,12 @@ fn bad(what: &str) -> Error {
     Error::BadResponse(format!("canalplus.com: {what}"))
 }
 
+/// CStar's live as the fixtures resolve it.
+#[cfg(test)]
+pub(crate) fn fake_cstar() -> crate::testing::FakeHttp {
+    tests::live(&crate::testing::fixture("canalplus-init.json"))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -103,7 +109,7 @@ mod tests {
     const ROUTE: &str = "https://routemeup.canalplus-bo.net/plfiles/v2/metr/dash-ssl-event/cstar-hd.json?token=rmu-token";
     const MANIFEST: &str = "https://dsh-m015-live-aka-canalplus.akamaized.net/__token__exp=1796110000~acl=%2f*~hmac=0123/live/disk/cstar-hd/dash-fhddvr-event/cstar-hd.mpd";
 
-    fn live(init: &str) -> FakeHttp {
+    pub(super) fn live(init: &str) -> FakeHttp {
         FakeHttp::new().on(PASS, 200, &fixture("canalplus-token.json")).on(INIT, 200, init).on(
             ROUTE,
             200,

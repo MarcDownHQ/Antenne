@@ -74,7 +74,13 @@ what it keeps. It fails when no France TV page answered.
 
 `catchup:<channel>` (`catchup:france-2`) asks `provider::catchup_url` for the half hour that started two hours ago,
 passes the master and the playlists through `provider::filter` as the relay would, and fetches the first segment of
-the cut playlist (France 2, Arte and France 24 passed on 2026-12-05, about 235 segments each).
+the cut playlist (France 2, Arte and France 24 passed on 2026-12-05, about 235 segments each). On a DASH live it
+reads the cut manifest and fails unless it is static: CStar's was a static manifest of exactly 1800 s on 2026-12-18.
+
+`window:<channel>` reports how far back a live reaches: for HLS, the first variant's segments, their total length, how
+many carry a `PROGRAM-DATE-TIME` and how many discontinuities; for DASH, the manifest's type and
+`timeShiftBufferDepth`. `--windows` runs it on every channel that plays without an account (see
+[services.md](services.md#live-windows) for what it found).
 
 ## The canary
 
@@ -89,7 +95,7 @@ and skips M6+ and RMC BFM Play, where every channel needs one. It also plays the
 Patron incognito's M6+ videos as `m6-replay` (both stop at the sign-in prompt, the only picks that may), the M6+ channel
 pages as `m6-listing`, a Novo19 video as `novo19-replay`, the newest La Matinale of CNews as `dailymotion-replay`, a
 Chez Calvi of T18 as `t18-replay`, a TV5Monde Plus video as `tv5monde-replay`, LCI's newest 20h as `tf1-replay`, half an
-hour of France 2 from two hours back as `catchup:france-2`, and runs the `dm-listing` check as `dailymotion-listing` and
+hour of France 2 from two hours back as `catchup:france-2` and of CStar as `catchup-dash`, and runs the `dm-listing` check as `dailymotion-listing` and
 the `guide` check, so a renamed guide id opens an issue. The kinds are an exhaustive match, so a new source does not
 build until it gets a name there. Any other pick that meets a sign-in prompt fails: TF1's own 20h asked for one on
 2026-12-09, which is why the TF1+ replay pick is LCI's. Errors cut each address to its host and last path segment, since

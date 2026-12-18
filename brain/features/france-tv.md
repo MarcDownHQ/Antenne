@@ -29,13 +29,14 @@ token. So a playback lasts hours, while a signed master is only reused for 5 min
 
 Ten lives keep the last 4 hours in their playlists, with one `PROGRAM-DATE-TIME` at the head, 7.68 s segments and no
 splice: France 2, 3, 4 and 5, franceinfo, LCP, Arte, TV5Monde, Mieux and France 24 (`catchup::CHANNELS`, observed on
-2026-12-05). Their catalog entries carry `catchup-window: 14400`, so Nightglass offers "Replay" and "Watch from the
+2026-12-05; on 2026-12-18 TV5Monde showed one `EXT-X-DISCONTINUITY` followed by its own `PROGRAM-DATE-TIME`, which
+the cut dates again from). CStar's catch-up, from an 8-hour DASH window, is in [canalplus.md](canalplus.md). Their catalog entries carry `catchup-window: 14400`, so Nightglass offers "Replay" and "Watch from the
 start" on their past programmes in the guide. The France 3 editions and the france.tv channels keep about a minute;
 France TV Sport and INA keep 4 hours but splice in ads (`EXT-X-DISCONTINUITY`), which would shift the clock, so they
 are left out. France TV honours no time-range parameter.
 
-`catchup-url` refuses a channel not in the list, a programme not started yet, and one that started more than 4
-hours ago. Otherwise it resolves the live as usual and returns its signed master with
+`catchup-url` refuses a channel not in the list, a programme not started yet, and one that started before the
+channel's window (4 hours here). Otherwise it resolves the live as usual and returns its signed master with
 `antenne_window=<start>-<end>` appended (the service ignores it), through a relay with the filter on:
 
 1. `filter` on the master makes every playlist it names (variants, audio, subtitles) absolute and marked, since the
