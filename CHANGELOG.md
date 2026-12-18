@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- Catch-up on CStar: "Replay" and "Watch from the start" on its programmes of the last 8 hours. A programme still on
+  plays up to the moment it was opened.
+
 ## [0.5.0] - 2026-12-15
 
 ### Added

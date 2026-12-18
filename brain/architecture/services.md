@@ -399,6 +399,8 @@ with plain HTTP (no browser headers or cookies needed past the page itself).
   stereo in French, original version (`qaa`) and audio description (`qad`), two TTML subtitle tracks. Widevine,
   PlayReady and a third system (`adb41c24-...`), four keys: audio, SD, 720p and 1080p. CNews: the same ladder from
   540p, clear.
+- **Catch-up** (observed 2026-12-18): an unknown query parameter on the `primary` manifest's address is ignored (the
+  same 200 and body), and segments from two hours back, named by the timeline's `$Time$`, still answer 200.
 - **License**: `POST https://ltv.services.canalplustech.pro/api/V4/zones/cpfra/devices/31/apps/1/providers/Widevine/
   jobs/GetLicence`, JSON `{"ServiceRequest":{"InData":{"EpgId":513,"LiveToken":...,"UserKeyId":...,"DeviceKeyId":
   ...,"ChallengeInfo":<base64 challenge>,"Mode":"MKPL","PersistentLicense":"false"}}}`; the answer's
@@ -625,6 +627,23 @@ suffix (`France2.fr`, `LEquipe21.fr`), some keeping a channel's former name (`NT
 Story, `Cherie25.fr` for RMC Life). Placeholder schedules exist: Europe 1 TV is "La chaine EUROPE 1" in 3-hour blocks.
 On 2026-12-09, 23 of the France file's 401 channels were declared with no programme, among them `INA70s.fr`, which
 had some on 2026-12-05.
+
+## Live windows
+
+Observed on 2026-12-18 with `antenne-smoke --windows` on every channel that plays without an account (the first HLS
+variant, or the DASH manifest). The M6+ and RMC BFM Play channels and five TF1+ ones need an account and were not
+probed.
+
+| Window | Channels |
+| --- | --- |
+| 8 hours, DASH `SegmentTimeline` | CStar (canalplus.com) |
+| 4 hours, one `PROGRAM-DATE-TIME` at the head | France 2, 3, 4, 5, franceinfo, LCP, Arte, Mieux, France 24; TV5Monde with one discontinuity, dated again after it; France TV Sport (one discontinuity) and INA |
+| 4 hours, every 3 s segment dated (Dailymotion) | Public Sénat, T18, Sport en France, Moselle TV, France Inter, Europe 1, RTL2, Fun Radio, Sud Radio; B Smart 3.9 hours |
+| 2 hours, dated at the head | Antenne Réunion |
+| A few minutes | CNews (1 min), L'Équipe (3.5 min), 8 Mont-Blanc (1 min), BFM2 (5.7 min) |
+| About a minute or less | The France 3 editions, the france.tv channels, Nouvelle-Calédonie La 1ère, BFM TV, BFM Business, the BFM local channels, LCI, Equidia and its racing channels (12 s), KTO, Gong, the local channels on fixed addresses, TG+, TVR, TV Monaco |
+
+TéléNantes's Dailymotion live was disconnected at the time.
 
 ## Numbers and logos
 

@@ -16,7 +16,7 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | --- | --- |
 | `model` | The WIT records Antenne produces or reads, as plain Rust: `ProviderInfo`, `Channel`, `Catalog`, `Movie`, `Series`, `Episode`, `Playback`, `Relay`, `Drm`, `LicenseRequest`, `Media`, `Prompt`, `Error` |
 | `host` | `Request` (GET and POST), `Response`, the `Http` and `Storage` traits, query escaping, the browser User-Agent, random bytes, hex and v4 UUIDs |
-| `provider` | The exports: `describe`, `load_catalog`, `load_batch` (one replay service), `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus, TF1+ and Dailymotion replays), `catchup_url` (France TV catch-up), `filter`, `license`, the clock |
+| `provider` | The exports: `describe`, `load_catalog`, `load_batch` (one replay service), `stream_url` (dispatch by source), `episodes` and `video_url` (France TV, arte.tv, RMC BFM Play, M6+, Novo19, TV5Monde Plus, TF1+ and Dailymotion replays), `catchup_url` (France TV and CStar catch-up), `filter`, `license`, the clock |
 | `catalog` | The compiled-in channel table returned by `load-live`, its `Source` for each channel, the guide address and the guide id of each channel it covers |
 | `dailymotion` | Metadata, master checks, retries, the ladder memory, a video on demand's master |
 | `hls` | Master parsing: the one-encoder filter, the tallest variant |
@@ -27,7 +27,8 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 | `rmcreplay` | The RMC BFM Play replay listing, a programme's videos, a video played through `rmc` |
 | `tv5monde` | The TV5Monde Plus replay listing, a programme's episodes by season, a video's Widevine DASH and its license relay |
 | `replays` | The France TV replay listing (curated, then every france.tv page), a programme's broadcasts, the video ids accepted back |
-| `catchup` | The channels with catch-up, the window mark, cutting a live playlist to a programme |
+| `catchup` | The channels with catch-up and their windows, the window mark, cutting a live playlist to a programme |
+| `mpd` | Cutting a live DASH manifest's timelines to a programme, as a static manifest |
 | `bfm` | The BFM live pages |
 | `sites` | Kick, Equidia, EasyBroadcast, `HDR_VISIO`, TV Monaco |
 | `m6plus` | The M6+ pairing, its signed calls and box token, the lives, DRMtoday's license token and licenses |
@@ -48,7 +49,7 @@ the host imports to two traits: `HostHttp` implements `Http` with `http.send`, `
 2. The entry's `Source` picks the resolver, which asks the service and returns a `Playback`: the address, and for
    Dailymotion a relay with a Chrome handshake and the filter on (off for a Dailymotion replay).
 3. Through a relay, every answer of the stream comes back through `filter`, which only rewrites Dailymotion masters
-   and the playlists of a France TV catch-up.
+   and the playlists or manifest of a catch-up.
 4. A playback with `drm` (the M6+, RMC BFM Play and canalplus.com channels, the TF1+ replays) is always relayed: Nightglass's CDM asks for its keys through the
    `license` export, which Antenne sends to the license server, and the relay serves the player a clear stream.
 

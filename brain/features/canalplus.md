@@ -41,6 +41,22 @@ relay opened CStar through Google's Linux CDM 4.10.3112.0 and its decoder.
   plays, with no error, for over two minutes. Nightglass has to pick a representation its license covers (see
   [TODO.md](../../TODO.md)).
 
+## Catch-up
+
+The `primary` manifest keeps the last 8 hours (`timeShiftBufferDepth` PT8H), one period timed by a
+`SegmentTimeline` per adaptation set, no splice. CStar's catalog entry carries `catchup-window: 28800`, and
+`catchup-url` resolves the live as for playing it, then marks the manifest's address with
+`antenne_window=<start>-<end>` (Akamai ignores it) and asks for a relay with the filter on, the `drm` unchanged.
+
+`filter` on the marked manifest (`mpd::cut`) keeps, in each set, the segments that overlap the window, and makes the
+manifest static: `type="static"`, no `availabilityStartTime`, `minimumUpdatePeriod` or `timeShiftBufferDepth`, the
+period starting at 0 and each template's `presentationTimeOffset` moved to the window's start. Its
+`mediaPresentationDuration` reaches the end of the longest set's last segment, since Nightglass drops a segment that
+ends past it. Segments, named relative to the manifest, carry no mark and pass through.
+
+A programme still on is cut at the newest segment when it is opened: Nightglass plays a dynamic manifest from its live
+edge only, so "Watch from the start" plays up to that moment and stops (see [TODO.md](../../TODO.md)).
+
 ## CNews: compared, kept on Dailymotion
 
 canalplus.com also has CNews (EPG 480), clear, for anonymous visitors. On 2026-12-01:
@@ -67,6 +83,9 @@ As facts only, none in the catalog. An anonymous visitor's list (group 1 of `Ini
 ## Sources
 
 - [src/canalplus.rs](../../src/canalplus.rs)
+- [src/mpd.rs](../../src/mpd.rs)
+- [src/catchup.rs](../../src/catchup.rs)
+- [tests/fixtures/canalplus-dvr-cstar.mpd](../../tests/fixtures/canalplus-dvr-cstar.mpd)
 - [src/host.rs](../../src/host.rs)
 - [src/catalog.rs](../../src/catalog.rs)
 - [src/provider.rs](../../src/provider.rs)

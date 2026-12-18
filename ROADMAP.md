@@ -73,8 +73,14 @@ follows [brain/glossary.md](brain/glossary.md); the reasons behind the shape are
       Widevine DASH from mediainfo with the lives' sign-in, the license relayed to its signed address.
 - [x] Catch-up (`catchup-url`) on the ten France TV lives that keep 4 hours, cut to the guide's programme by the
       relay's filter.
+- [x] Catch-up on CStar from canalplus.com's 8-hour DASH window, the manifest cut to the programme and made static.
 
 ## Later
+
+- [ ] Catch-up on the Dailymotion lives that keep 4 hours with every segment dated (Public Sénat, T18, B Smart, Sport
+      en France, Moselle TV and the five radios, observed on 2026-12-18), through the master filter they already
+      have. CNews, L'Équipe and 8 Mont-Blanc keep a few minutes only.
+- [ ] Catch-up on Antenne Réunion, which keeps 2 hours dated at its head.
 
 - [ ] Line up audio and video at the live edge on Dailymotion by `PROGRAM-DATE-TIME` in `filter`, if players start
       silent for a few seconds.

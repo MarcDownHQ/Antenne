@@ -47,6 +47,11 @@ Small, concrete work: fixes, chores, decisions to make before a roadmap item sta
       lasts was not measured (the web one's cookie lasts about 182 days). When it ends, the viewer is asked for a code
       again.
 
+- [ ] **CStar catch-up in Nightglass.** Checked with the smoke tool only (a static manifest of the half hour asked
+      for, its first segments fetched). Play a past programme in the app; and decide whether "Watch from the start"
+      on a programme still on, which stops at the moment it was opened, needs Nightglass to start a dynamic manifest
+      at its earliest segment.
+
 ## Small work
 
 - [ ] EasyBroadcast with `token_authentication` on appends the token to the master only; the service also wants it

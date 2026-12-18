@@ -35,7 +35,7 @@ through Nightglass's CDM decoder on 2026-12-01; canalplus.com licenses its 720p 
 since [PR #49](https://github.com/MarcDownHQ/nightglass/pull/49) Nightglass only picks the qualities the license gives a
 key for. These fixes have not been checked live on a 0.6.0 build yet (see [TODO.md](TODO.md)). The programme guide comes
 from [xmltvfr.fr](https://xmltvfr.fr/) for 81 channels. Catch-up covers the last 4 hours of France 2, 3, 4, 5,
-franceinfo, LCP, Arte, TV5Monde, Mieux and France 24 (see [ROADMAP.md](ROADMAP.md)).
+franceinfo, LCP, Arte, TV5Monde, Mieux and France 24, and the last 8 hours of CStar (see [ROADMAP.md](ROADMAP.md)).
 
 ## Install
 

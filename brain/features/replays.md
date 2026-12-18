@@ -59,8 +59,8 @@ video whose descriptor reports `drm` is still an error, as for the lives.
 
 ## Catch-up
 
-Catch-up on the France TV lives cuts a programme out of the live's last 4 hours: see
-[france-tv.md](france-tv.md).
+Catch-up cuts a programme out of the last hours a live keeps: 4 hours on ten France TV lives (see
+[france-tv.md](france-tv.md)), 8 hours on CStar (see [canalplus.md](canalplus.md)).
 
 ## Sources
 

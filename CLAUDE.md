@@ -6,7 +6,7 @@ stations, the TF1+ channels (TF1, TMC, TFX, TF1 Séries Films, LCI, Novo19), whi
 W9, Gulli, 6ter) and the RMC BFM Play ones (RMC Story, RMC Découverte, RMC Life), which are Widevine; France TV's
 replays (every france.tv channel and partner), arte.tv's, RMC BFM Play's, M6+'s, Novo19's, TV5Monde Plus's and TF1+'s,
 and the Dailymotion ones of LCP, Public Sénat, L'Équipe, CNews and T18, as series and movies, a programme guide from
-xmltvfr.fr, and catch-up on ten France TV lives. Start with `brain/BRAIN.md` to find how anything works; `ROADMAP.md`
+xmltvfr.fr, and catch-up on ten France TV lives and CStar. Start with `brain/BRAIN.md` to find how anything works; `ROADMAP.md`
 is the agreed backlog, `TODO.md` the small work and open decisions.
 
 ## The brain
@@ -34,7 +34,7 @@ fact about a service goes into `brain/architecture/services.md` with the date it
 - **Each call runs in a fresh instance.** Anything kept between calls goes through `Storage`, with a time to live no
   longer than what it keeps stays valid (see `brain/features/`). A storage failure never fails playback.
 - **Host limits**: `describe` 10 s, other calls 5 min, `filter` 30 s. `filter` runs on every answer of a filtered
-  relay, segments included: anything that is not a Dailymotion master or a marked catch-up playlist passes through
+  relay, segments included: anything that is not a Dailymotion master or a marked catch-up playlist or manifest passes through
   untouched and fast.
 - **DRM only through the host.** A protected channel's playback carries `drm` and Antenne only relays license
   messages through the `license` export; it never handles keys or media. A source that also has clear streams and
