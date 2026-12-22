@@ -198,7 +198,9 @@ address (`?bpkio_sessionid=…`); 4 variants up to 540p, muxed audio, TS.
 - **Ultimedia (Digiteka)**: the player page has `<script id="dtkplayer-conf" type="application/json">`, the live
   at `video.src.live.src`. 20 Minutes TV's former player is
   `https://www.ultimedia.com/deliver/generic/iframe/mdtk/01521514/zone/1/showtitle/1/src/qvrlxxf`.
-  On 2026-12-16 its live address still pointed to a CDN hostname that returned NXDOMAIN.
+  On 2026-12-16 its live address still pointed to a CDN hostname that returned NXDOMAIN, and again on 2026-12-22, when
+  20minutes.fr/tv had no live player either. The channel
+  [ended linear broadcasting on 2026-11-29](https://www.cbnews.fr/node/104076) and keeps only on-demand programmes.
   Antenne dropped the source after [the end of its terrestrial licence](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054979994).
 - **TV Monaco**: `GET https://videos.tvmonaco.com/api/media/v7/media/le-direct` with
   `Referer: https://videos.tvmonaco.com/content/le-direct` gives `external_stream.url` (an okast master) and

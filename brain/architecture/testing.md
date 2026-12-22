@@ -104,7 +104,8 @@ the rest can carry a session.
 `.github/workflows/canary.yml` runs it every morning (05:17 UTC) and on demand on the self-hosted runner
 `zemmourz0zz`, which is in France, where GitHub's hosted runners are not: the geo-blocked lives would fail there. Each failing
 kind gets an issue labelled `canary` (`Canary: <kind> fails`), commented on when its error changes and closed when it
-passes again; a run that fails without a failing source (a build error, a crash) opens `Canary: the run itself fails`. The runner's group admits Antenne, a
+passes again. An issue whose kind left the canary is closed as not planned by the next run that passes; a failing run
+leaves it open, since it may have stopped before reaching every kind. A run that fails without a failing source (a build error, a crash) opens `Canary: the run itself fails`. The runner's group admits Antenne, a
 public repository, so the workflow has no pull request trigger, and Antenne asks for approval before running any
 outside contributor's workflow.
 
