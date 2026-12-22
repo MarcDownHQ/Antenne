@@ -36,7 +36,7 @@ jobs:
           cargo build --locked --release -p antenne-smoke
           "$CARGO_TARGET_DIR/release/antenne-smoke" --canary | tee canary.txt
 
-      - name: An issue per failing source, closed when it recovers
+      - name: An issue per failing source, closed when it recovers or is retired
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
@@ -78,6 +78,15 @@ jobs:
               else {
                 failures++;
                 await fail(title, `${m[3]}: ${m[4]}`);
+              }
+            }
+            if (process.env.SMOKE_OUTCOME === 'success') {
+              const checked = new Set(lines.map((l) => l.match(/^(?:ok|FAIL|skip)\s+([^\s:]+)/)?.[1]).filter(Boolean));
+              for (const issue of open) {
+                const kind = issue.title.match(/^Canary: (\S+) fails$/)?.[1];
+                if (issue.pull_request || !kind || checked.size === 0 || checked.has(kind)) continue;
+                await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: `The canary no longer has a \`${kind}\` source to check, as of ${run}.` });
+                await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed', state_reason: 'not_planned' });
               }
             }
             if (failures === 0 && process.env.SMOKE_OUTCOME !== 'success') await fail(crash, 'The run failed without a failing source, see its log.');
